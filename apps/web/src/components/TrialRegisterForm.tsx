@@ -30,9 +30,20 @@ export function TrialRegisterForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setBusy(true);
     setError('');
+    // Native form validation runs before submit. Keep the first step mounted so
+    // its validated fields are also included in the final FormData.
+    if (step === 'info') {
+      setStep('company');
+      return;
+    }
     const data = new FormData(event.currentTarget);
+    if (!data.get('name') || !data.get('email') || !data.get('password')) {
+      setStep('info');
+      setError('Please complete your account information before continuing.');
+      return;
+    }
+    setBusy(true);
 
     const payload = {
       name: data.get('name'),
@@ -79,8 +90,7 @@ export function TrialRegisterForm() {
 
   return (
     <form onSubmit={submit} className="trial-form">
-      {step === 'info' && (
-        <div className="trial-step">
+      <div className="trial-step" hidden={step !== 'info'}>
           <label>
             Full name
             <input name="name" autoComplete="name" required autoFocus />
@@ -94,11 +104,11 @@ export function TrialRegisterForm() {
             <PasswordInput name="password" autoComplete="new-password" minLength={12} required />
           </label>
           <p className="password-hint">12+ characters with uppercase, lowercase, number, and symbol.</p>
-          <button type="button" className="button button-wide" onClick={() => setStep('company')}>
+          {step === 'info' && error && <p className="form-error" role="alert">{error}</p>}
+          <button type="submit" className="button button-wide" disabled={step !== 'info'}>
             Continue
           </button>
-        </div>
-      )}
+      </div>
 
       {step === 'company' && (
         <div className="trial-step">
@@ -134,19 +144,12 @@ export function TrialRegisterForm() {
           <button className="button button-wide" disabled={busy} type="submit">
             {busy ? 'Creating your trial...' : 'Start free trial'}
           </button>
-          <button type="button" className="text-link" onClick={() => setStep('info')}>
+          <button type="button" className="text-link" onClick={() => { setError(''); setStep('info'); }}>
             ← Back
           </button>
         </div>
       )}
 
-      {/* Hidden fields for query params */}
-      {step === 'info' && (
-        <>
-          <input type="hidden" name="companyName" value="" />
-          <input type="hidden" name="industry" value={preselectedIndustry} />
-        </>
-      )}
     </form>
   );
 }
