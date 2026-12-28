@@ -77,7 +77,7 @@ export default function HomePage() {
       <section className="solutions page-width" id="pricing">
         <div className="section-heading"><p className="eyebrow"><span /> Pricing</p><h2>Explore the software before subscribing.</h2><p>Start a 14-day Professional trial without entering a credit card.</p></div>
         <div className="marketing-price">
-          <div><h3>14-day Professional trial</h3><p>Try ServicePro scheduling, dispatch, customer portal, estimates, invoicing, storefront builder and AI assistant.</p><Link className="button" href={trial + '&campaign=pricing&plan=professional'}>Start free</Link></div>
+          <div><h3>14-day Professional trial</h3><p>Try ServicePro scheduling, dispatch, customer portal, estimates, invoicing, storefront builder and AI assistant.</p><Link className="button" href={trial + '&campaign=pricing'}>Start free</Link></div>
           <div><h3>Subscription pricing</h3><p>Contact our team to confirm the subscription price and plan that fits your company before upgrading.</p><a className="button-secondary" href="mailto:support@aardvark-enterprises.net?subject=ServicePro%20subscription%20pricing">Request pricing</a></div>
         </div>
       </section>
@@ -88,6 +88,7 @@ export default function HomePage() {
           <li><h3>Schedule and assign the work</h3><p>Coordinate your field team and keep service details together.</p></li>
           <li><h3>Complete the job and invoice</h3><p>Document the work and use your invoicing workflow to bill the customer.</p></li>
         </ol>
+        <p className="marketing-section-action"><a className="button" href="mailto:support@aardvark-enterprises.net?subject=ServicePro%20demo%20request">Request a demo</a></p>
         <div className="marketing-faq">
           <h3>Frequently asked questions</h3>
           <details><summary>Do I need a credit card to start?</summary><p>No. The 14-day Professional trial does not require a credit card.</p></details>
