@@ -337,3 +337,10 @@
 .tour-restart-trigger {
   display: none !important;
 }
+
+/* Keep account fields mounted for final submission while hiding the inactive step. */
+.trial-form .trial-step[hidden] { display: none; }
+@media (max-width: 480px) {
+  .trial-benefits { grid-template-columns: 1fr; }
+  .trial-benefits li { white-space: normal; }
+}
