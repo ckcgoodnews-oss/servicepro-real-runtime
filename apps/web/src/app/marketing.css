@@ -1,0 +1,38 @@
+/* Scoped public marketing homepage refinements. Uses existing design tokens. */
+.marketing-mobile-nav{display:none}
+.marketing-home .solutions{padding-block:64px;scroll-margin-top:24px}
+.marketing-home .section-heading{align-items:start}
+.marketing-home .marketing-grid{margin-top:30px}
+.marketing-home .marketing-grid article{padding:28px}
+.marketing-home .marketing-grid h3{margin:0 0 10px}
+.marketing-home .marketing-grid p{min-height:0;margin:0 0 14px}
+.marketing-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-block:1px solid var(--line);padding-block:24px}
+.marketing-benefits strong{font:700 16px Manrope,sans-serif}
+.marketing-benefits p{font-size:14px;color:var(--muted);margin:5px 0}
+.marketing-section-action{margin:24px 0 0}
+.marketing-price{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.marketing-price>div,.marketing-faq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px}
+.marketing-price h3,.marketing-steps h3,.marketing-faq h3{font:700 20px Manrope,sans-serif;margin:0 0 10px}
+.marketing-price p,.marketing-steps p,.marketing-faq p{color:var(--muted);line-height:1.6}
+.marketing-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;padding-left:24px;margin-block:32px}
+.marketing-steps li{padding-right:12px}
+.marketing-faq details{border-top:1px solid var(--line);padding-block:16px}
+.marketing-faq details:last-child{padding-bottom:0}
+.marketing-faq summary{cursor:pointer;font-weight:700}
+.marketing-faq p a{text-decoration:underline;color:var(--green-dark)}
+.marketing-footer-links{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;font-weight:600}
+.marketing-home a:focus-visible,.marketing-footer-links a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+@media(max-width:900px){
+  .marketing-mobile-nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding-block:16px;font-size:14px;font-weight:600;border-bottom:1px solid var(--line)}
+  .marketing-home .section-heading{gap:12px}
+  .marketing-home .hero{min-height:0}
+  .marketing-steps{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:600px){
+  .marketing-home .solutions{padding-block:42px}
+  .marketing-home .section-heading h2{font-size:32px;letter-spacing:-1.2px}
+  .marketing-home .hero h1{font-size:clamp(36px,10vw,47px);letter-spacing:-1.8px}
+  .marketing-benefits,.marketing-price{grid-template-columns:1fr}
+  .marketing-home .marketing-grid article,.marketing-price>div,.marketing-faq{padding:20px}
+  .marketing-footer-links{gap:12px}
+}
