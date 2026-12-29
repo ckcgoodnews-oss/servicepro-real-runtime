@@ -1,0 +1,99 @@
+.greenwood{--navy:#0f172a;--gold:#fbbf24;--ink:#475569;background:#f8fafc;color:var(--navy);font:16px/1.6 'DM Sans',system-ui,sans-serif;overflow-wrap:anywhere;min-height:100vh}
+.greenwood *{box-sizing:border-box}
+.greenwood .gwWrap{width:min(1216px,90%);margin:auto}
+.greenwood a{color:inherit;text-decoration:none}
+.greenwood button,.greenwood input,.greenwood textarea,.greenwood select{font:inherit}
+.greenwood button{cursor:pointer}
+.greenwood :focus-visible{outline:3px solid #f59e0b;outline-offset:4px}
+.greenwood header,.greenwood footer{color:white;background:#0f172af7}
+.greenwood header{position:sticky;top:0;z-index:20;border-bottom:1px solid #334155;backdrop-filter:blur(12px)}
+.greenwood header .gwWrap,.greenwood nav,.greenwood .gwLine,.greenwood .gwActions,.greenwood .gwTrust,.greenwood .gwFilters,.greenwood dialog div{display:flex;align-items:center;gap:24px}
+.greenwood header .gwWrap,.greenwood .gwLine{justify-content:space-between;flex-wrap:wrap}
+.greenwood header .gwWrap{min-height:80px;font-size:14px;font-weight:600;gap:15px}
+.greenwood .gwBrand,.greenwood .gwPhone{display:inline-flex;align-items:center;gap:10px;font-weight:800;line-height:1.2}
+.greenwood .gwBrand{font:800 19px/1.2 Manrope,sans-serif;letter-spacing:-.5px}
+.greenwood small{display:block;font-size:12px;font-weight:800;color:#b45309;letter-spacing:.12em;text-transform:uppercase}
+.greenwood .gwBrand small{margin-top:4px;font-size:10px;color:var(--gold)}
+.greenwood nav{color:#e2e8f0}
+.greenwood nav a:hover,.greenwood footer a:hover{color:var(--gold)}
+.greenwood .gwCta,.greenwood #quote button,.greenwood #services button{background:#d97706;color:#fff;border:0;font-weight:800;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;line-height:1.4}
+.greenwood .gwCta:hover,.greenwood #quote button:hover,.greenwood #services button:hover{background:#b45309}
+.greenwood .gwMenu{display:none}
+.greenwood .gwHero{background:#0f172a;position:relative;isolation:isolate;color:white;padding:clamp(62px,7vw,110px) 0}
+.greenwood .gwHero>img,.greenwood .gwHero:after,.greenwood .gwPhotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.greenwood .gwHero:after{content:'';z-index:-1;background:linear-gradient(90deg,#060e20fa 0%,#0f172ad9 40%,#0f172a32 100%)}
+.greenwood .gwPill{display:inline-block;background:#1e293bba;border:1px solid #ffffff40;color:#f1f5f9;font-weight:600;font-size:13px;border-radius:30px;padding:7px 15px}
+.greenwood .gwPill:before{content:'●';color:var(--gold);margin-right:8px}
+.greenwood :is(h1,h2,h3){font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.034em;color:inherit;line-height:1.15;margin:10px 0 20px}
+.greenwood h1{font-size:clamp(34px,4.25vw,56px);max-width:760px;margin:25px 0}
+.greenwood h2{font-size:clamp(28px,3vw,38px);max-width:750px}
+.greenwood h3{font-size:20px;margin-bottom:12px}
+.greenwood p{font-size:16px;line-height:1.65;color:var(--ink);margin:10px 0 22px;max-width:65ch}
+.greenwood .gwHero p{color:#e2e8f0;font-size:18px;max-width:640px}
+.greenwood .gwActions{gap:14px;flex-wrap:wrap;margin-top:32px}
+.greenwood .gwActions a{padding:16px 24px;min-height:56px}
+.greenwood .gwActions .gwPhone{border:1px solid #ffffff80;background:#0f172a77;border-radius:10px}
+.greenwood .gwTrust{margin-top:44px;flex-wrap:wrap;color:#f1f5f9;font-size:14px;font-weight:600}
+.greenwood .gwTrust span:before,.greenwood li:before{content:'✓';color:#f59e0b;margin-right:8px;font-weight:bold}
+.greenwood .gwBlock{padding:clamp(48px,6vw,92px) 0;scroll-margin-top:84px}
+.greenwood .gwGrid,.greenwood .gwPhotos,.greenwood .gwSplit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:23px}
+.greenwood .gwGrid{margin-top:34px}
+.greenwood .gwCard{display:flex;flex-direction:column;border:1px solid #e2e8f0;border-radius:16px;background:white;overflow:hidden;box-shadow:0 4px 15px #0f172a08}
+.greenwood a.gwCard:hover{box-shadow:0 12px 32px #0f172a1a;border-color:#f59e0b}
+.greenwood .gwCard img{width:100%;aspect-ratio:1.55;object-fit:cover}
+.greenwood .gwCard>div{padding:18px 21px 24px;display:flex;flex-direction:column;flex:1}
+.greenwood .gwCard p,.greenwood .gwCard ul{font-size:14px;margin:0 0 18px}
+.greenwood ul{padding:0;list-style:none}
+.greenwood li{margin:6px 0;color:#334155}
+.greenwood .gwCard strong{color:#b45309;font-size:14px;margin-top:auto}
+.greenwood #process,.greenwood #quote{background:#fff}
+.greenwood #process{text-align:center}
+.greenwood #process h2{margin-inline:auto}
+.greenwood #process b{display:inline-grid;place-items:center;border-radius:50%;color:var(--gold);background:var(--navy);width:56px;height:56px;margin:14px auto}
+.greenwood #process p{font-size:15px}
+.greenwood #gallery,.greenwood dialog{background:var(--navy);color:white}
+.greenwood #gallery small{color:var(--gold)}
+.greenwood .gwFilters{gap:10px;flex-wrap:wrap;margin:30px 0}
+.greenwood .gwFilters button,.greenwood dialog button{padding:8px 17px;border:1px solid #475569;color:white;background:#1e293b;border-radius:25px;font-size:14px}
+.greenwood .gwFilters button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.greenwood .gwPhotos{grid-template-columns:repeat(3,minmax(0,1fr))}
+.greenwood .gwPhotos button{isolation:isolate;position:relative;overflow:hidden;border:0;border-radius:14px;aspect-ratio:1.4;background:#334155;display:flex;align-items:end;padding:0;text-align:left}
+.greenwood .gwPhotos span{background:linear-gradient(transparent,#020617ee);color:white;width:100%;padding:52px 20px 18px;font-weight:700}
+.greenwood .gwPhotos img{transition:transform .3s}
+.greenwood .gwPhotos button:hover img{transform:scale(1.045)}
+.greenwood dialog{margin:auto;padding:12px;width:min(950px,94vw);border:0;border-radius:16px}
+.greenwood dialog::backdrop{background:#020617e6}
+.greenwood dialog img{width:100%;height:69vh;object-fit:contain}
+.greenwood dialog div{justify-content:space-between;gap:7px}
+.greenwood .gwSplit{grid-template-columns:1fr 1.2fr;gap:7%;align-items:start}
+.greenwood .gwSplit .gwCard ul{margin:24px}
+.greenwood #quote section{padding:clamp(20px,3vw,40px);background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px}
+.greenwood #quote section h2{font-size:25px}
+.greenwood #quote label{display:block;margin:14px 0;font-size:14px;font-weight:700}
+.greenwood :is(input,textarea,select){width:100%;height:auto;display:block;border:1px solid #cbd5e1;background:white;color:var(--navy);padding:12px;border-radius:9px;font-size:16px;margin-top:6px;font-weight:400}
+.greenwood input[type=search]{width:min(320px,100%)}
+.greenwood #quote button:disabled{opacity:.55;cursor:default}
+.greenwood footer{background:#090f1d;padding:46px 0}
+@media(max-width:1100px){
+.greenwood .gwGrid,.greenwood .gwPhotos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.greenwood header .gwPhone{display:none}
+}
+@media(max-width:890px){
+.greenwood .gwMenu{display:block;background:none;color:white;border:none;font-size:24px}
+.greenwood header nav{display:none}
+.greenwood header nav.gwOpen{display:grid;position:absolute;top:100%;left:0;right:0;background:#0f172a;padding:26px 5%}
+.greenwood header .gwCta{margin-left:auto}
+.greenwood .gwSplit{grid-template-columns:1fr;gap:25px}
+.greenwood .gwHero:after{background:linear-gradient(90deg,#060e20ee,#0f172a9e)}
+}
+@media(max-width:620px){
+.greenwood header .gwWrap{min-height:68px}
+.greenwood header .gwCta{display:none}
+.greenwood .gwGrid,.greenwood .gwPhotos{grid-template-columns:1fr}
+.greenwood .gwTrust{display:grid;gap:8px;margin-top:28px}
+.greenwood .gwActions a{width:100%;justify-content:center}
+.greenwood .gwHero p{font-size:16px}
+.greenwood .gwPill{font-size:11px}
+.greenwood dialog button{padding:7px}
+.greenwood footer .gwWrap{display:grid}
+}

@@ -62,7 +62,7 @@ async function marketplace(req, res, slug, photoId) {
       return { ...fields, id: s.id, trade: /^CONSTRUCTION-[1-8]$/.test(s.code) ? Number(s.code.split('-')[1]) : null, name: display.title || s.name, description: display.description || '' };
     });
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method === 'GET') return sendJson(res, 200, { data: { companyName: settings.companyName, area: settings.branding.publicServiceArea, services } });
+  if (req.method === 'GET') return sendJson(res, 200, { data: { companyName: settings.companyName, ...(tenant === 'lgc_tenant' ? { design: 'greenwood' } : {}), area: settings.branding.publicServiceArea, services } });
   const { name, phone, email = '', message, serviceId, zip } = req.body || {};
   const service = services.find(s => s.id === serviceId);
   const valid = (v, max) => typeof v === 'string' && v.trim() && v.length <= max;

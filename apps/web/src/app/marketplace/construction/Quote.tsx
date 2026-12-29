@@ -3,7 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { apiUrl } from '@/auth/session';
 import { type Offering } from './catalog';
 
-export default function Quote({options,endpoint,initial}:{options:Offering[];endpoint:string;initial:string}) {
+export default function Quote({options,endpoint,initial,embedded=false}:{options:Offering[];endpoint:string;initial:string;embedded?:boolean}) {
   const live=Boolean(endpoint);
   const [selected,setSelected]=useState(initial);
   const [review,setReview] = useState<Record<string,string>>();
@@ -33,9 +33,9 @@ export default function Quote({options,endpoint,initial}:{options:Offering[];end
     }catch{setError('We could not confirm delivery. Check your details before retrying.');}
     finally{setBusy(false);}
   }
-  if(receipt) return <section role="status"><h1>Request received</h1><p>Reference {receipt}</p></section>;
+  if(receipt) return <section role="status"><h2>Request received</h2><p>Reference {receipt}</p></section>;
   return <section>
-    <small>PROJECT INQUIRY</small><h1>{review?'Review your request':'Get a quote'}</h1>
+    {embedded ? <h2>{review?'Review your request':'Project details'}</h2> : <><small>PROJECT INQUIRY</small><h1>{review?'Review your request':'Get a quote'}</h1></>}
     {!live && <p>Preview only. Use sample details. Nothing will be saved or sent.</p>}
     {error && <p role="alert">{error}</p>}
     <form hidden={!!review} onSubmit={check} autoComplete="off">

@@ -3,6 +3,7 @@ import { apiUrl } from '@/auth/session';
 import { useEffect, useState } from 'react';
 import { base, catalog, type Site, type Offering, stages } from './catalog';
 import Quote from './Quote';
+import Greenwood from './Greenwood';
 import './market.css';
 
 const drawings = [
@@ -43,7 +44,7 @@ export default function Market({section}:{section:string}){
  },[]);
  const business=query?.get('business');
  if(error) return <main className="lgMarket"><section><h1>Website unavailable</h1><p>Please check the company link or try again later.</p></section></main>;
- if(query?.has('business') && !site) return <main className="lgMarket" role="status">Loading company website…</main>;
+ if(!query || (query.has('business') && !site)) return <main className="lgMarket" role="status">Loading company website…</main>;
  const live=Boolean(site);
  const suffix=business?'?business='+encodeURIComponent(business):'';
  const home=base+suffix;
@@ -64,6 +65,8 @@ export default function Market({section}:{section:string}){
  if(!current && ((!section && query?.has('item')) || !['','gallery','process','quote'].includes(section))) return <main className="lgMarket"><section><h1>Service unavailable</h1><a href={home}>All services</a></section></main>;
  const gallery=section==='gallery';
  const filtered=trades.filter(s=>[s.name,s.group,s.summary,...s.scope].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
+ if(site?.design==='greenwood' && business) return <Greenwood company={company} business={business} home={home}
+    section={section} trades={trades} current={current} initial={query?.get('item') || ''}/>;
  return <main className="lgMarket">
   <header><a href={home}><b>{company}</b></a>
     <nav>{[['','Services'],['gallery','Gallery'],['process','Our process']].map(([path,label])=>
