@@ -16,7 +16,7 @@ export function Logo(){
 export function Header(){
  const [open,set]=useState(false),[signed,sign]=useState(false);
  useEffect(()=>{sign(!!readSession())},[]);
- return <><a className="skip-link" href="#main-content">Skip to content</a>
+ return <><a className="skip-link" href="#main-content">Skip to main content</a>
  <header className="aeHeader" onKeyDown={e=>{if(e.key==='Escape')set(false)}}>
   <div className="aeWrap ae-flex ae-items-center ae-justify-between">
    <Logo/><nav id="ae-nav" className={open?'expanded':''} onClick={()=>set(false)}>

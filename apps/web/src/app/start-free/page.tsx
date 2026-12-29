@@ -21,7 +21,6 @@ export default function StartFreePage() {
           <li>✓ Dispatch &amp; scheduling</li>
           <li>✓ Customer portal</li>
           <li>✓ Invoicing &amp; estimates</li>
-          <li>✓ Storefront builder</li>
           <li>✓ Industry template setup</li>
         </ul>
       </section>

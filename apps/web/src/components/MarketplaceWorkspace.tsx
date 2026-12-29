@@ -103,7 +103,7 @@ export function MarketplaceWorkspace(){
    if(workspace&&i.id)return <button className="aeBtn" type="button" disabled={busy} onClick={()=>void install(i)}>{busy?'Working…':installed(i)?'Uninstall':isPack(i)?'Deploy this CRM':'Install'}</button>;
    return <a className="aeBtn" href={isPack(i)?trial(i):contact+'?subject='+encodeURIComponent(i.name)}>{isPack(i)?detail?'Deploy this CRM →':'Use template':'Request access'}</a>
  }
- return <div className="ae"><Header/><main id="main-content">
+ return <div className="ae"><Header/><main id="main-content" tabIndex={-1}>
   <section className="aeMarketHead"><div className="aeWrap"><div className="aeKicker">ServicePro marketplace</div>
   <h1>Find your industry CRM</h1><p>Preview the workflow. Choose a template. Make it yours.</p>
   <label className="aeSearch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>

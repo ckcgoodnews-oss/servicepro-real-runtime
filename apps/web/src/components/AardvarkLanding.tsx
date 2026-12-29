@@ -11,7 +11,7 @@ const steps=[
 export function Landing(){
  const [industry,set]=useState(0),[step,select]=useState(0),[annual,toggle]=useState(false);
  const item=picks[industry];
- return <div className="ae"><Header/><main id="main-content">
+ return <div className="ae"><Header/><main id="main-content" tabIndex={-1}>
  <section className="aeHero"><div className="aeWrap aeHeroGrid">
   <div><div className="aeKicker"><i/> ServicePro CRM builder</div>
   <h1>Build a CRM for <em>your trade.</em></h1>

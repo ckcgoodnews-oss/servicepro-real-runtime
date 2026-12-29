@@ -17,7 +17,12 @@ function validatePhase46Release(){
   match('apps/web/wrangler.toml',/\[assets\][\s\S]*directory\s*=\s*"\.\/out"/);match('apps/web/next.config.mjs',/NEXT_OUTPUT === 'export'/);match('apps/web/next.config.mjs',/'standalone'/);match('apps/web/.env.example',/NEXT_PUBLIC_API_BASE_URL=/);
   match('.github/workflows/ci.yml',/npm run web:build/);match('.github/workflows/ci.yml',/npm run web:build:pages/);
   for(let sprint=716;sprint<=730;sprint++)match('PHASE46_RELEASE_NOTES.md',new RegExp(`Sprint ${sprint}`),`Sprint ${sprint} release notes are required`);
-  for(const route of manifest.workspaceRoutes){const file=`apps/web/src/app/(workspace)${route}/page.tsx`;assert.ok(exists(file),`${route} must have a workspace page`);}
+  for(const route of manifest.workspaceRoutes){
+    if(route==='/marketplace'){
+      match('apps/web/src/app/marketplace/page.tsx',/<MarketplaceWorkspace/);
+      continue;
+    }
+    const file=`apps/web/src/app/(workspace)${route}/page.tsx`;assert.ok(exists(file),`${route} must have a workspace page`);}
   const shell=read('apps/web/src/components/AppShell.tsx');
   const navigationRoutes=[...shell.matchAll(/href:\s*'(\/[^']+)'/g)].map(match=>match[1]);
   for(const route of navigationRoutes)assert.ok(manifest.workspaceRoutes.includes(route),`${route} must be represented in the release manifest`);
