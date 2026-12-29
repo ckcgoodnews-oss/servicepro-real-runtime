@@ -1,0 +1,292 @@
+{
+  "pack-plumbing": [
+    "Drain and sewer cleaning",
+    "Water heater repair",
+    "Faucet and fixture installation"
+  ],
+  "pack-hvac": [
+    "Heating and cooling repair",
+    "HVAC maintenance plans",
+    "HVAC system startup"
+  ],
+  "pack-carpet": [
+    "Carpet cleaning estimates",
+    "Carpet stain treatment",
+    "Recurring carpet cleaning"
+  ],
+  "pack-landscape": [
+    "Landscape planning",
+    "Lawn care service",
+    "Seasonal yard cleanup"
+  ],
+  "pack-electrical": [
+    "Electrical panel service",
+    "Electrical inspection",
+    "Electrical permit assistance"
+  ],
+  "pack-residential-cleaning": [
+    "Whole house cleaning",
+    "Recurring house cleaning",
+    "Custom home cleaning"
+  ],
+  "pack-commercial-cleaning": [
+    "Office and facility cleaning",
+    "Janitorial inspections",
+    "Janitorial supplies"
+  ],
+  "pack-pest-control": [
+    "Pest treatment",
+    "Pest monitoring",
+    "Commercial pest management"
+  ],
+  "pack-roofing": [
+    "Roof measurements",
+    "Roof replacement estimate",
+    "Roof damage documentation"
+  ],
+  "pack-garage-door": [
+    "Garage door maintenance",
+    "Garage door safety inspection",
+    "Garage door spring replacement"
+  ],
+  "pack-appliance-repair": [
+    "Appliance diagnostics",
+    "Appliance parts replacement",
+    "Appliance warranty repair"
+  ],
+  "pack-handyman": [
+    "Home repairs",
+    "Punch list repairs",
+    "Handyman estimates"
+  ],
+  "pack-painting": [
+    "Paint color planning",
+    "Painting estimates",
+    "Paint quantity estimates"
+  ],
+  "pack-pressure-washing": [
+    "Pressure washing estimates",
+    "Exterior surface cleaning",
+    "Pressure washing before and after"
+  ],
+  "pack-pool-spa": [
+    "Pool water testing",
+    "Weekly pool cleaning",
+    "Pool opening and closing"
+  ],
+  "pack-locksmith-security": [
+    "Key replacement",
+    "Access control installation",
+    "Lock installation"
+  ],
+  "pack-tree-care": [
+    "Tree surveys",
+    "Tree risk assessment",
+    "Tree treatment"
+  ],
+  "pack-snow-removal": [
+    "Snow plowing",
+    "Ice management",
+    "Commercial snow removal"
+  ],
+  "pack-irrigation": [
+    "Sprinkler zone design",
+    "Sprinkler controller repair",
+    "Sprinkler winterization"
+  ],
+  "pack-septic": [
+    "Septic system maintenance",
+    "Septic tank pumping",
+    "Septic waste disposal"
+  ],
+  "pack-chimney-fireplace": [
+    "Chimney inspection",
+    "Chimney sweeping",
+    "Fireplace safety inspection"
+  ],
+  "pack-solar": [
+    "Solar panel installation",
+    "Solar panel performance testing",
+    "Solar battery service"
+  ],
+  "pack-home-inspection": [
+    "Home inspections",
+    "Home inspection photos",
+    "Home inspection report"
+  ],
+  "pack-restoration": [
+    "Moisture detection",
+    "Water damage drying",
+    "Property damage documentation"
+  ],
+  "pack-moving": [
+    "Moving estimates",
+    "Moving truck service",
+    "Furniture delivery"
+  ],
+  "pack-junk-removal": [
+    "Junk removal pricing",
+    "Bulk junk pickup",
+    "Waste disposal"
+  ],
+  "pack-window-gutter": [
+    "Window cleaning quotes",
+    "High window cleaning",
+    "Regular gutter cleaning"
+  ],
+  "pack-flooring": [
+    "Floor measurement",
+    "Flooring material estimate",
+    "Floor installation"
+  ],
+  "pack-property-maintenance": [
+    "Multi-property maintenance",
+    "Preventive building maintenance",
+    "Rental property inspections"
+  ],
+  "pack-fencing": [
+    "Fence installation estimate",
+    "Fence layout planning",
+    "Gate repair"
+  ],
+  "pack-concrete-masonry": [
+    "Concrete pouring",
+    "Concrete mix selection",
+    "Concrete curing"
+  ],
+  "pack-insulation": [
+    "Home energy assessment",
+    "Insulation R-value inspection",
+    "Insulation rebate paperwork"
+  ],
+  "pack-glass-mirror": [
+    "Custom mirror measurement",
+    "Replacement glass",
+    "Safety glass"
+  ],
+  "pack-elevator": [
+    "Elevator inspection",
+    "Elevator load testing",
+    "Elevator code compliance"
+  ],
+  "pack-fire-protection": [
+    "Fire sprinkler inspection",
+    "Fire extinguisher service",
+    "Fire safety inspection reports"
+  ],
+  "pack-generator": [
+    "Generator load testing",
+    "Generator fuel service",
+    "Transfer switch testing"
+  ],
+  "pack-well-water": [
+    "Water quality testing",
+    "Well pump repair",
+    "Water filter maintenance"
+  ],
+  "pack-paving": [
+    "Driveway paving estimate",
+    "Asphalt estimate",
+    "Driveway sealcoating"
+  ],
+  "pack-demolition": [
+    "Demolition site assessment",
+    "Demolition debris estimates",
+    "Demolition waste disposal"
+  ],
+  "pack-auto-repair": [
+    "Vehicle repair",
+    "Car diagnostics",
+    "Auto parts replacement"
+  ],
+  "pack-oil-lube": [
+    "Oil change service",
+    "Vehicle fluid checks",
+    "Quick oil change"
+  ],
+  "pack-tire-service": [
+    "Replacement tires",
+    "Wheel alignment",
+    "Tire rotation"
+  ],
+  "pack-transmission": [
+    "Transmission rebuild",
+    "Transmission fluid testing",
+    "Transmission warranty service"
+  ],
+  "pack-auto-body": [
+    "Collision damage estimate",
+    "Insurance collision repair",
+    "Auto paint matching"
+  ],
+  "pack-auto-electrical": [
+    "Automotive sensor diagnostics",
+    "ECU diagnostics",
+    "Car battery service"
+  ],
+  "pack-brake-suspension": [
+    "Brake pad replacement",
+    "Suspension alignment",
+    "Suspension inspection"
+  ],
+  "pack-exhaust-emissions": [
+    "Emissions testing",
+    "Catalytic converter replacement",
+    "Emissions inspection"
+  ],
+  "pack-auto-detailing": [
+    "Car detailing packages",
+    "Paint correction",
+    "Car paint protection"
+  ],
+  "pack-mobile-mechanic": [
+    "Mobile car repair",
+    "On-site mechanic",
+    "Roadside diagnostics"
+  ],
+  "pack-construction": [
+    [
+      "Deck framing",
+      "Finish carpentry",
+      "Custom cabinetry",
+      "Door and trim installation"
+    ],
+    [
+      "Interior house painting",
+      "Exterior painting",
+      "Commercial painting"
+    ],
+    [
+      "Kitchen remodeling",
+      "Bathroom renovation",
+      "Room additions",
+      "Whole-home remodeling"
+    ],
+    [
+      "Garage epoxy flooring",
+      "Floor installation",
+      "Commercial floor coatings"
+    ],
+    [
+      "Roof replacement",
+      "Siding installation",
+      "Exterior repairs"
+    ],
+    [
+      "Attic insulation",
+      "Wall insulation",
+      "Basement insulation"
+    ],
+    [
+      "Gutter installation",
+      "Gutter repair",
+      "Gutter replacement",
+      "Gutter cleaning"
+    ],
+    [
+      "New home construction",
+      "Commercial building construction",
+      "Residential construction"
+    ]
+  ]
+}

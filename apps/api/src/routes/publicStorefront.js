@@ -118,6 +118,7 @@ async function profile(req, res, slug) {
         .filter(item => item.active !== false && (branding.publicServiceIds || []).includes(item.id))
         .map(item => ({
           id: item.id,
+          seoTitle: presentation[item.id]?.seoTitle || '',
           name: presentation[item.id]?.title || item.name,
           description: presentation[item.id]?.description || item.description,
           imageUrl: presentation[item.id]?.imageUrl || '',
@@ -170,6 +171,10 @@ async function starterServices(req, res) {
   const packCode = pack?.code || 'service';
   return sendJson(res, 200, {
     data: {
+      seoTopics: catalog.filter(item=>activeIds.has(item.id) && item.itemType==='service_pack').flatMap(item=>{
+        const saved=installations.find(row=>row.status==='active' && row.itemId===item.id)?.configuration?.seo?.services;
+        return Array.isArray(saved) ? saved : require('../services/marketplaceSeo').research(item);
+      }),
       siteType: pack ? { id: pack.id, name: pack.name, description: pack.description } : null,
       services: names.map((name, index) => {
         const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');

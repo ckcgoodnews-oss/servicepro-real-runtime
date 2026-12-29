@@ -1,5 +1,6 @@
 'use client';
 
+import { ServiceSearch } from './ServiceSearch';
 import { FormEvent, useEffect, useState } from 'react';
 import { catalog as construction } from '@/app/marketplace/construction/catalog';
 import { authFetch } from '@/auth/session';
@@ -17,6 +18,7 @@ type Service = {
 };
 
 type ServicePresentation = {
+  seoTitle?: string;
   photoId?: string;
   title?: string;
   description?: string;
@@ -308,6 +310,7 @@ const SERVICE_IMAGE_GROUPS = SERVICE_IMAGE_OPTIONS.map((group) => {
 export function StorefrontBuilder() {
   const [settings, setSettings] = useState<any>(null);
   const [photos,setPhotos]=useState<Array<{id:string;label:string;src:string}>>([]);
+  const [area,setArea]=useState('');
   const [services, setServices] = useState<Service[]>([]);
   const [themes, setThemes] = useState<any[]>([]);
   const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([]);
@@ -330,6 +333,7 @@ export function StorefrontBuilder() {
       authFetch('/api/v1/storefront/starter-services').then((response) => response.json()),
     ]).then(([settingsResponse, servicesResponse, themesResponse, starterResponse]) => {
       setSettings(settingsResponse.data);
+      setArea(settingsResponse.data?.branding?.publicServiceArea || '');
       if(settingsResponse.data?.branding?.constructionHomepage) {
         authFetch('/api/v1/tenant/construction-photos')
           .then(r=>r.ok?r.json():null).then(body=>setPhotos(body?.data || [])).catch(()=>setPhotos([]));
@@ -499,6 +503,10 @@ export function StorefrontBuilder() {
 
   if (!settings) return <section className="panel">Loading storefront builder...</section>;
   const branding = settings.branding || {};
+  const topics=starterPack?.seoTopics?.length ? starterPack.seoTopics : branding.seoTopics || [];
+  const pages=services.map(s=>({...s,...servicePresentation[s.id],name:servicePresentation[s.id]?.title || s.name}));
+  const pending=topics.filter((t:any)=>!pages.some(p=>p.code===t.code || p.name===t.name))
+    .map((t:any)=>({...t,id:'starter:'+t.code}));
 
   return (
     <section className="panel storefront-builder">
@@ -600,6 +608,8 @@ export function StorefrontBuilder() {
         </section>
       )}
 
+      <ServiceSearch pages={[...pages,...pending]} topics={topics} area={area}
+        onTitle={(id,title)=>updatePresentation(id,'seoTitle',title)}/>
       <form id="storefront-form" onSubmit={save} onChange={() => setDirty(true)}>
         <section className="storefront-builder-section" id="storefront-branding">
           <header><span>Branding</span><h3>Business identity and public appearance</h3><p>Choose the public address, theme, company message, and images.</p></header>
@@ -642,7 +652,7 @@ export function StorefrontBuilder() {
           <label>Headline<input name="tagline" defaultValue={branding.publicTagline || ''} /></label>
           <label>Business description<textarea name="description" defaultValue={branding.publicDescription || ''} rows={4} /></label>
           <div className="form-columns">
-          <label>Service area<input name="serviceArea" defaultValue={branding.publicServiceArea || ''} /></label>
+          <label>Service area<input name="serviceArea" value={area} onChange={e=>setArea(e.target.value)} /></label>
           <label>Operating hours<input name="hours" defaultValue={branding.publicHours || ''} /></label>
           </div>
           <div className="form-columns">

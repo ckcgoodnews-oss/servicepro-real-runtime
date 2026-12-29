@@ -1,5 +1,9 @@
 ﻿name = "servicepro-web"
 compatibility_date = "2026-07-21"
 
+main = "marketplace-seo.mjs"
+
 [assets]
+binding = "ASSETS"
+run_worker_first = ["/p/*", "/marketplace/construction/*"]
 directory = "./out"

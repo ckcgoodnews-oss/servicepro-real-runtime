@@ -281,7 +281,7 @@ async function selectIndustry(req, res) {
         const existing = await req.context.repositories.serviceMarketplace.listInstallations(tenantId);
         const alreadyInstalled = existing.find(i => i.itemId === pack.id);
         if (!alreadyInstalled) {
-          await req.context.repositories.serviceMarketplace.install(tenantId, pack.id);
+          await req.context.repositories.serviceMarketplace.install(tenantId, { itemId: pack.id });
           packInstalled = { id: pack.id, name: pack.name, code: pack.code };
         } else {
           packInstalled = { id: pack.id, name: pack.name, code: pack.code, alreadyInstalled: true };

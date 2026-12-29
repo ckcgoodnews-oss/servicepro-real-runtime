@@ -134,6 +134,7 @@ function generateSiteContent(offerings, tenantData) {
 
   return {
     slug,
+    seoTopics: [...new Set(offerings.flatMap(pack=>require('./marketplaceSeo').research({...pack,itemType:'service_pack'})))],
     companyName,
     tagline: tenantData.tagline || `Professional ${offerings[0]?.name.replace(/ Pack$| Operations Pack$/, '').toLowerCase() || 'service'} you can depend on`,
     description: tenantData.description || `Local ${offerings.map(o => o.industries?.[0] || '').filter(Boolean).join(', ')} professionals serving your community.`,

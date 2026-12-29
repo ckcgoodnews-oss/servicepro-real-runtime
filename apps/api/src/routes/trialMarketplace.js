@@ -110,6 +110,7 @@ async function confirmSelections(req, res) {
     heroImageUrl: siteContent.heroImageUrl,
     primaryColor: siteContent.primaryColor,
     secondaryColor: siteContent.secondaryColor,
+    seoTopics: siteContent.seoTopics,
     trialBadge: true
   };
 

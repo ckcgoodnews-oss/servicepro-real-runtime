@@ -71,7 +71,7 @@ async function marketplace(req, res, slug, photoId, galleryImage) {
       const fields = {};
       const projects = gallery.filter(p=>p.serviceId===s.id).map(p=>p.id);
       if (projects.length) fields.projects=projects;
-      for (const key of ['startingPrice','pageHeadline','pageBody','benefits']) {
+      for (const key of ['seoTitle','startingPrice','pageHeadline','pageBody','benefits']) {
         if (typeof display[key] === 'string') fields[key] = display[key].trim();
       }
       if (typeof display.imageUrl === 'string' && /^\/storefront\/[a-z0-9_./-]+$/i.test(display.imageUrl) && !display.imageUrl.includes('..')) {

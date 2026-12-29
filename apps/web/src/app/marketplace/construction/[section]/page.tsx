@@ -7,7 +7,7 @@ export function generateStaticParams(){
 type Props = {params:Promise<{section:string}>};
 export async function generateMetadata({params}:Props){
   const {section}=await params;
-  return {title:(catalog.find(s=>s.slug===section)?.name || section)+' | Construction Marketplace',robots:{index:false}};
+  return {title:(catalog.find(s=>s.slug===section)?.name || section)+' | Construction Marketplace'};
 }
 export default async function Page({params}:Props){
   return <Market section={(await params).section}/>;
