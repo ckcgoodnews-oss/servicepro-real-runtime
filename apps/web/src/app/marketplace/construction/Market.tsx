@@ -42,6 +42,11 @@ export default function Market({section}:{section:string}){
     .catch(()=>{if(!controller.signal.aborted) setError(true);});
    return ()=>controller.abort();
  },[]);
+ useEffect(()=>{
+   if(!site || site.design==='greenwood')return;
+   const title=document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.content;
+   if(title)document.title=title;
+ },[site]);
  const business=query?.get('business');
  if(error) return <main className="lgMarket"><section><h1>Website unavailable</h1><p>Please check the company link or try again later.</p></section></main>;
  if(!query || (query.has('business') && !site)) return <main className="lgMarket" role="status">Loading company website…</main>;

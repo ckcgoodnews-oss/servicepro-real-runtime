@@ -53,7 +53,7 @@ export default {
     if (!['GET','HEAD'].includes(request.method) || (root && !slug)) return env.ASSETS.fetch(request);
     const valid = /^[a-z0-9_-]{1,100}$/.test(slug || '');
     const landing = !url.searchParams.has('item') && !url.searchParams.has('service');
-    if (valid && landing && (url.pathname==='/marketplace/construction/' || url.pathname==='/p/')) {
+    if (valid && landing && url.searchParams.get('view')!=='construction' && (url.pathname==='/marketplace/construction/' || url.pathname==='/p/')) {
       url.pathname='/';
       return new Response(null,{status:302,headers:{Location:url.pathname+url.search,'Cache-Control':'no-store'}});
     }

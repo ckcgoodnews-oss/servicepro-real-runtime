@@ -43,7 +43,7 @@ export default function Greenwood({site,company,business,home,section,trades,cur
  const projects=filter==='All'?all:all.filter(p=>p.trade.id===filter);
  const position=projects.findIndex(p=>p.full===photo?.full);
  const move=(delta:number)=>setPhoto(projects[(position+delta+projects.length)%projects.length]);
- useEffect(()=>{if(!document.querySelector('link[rel=canonical]'))document.title=(current?.name || (section==='quote'?'Free Estimate':section==='gallery'?'Project Gallery':section==='process'?'Our Process':'Construction & Remodeling in Greenwood, IN'))+' | '+company;
+ useEffect(()=>{document.title=document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.content || (current?.name || (section==='quote'?'Free Estimate':section==='gallery'?'Project Gallery':section==='process'?'Our Process':'Construction & Remodeling in Greenwood, IN'))+' | '+company;
    if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
  },[current?.name,company,section]);
  const logo=<a className="gwBrand" href={home}><svg aria-hidden="true" viewBox="0 0 44 44" width="42" height="42"><path fill="none" stroke="#fbbf24" strokeWidth="4" d="M3 21L22 5l19 16M8 17v21h10V25h8v13h10V17"/></svg><span>{company}<small>Greenwood, IN</small></span></a>;

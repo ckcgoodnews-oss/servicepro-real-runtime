@@ -56,6 +56,7 @@ export function PublicStorefront() {
           const params = new URLSearchParams({business:value});
           const service = searchParams.get('service');
           if (service) params.set('item',service);
+          if(!service && location.pathname==='/') params.set('view','construction');
           window.location.replace('/marketplace/construction/?'+params.toString());
           return;
         }
@@ -97,6 +98,12 @@ export function PublicStorefront() {
   }
 
   useRevealOnScroll();
+
+  useEffect(()=>{
+    if(!data)return;
+    const title=document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.content;
+    if(title)document.title=title;
+  },[data]);
 
   // Auto-rotate carousel
   useEffect(() => {
