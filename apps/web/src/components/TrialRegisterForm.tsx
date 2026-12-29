@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { apiUrl, saveSession, type AuthSession } from '@/auth/session';
 import { PasswordInput } from '@/components/PasswordInput';
+import catalog from '@/data/publicMarketplaceCatalog.json';
 
 const INDUSTRIES = [
   'Plumbing', 'HVAC', 'Electrical', 'Landscaping', 'Cleaning',
@@ -15,6 +16,12 @@ const INDUSTRIES = [
   'Well & Water Treatment', 'Paving & Sealcoating', 'Demolition',
   'Other'
 ].sort();
+const INDUSTRY_OPTIONS = new Map<string,string>(INDUSTRIES.map(i => [i.toLowerCase().replace(/\s+/g, '-'), i] as const));
+for (const item of catalog) {
+  if (item.itemType !== 'service_pack') continue;
+  const key = item.industries[0].replace(/_/g, '-');
+  if (!INDUSTRY_OPTIONS.has(key)) INDUSTRY_OPTIONS.set(key, item.industries[0].replace(/_/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase()));
+}
 
 export function TrialRegisterForm() {
   const router = useRouter();
@@ -124,7 +131,7 @@ export function TrialRegisterForm() {
             Industry
             <select name="industry" defaultValue={preselectedIndustry}>
               <option value="">Select your industry</option>
-              {INDUSTRIES.map(i => <option key={i} value={i.toLowerCase().replace(/\s+/g, '-')}>{i}</option>)}
+              {Array.from(INDUSTRY_OPTIONS).sort((a,b)=>a[1].localeCompare(b[1])).map(([value,label]) => <option key={value} value={value}>{label}</option>)}
             </select>
           </label>
           <label>
