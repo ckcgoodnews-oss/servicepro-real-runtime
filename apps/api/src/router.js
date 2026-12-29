@@ -194,6 +194,8 @@ async function router(req, res) {
   const construction = req.url.match(/^\/api\/public\/construction\/([a-z0-9_-]{1,100})$/i);
   if (construction) return require('./routes/lgMarketplace').marketplace(req, res, construction[1]);
   if(req.url==='/api/public/construction-reviews/lgc'&&['GET','POST'].includes(req.method))return require('./routes/constructionReviews').reviews(req,res);
+  const siteReviews=req.url.match(/^\/api\/public\/reviews\/([a-z0-9_-]{1,100})(?:\/([1-9]\d{0,5}))?$/i);
+  if(siteReviews&&['GET','POST'].includes(req.method))return require('./routes/constructionReviews').reviews(req,res,false,siteReviews[1],Number(siteReviews[2]||1));
   const toolsMatch=req.url.match(/^\/api\/public\/workspace-tools\/([a-z0-9_-]{1,100})$/i);
   if(toolsMatch&&['GET','POST'].includes(req.method))return require('./routes/workspaceTools').publicTools(req,res,toolsMatch[1]);
   const publicStorefrontMatch=req.url.match(/^\/api\/public\/storefront\/([^/?]+)$/);
@@ -346,6 +348,11 @@ async function router(req, res) {
     if (!(await moduleAccessGuard(req,res))) return;
     await attachOperationalTenant(req);
     if (await trialAccessGuard(req, res)) return;
+    const reviewCenter=req.url.match(/^\/api\/v1\/tenant\/review-center(?:\/([1-9]\d{0,5})\/(all|pending|approved|published|hidden))?$/);
+    if(reviewCenter&&['GET','POST'].includes(req.method)){
+      if(!requirePermission(PERMISSIONS.TENANT_SETTINGS_WRITE)(req,res))return;
+      return require('./routes/constructionReviews').reviews(req,res,true,'',Number(reviewCenter[1]||1),reviewCenter[2]);
+    }
     if(req.url==='/api/v1/tenant/construction-reviews'&&['GET','POST'].includes(req.method)){
       if(!requirePermission(PERMISSIONS.TENANT_SETTINGS_WRITE)(req,res))return;
       return require('./routes/constructionReviews').reviews(req,res,true);

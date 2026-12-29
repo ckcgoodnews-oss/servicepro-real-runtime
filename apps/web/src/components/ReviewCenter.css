@@ -1,0 +1,27 @@
+.rc{max-width:1100px;margin:24px auto;padding:clamp(12px,2vw,28px);color:#152d3b;overflow-wrap:anywhere}
+.rc .rcBar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.rc .rcGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.rc article,.rc details{border:1px solid #d7e3e6;background:white;border-radius:14px;padding:20px;margin-bottom:12px}
+.rc summary{font-weight:700;cursor:pointer}
+.rc article p{white-space:pre-wrap;margin:14px 0}
+.rc .rcRating{color:#ad5700;letter-spacing:2px;display:block}
+.rc small{margin-right:12px;text-transform:uppercase;color:#096655;font-weight:700}
+.rc a{color:#096655;text-decoration:underline;font-weight:600}
+.rc button{font:inherit;cursor:pointer;color:white;background:var(--navy,#126252);border:1px solid #c4d7d6;border-radius:8px;padding:8px 14px;text-transform:capitalize}
+.rc button[aria-pressed=false]{background:white;color:#1c4a50}
+.rc button:disabled{opacity:.45;cursor:default}
+.rc label,.rc input:not([type=checkbox]){display:block;margin:12px 0}
+.rc input:not([type=checkbox]){width:100%;max-width:580px;border:1px solid #94a3b8;padding:10px;border-radius:8px}
+.rc .rcPreview{max-height:300px;overflow:auto}
+.rc [role=status]{padding:14px;background:#edf5f5}
+
+.rcSocial{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:20px 0}
+.rcSocial a,.greenwood .rcSocial a,.rc .rcSocial a{display:flex;align-items:center;gap:12px;min-height:66px;padding:11px 16px;background:white;color:#16324a;border:1px solid #bdccd5;border-radius:12px;text-decoration:none;font-size:14px;font-weight:500;line-height:1.4;flex:1 1 165px}
+.rcSocial a:hover,.rcSocial a:focus-visible{outline:3px solid #1864a4;outline-offset:3px}
+.rcSocial svg{flex:none}
+.rcSocial strong{font-size:16px}
+.rcSocial p{flex-basis:100%;margin:0}
+.rc .rcSocial{margin-top:0}
+.rc .rcSocialForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.rc .rcSocialForm label{margin:0}
+.rc .rcSocialForm button{align-self:center}

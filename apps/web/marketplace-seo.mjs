@@ -67,6 +67,7 @@ export default {
       return Response.redirect(target.toString(),302);
     }
     const slug = url.searchParams.get('business');
+    if(['/reviews/','/write-review/'].includes(url.pathname))return env.ASSETS.fetch(request);
     const root = url.pathname==='/';
     if (!['GET','HEAD'].includes(request.method) || (root && !slug)) return env.ASSETS.fetch(request);
     const valid = /^[a-z0-9_-]{1,100}$/.test(slug || '');

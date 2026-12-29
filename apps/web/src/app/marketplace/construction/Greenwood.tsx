@@ -1,4 +1,5 @@
 'use client';
+import {StoreReviewLinks} from '@/components/ReviewCenter';
 import {useEffect,useRef,useState} from 'react';
 import {base,type Offering,type Site} from './catalog';
 import {Reviews,WriteReview} from './Reviews';
@@ -115,6 +116,7 @@ export default function Greenwood({site,company,business,home,section,trades,cur
    <Estimate options={ordered} initial={ordered.some(s=>s.id===initial)?initial:''} endpoint={'/api/public/construction/'+business}/>
   </div></section>}
   {!landing&&!current&&section!=='quote'&&section!=='write-review'&&<div className="gwWrap" style={{paddingBottom:44}}><a className="gwCta" href={quoteLink}>Request a free estimate →</a></div>}
-  <footer><div className="gwWrap gwLine">{logo}<a href={anchor('services')}>Services</a><a href={anchor('gallery')}>Recent Work</a><a href={anchor('reviews')}>Reviews</a><a href={quoteLink}>Free Estimate</a><Phone/></div></footer>
+  {(landing||section==='write-review')&&<div className="gwWrap"><StoreReviewLinks slug={business}/></div>}
+  <footer><div className="gwWrap gwLine">{logo}<a href={anchor('services')}>Services</a><a href={anchor('gallery')}>Recent Work</a><a href={anchor('reviews')}>Read reviews</a><a href={anchor('write-review')}>Write a review</a><a href={quoteLink}>Free Estimate</a><Phone/></div></footer>
  </main>;
 }

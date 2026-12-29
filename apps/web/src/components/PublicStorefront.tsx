@@ -1,5 +1,6 @@
 'use client';
 
+import {StoreReviewLinks} from '@/components/ReviewCenter';
 import { FormEvent, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {PublicTools} from './PlanWidgets';
@@ -312,6 +313,8 @@ export function PublicStorefront() {
         </section>
       )}
       {data.workspaceTools&&<PublicTools slug={slug}/>}
+      {slug&&<div style={{padding:'26px 6%',display:'flex',gap:24,flexWrap:'wrap'}}><a href={'/reviews/?business='+encodeURIComponent(slug)}>Customer reviews →</a><a href={'/write-review/?business='+encodeURIComponent(slug)}>Write a review →</a></div>}
+      {slug&&<div style={{padding:'0 6%'}}><StoreReviewLinks slug={slug}/></div>}
       <footer>
         <strong>{data.companyName}</strong>
         <span>{data.contactEmail} · {data.contactPhone}</span>

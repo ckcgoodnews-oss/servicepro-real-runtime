@@ -1,4 +1,5 @@
 'use client';
+import {StoreReviewLinks} from '@/components/ReviewCenter';
 import { apiUrl } from '@/auth/session';
 import { useEffect, useState } from 'react';
 import { base, catalog, type Site, type Offering, stages } from './catalog';
@@ -104,6 +105,8 @@ export default function Market({section}:{section:string}){
      <p>{gallery?s.points.join(' · '):s.summary}</p></div></a>)}</div>
   </section>}
   {site?.workspaceTools&&business&&<PublicTools slug={business}/>}
+  {live&&business&&<div style={{padding:'26px 6%',display:'flex',gap:24,flexWrap:'wrap'}}><a href={'/reviews/'+suffix}>Customer reviews →</a><a href={'/write-review/'+suffix}>Write a review →</a></div>}
+  {live&&business&&<div style={{padding:'0 6%'}}><StoreReviewLinks slug={business}/></div>}
   <footer>{company} {site?.area} <span>{live?(site?.whiteLabel?'':'ServicePro'):'Preview · Requests disabled'}</span></footer>
  </main>;
 }
