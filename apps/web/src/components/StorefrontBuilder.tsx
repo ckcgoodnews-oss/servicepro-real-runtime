@@ -519,7 +519,7 @@ export function StorefrontBuilder() {
           <a
             className="button button-small"
             target="_blank"
-            href={`/p/?business=${encodeURIComponent(branding.publicSlug)}`}
+            href={`/?business=${encodeURIComponent(branding.publicSlug)}`}
           >
             Preview storefront
           </a>
@@ -534,7 +534,7 @@ export function StorefrontBuilder() {
         <a
           className="button button-small storefront-view-page-sticky"
           target="_blank"
-          href={`/p/?business=${encodeURIComponent(branding.publicSlug)}`}
+          href={`/?business=${encodeURIComponent(branding.publicSlug)}`}
         >
           View page ↗
         </a>
@@ -560,7 +560,7 @@ export function StorefrontBuilder() {
                   : 'Changes appear publicly only after you save.'}
           </small>
         </div>
-        {branding.publicSlug && published && <a target="_blank" href={`/p/?business=${encodeURIComponent(branding.publicSlug)}`}>View live storefront</a>}
+        {branding.publicSlug && published && <a target="_blank" href={`/?business=${encodeURIComponent(branding.publicSlug)}`}>View live storefront</a>}
         <button type="button" className="button button-small" onClick={() => { (document.getElementById('storefront-form') as HTMLFormElement)?.requestSubmit(); }}>{published ? 'Save & publish' : 'Save draft'}</button>
       </section>
 

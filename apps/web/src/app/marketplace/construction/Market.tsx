@@ -47,7 +47,7 @@ export default function Market({section}:{section:string}){
  if(!query || (query.has('business') && !site)) return <main className="lgMarket" role="status">Loading company website…</main>;
  const live=Boolean(site);
  const suffix=business?'?business='+encodeURIComponent(business):'';
- const home=base+suffix;
+ const home=business?'/'+suffix:base;
  const quote=base+'quote/'+suffix;
  const company=site?.companyName || 'Construction Marketplace';
  const options:Offering[]=site?.services || catalog.map((s,i)=>({id:s.slug,name:s.name,trade:i+1,description:s.summary}));
@@ -70,7 +70,7 @@ export default function Market({section}:{section:string}){
  return <main className="lgMarket">
   <header><a href={home}><b>{company}</b></a>
     <nav>{[['','Services'],['gallery','Gallery'],['process','Our process']].map(([path,label])=>
-     <a key={label} aria-current={section===path?'page':undefined} href={base+(path?path+'/':'')+suffix}>{label}</a>)}</nav>
+     <a key={label} aria-current={section===path?'page':undefined} href={path?base+path+'/'+suffix:home}>{label}</a>)}</nav>
     <a className="lgButton" href={quote}>Get a quote ↗</a>
   </header>
   {section==='quote'? <Quote key={query?.toString() || 'preview'} options={options} endpoint={business?'/api/public/construction/'+business:''} initial={options.find(o=>o.id===query?.get('item'))?.id || ''}/> : section==='process'? <section>

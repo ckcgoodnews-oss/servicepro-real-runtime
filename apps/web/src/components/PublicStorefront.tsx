@@ -131,7 +131,7 @@ export function PublicStorefront() {
       <header>
         <strong>{data.logoUrl ? <img src={data.logoUrl} alt="" /> : data.companyName}</strong>
         <nav aria-label="Business website navigation">
-          <a href={`/p/?business=${encodeURIComponent(slug)}`}>Home</a>
+          <a href={`/?business=${encodeURIComponent(slug)}`}>Home</a>
           {data.services.map((service: any) => (
             <a
               className={service.id === serviceId ? 'active' : ''}
@@ -197,7 +197,7 @@ export function PublicStorefront() {
       )}
       {selectedService && (
         <section className="storefront-service-page">
-          <a href={`/p/?business=${encodeURIComponent(slug)}#services`}>← All services</a>
+          <a href={`/?business=${encodeURIComponent(slug)}#services`}>← All services</a>
           <div>
             <div>
               <span>Professional service</span>

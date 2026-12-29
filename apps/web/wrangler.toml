@@ -5,5 +5,5 @@ main = "marketplace-seo.mjs"
 
 [assets]
 binding = "ASSETS"
-run_worker_first = ["/p/*", "/marketplace/construction/*"]
+run_worker_first = ["/", "/p/*", "/marketplace/construction/*"]
 directory = "./out"

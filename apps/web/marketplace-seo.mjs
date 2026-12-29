@@ -18,7 +18,7 @@ export function metadata(url, data) {
   if ((id !== null || routes.includes(section)) && (!service || (section && route(service)!==section))) return null;
   const home = origin + (market ? '/marketplace/construction/' : '/p/');
   const path = service && market ? route(service) : section;
-  const canonical = new URL(home + (path ? path+'/' : ''));
+  const canonical = new URL(!path && !service ? origin+'/' : home + (path ? path+'/' : ''));
   canonical.searchParams.set('business',business);
   if (service) canonical.searchParams.set(key,service.id);
   const area = clean(data.area || data.serviceArea);
@@ -34,7 +34,7 @@ export function metadata(url, data) {
     clean(data.description) || data.services.slice(0,4).map(s=>s.name).join(', ');
   const text = desc || title;
   const description = text.length>165 ? text.slice(0,162).replace(/\s+\S*$/,'')+'…' : text;
-  const provider = {'@type':'Organization',name:company,url:home+'?business='+encodeURIComponent(business)};
+  const provider = {'@type':'Organization',name:company,url:origin+'/?business='+encodeURIComponent(business)};
   const schema = {'@context':'https://schema.org',url:canonical.href,description,
     ...(service ? {'@type':'Service',name:service.name,serviceType:service.name,provider} :
       section ? {'@type':section==='gallery'?'CollectionPage':'WebPage',name:title,about:provider} :
@@ -48,30 +48,62 @@ export function metadata(url, data) {
 export default {
   async fetch(request,env) {
     const url = new URL(request.url);
-    const asset = new Request(request);
-    asset.headers.delete('If-None-Match');
-    asset.headers.delete('If-Modified-Since');
-    const page = await env.ASSETS.fetch(asset);
-    if (!['GET','HEAD'].includes(request.method) || page.status!==200 || !page.headers.get('content-type')?.includes('text/html') ||
-        !(url.pathname==='/p/' || /^\/marketplace\/construction\/(?:[a-z-]+\/)?$/.test(url.pathname))) return page;
     const slug = url.searchParams.get('business');
-    let seo, unavailable=false;
-    if (/^[a-z0-9_-]{1,100}$/.test(slug || '') && !url.pathname.endsWith('/quote/')) {
+    const root = url.pathname==='/';
+    if (!['GET','HEAD'].includes(request.method) || (root && !slug)) return env.ASSETS.fetch(request);
+    const valid = /^[a-z0-9_-]{1,100}$/.test(slug || '');
+    const landing = !url.searchParams.has('item') && !url.searchParams.has('service');
+    if (valid && landing && (url.pathname==='/marketplace/construction/' || url.pathname==='/p/')) {
+      url.pathname='/';
+      return new Response(null,{status:302,headers:{Location:url.pathname+url.search,'Cache-Control':'no-store'}});
+    }
+    if (root) url.pathname='/p/';
+    let seo, unavailable=false, status='skipped';
+    if (valid && !url.pathname.endsWith('/quote/')) {
       const controller = new AbortController();
-      const timer = setTimeout(()=>controller.abort(),6000);
+      const timer = setTimeout(()=>controller.abort(),6500);
+      async function profile(resource) {
+        for(const endpoint of [api,'https://servicepro-om6i.onrender.com']) {
+          try {
+            const response = await fetch(endpoint+'/api/public/'+resource+'/'+slug,
+              {signal:controller.signal,redirect:'manual',headers:{Accept:'application/json','User-Agent':'ServicePro-Storefront/1.0'}});
+            status=String(response.status);
+            if (response.ok) {
+              const body=await response.json();
+              unavailable=false;
+              return body.data;
+            }
+            if(response.status===404 || response.status===410) {unavailable=false;return null;}
+          } catch (error) { status=error.name; }
+        }
+        unavailable=true;
+        return null;
+      }
       try {
-        const resource = url.pathname==='/p/'?'storefront/':'construction/';
-        const response = await globalThis.fetch('https://servicepro-om6i.onrender.com/api/public/'+resource+slug,
-          {signal:controller.signal,redirect:'error',headers:{Accept:'application/json'}});
-        if (response.ok) seo=metadata(url,(await response.json()).data);
-        else unavailable=response.status!==404 && response.status!==410;
+        let data=await profile(url.pathname==='/p/'?'storefront':'construction');
+        if (root && data?.construction) {
+          url.pathname='/marketplace/construction/';
+          if (url.searchParams.has('service')) {
+            url.searchParams.set('item',url.searchParams.get('service'));
+            url.searchParams.delete('service');
+            return new Response(null,{status:302,headers:{Location:url.pathname+url.search,'Cache-Control':'no-store'}});
+          }
+          data=await profile('construction');
+        }
+        seo=metadata(url,data);
       } catch { unavailable=true; }
       finally {clearTimeout(timer);}
     }
+    const asset = new Request(url,request);
+    asset.headers.delete('If-None-Match');
+    asset.headers.delete('If-Modified-Since');
+    const page = await env.ASSETS.fetch(asset);
+    if (page.status!==200 || !page.headers.get('content-type')?.includes('text/html')) return page;
     const result = new Response(page.body,page);
     result.headers.set('Cache-Control','private, no-store');
     result.headers.delete('etag');
     result.headers.delete('last-modified');
+    result.headers.set('X-Storefront-Status',seo?'published':status);
     if (!seo) {
       if (!unavailable) result.headers.set('X-Robots-Tag','noindex, follow');
       return result;
