@@ -42,7 +42,7 @@ export default function HomePage() {
     <PublicHeader />
     <main id="main-content" className="marketing-home" tabIndex={-1}>
       <nav className="marketing-mobile-nav page-width" aria-label="Explore ServicePro">
-        <a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#pricing">Pricing</a><a href="#resources">Resources</a>
+        <a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#pricing">Pricing</a><a href="#resources">Resources</a><Link href="/find-services">Find services</Link><Link href="/apps">Apps &amp; packs</Link>
       </nav>
       <section className="hero page-width">
         <div className="hero-copy">
@@ -64,6 +64,13 @@ export default function HomePage() {
         <div><strong>Organize the day</strong><p>Scheduling, work orders and dispatch</p></div>
         <div><strong>Stay on top of revenue</strong><p>Estimates and invoices</p></div>
         <div><strong>Serve customers better</strong><p>Customer records and portal</p></div>
+      </section>
+      <section className="solutions page-width" id="marketplaces">
+        <div className="section-heading"><h2>Find a service. Grow a service business.</h2><p>Explore ServicePro’s public marketplaces.</p></div>
+        <div className="marketing-price">
+          <div><h3>Find local service businesses</h3><p>Search participating businesses by service or service area, then visit their published storefront to request service.</p><Link className="button" href="/find-services">Find services</Link></div>
+          <div><h3>Apps and industry packs</h3><p>Browse tools and industry-specific workflows for your business before opening a ServicePro workspace.</p><Link className="button-secondary" href="/apps">Explore the catalog</Link></div>
+        </div>
       </section>
       <section className="solutions page-width" id="solutions">
         <div className="section-heading"><p className="eyebrow"><span /> Solutions</p><h2>From first call to final invoice.</h2><p>Keep important job information together, from the office to the field.</p></div>
@@ -105,7 +112,7 @@ export default function HomePage() {
     </main>
     <footer className="public-footer page-width">
       <div><strong>Service<span>Pro</span></strong><p>Field service, under control.</p></div>
-      <nav className="marketing-footer-links" aria-label="Footer navigation"><a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#pricing">Pricing</a><a href="#resources">Resources</a><a href="mailto:support@aardvark-enterprises.net">Contact</a></nav>
+      <nav className="marketing-footer-links" aria-label="Footer navigation"><a href="#solutions">Solutions</a><a href="#industries">Industries</a><a href="#pricing">Pricing</a><a href="#resources">Resources</a><Link href="/find-services">Find services</Link><Link href="/apps">Apps &amp; packs</Link><a href="mailto:support@aardvark-enterprises.net">Contact</a></nav>
       <p>© 2026 Aardvark Enterprises. All rights reserved.</p>
     </footer>
   </>;
