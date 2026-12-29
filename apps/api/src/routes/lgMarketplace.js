@@ -3,7 +3,16 @@ const { resolveOperationalTenantId } = require('../services/tenantResolver');
 const { createCustomerRepository } = require('../repositories/customerRepository');
 const { createJobRepository } = require('../repositories/jobRepository');
 
-async function marketplace(req, res, slug) {
+async function library(req,res) {
+  const {tenantId,repositories} = req.context;
+  res.setHeader('Cache-Control','private, no-store');
+  const photos = repositories.store.type === 'postgres'
+    ? (await repositories.store.query('SELECT id,label,content FROM construction_photos WHERE tenant_id=$1 ORDER BY label',[tenantId])).rows
+    : [];
+  return sendJson(res,200,{data:photos.map(p=>({id:p.id,label:p.label,src:'data:image/webp;base64,'+p.content.toString('base64')}))});
+}
+
+async function marketplace(req, res, slug, photoId) {
   const reject = (status, message) => sendJson(res, status, { error: { message } });
   const unavailable = () => reject(404, 'Marketplace unavailable');
   if (!slug || !['GET','POST'].includes(req.method)) return unavailable();
@@ -21,7 +30,22 @@ async function marketplace(req, res, slug) {
   const id = await resolveOperationalTenantId(repos.store, tenant);
   const { publicServiceIds, publicServicePresentation = {} } = settings.branding;
   if (!Array.isArray(publicServiceIds)) return unavailable();
-  const services = (await repos.services.list(tenant))
+  const catalog = await repos.services.list(tenant);
+  const selectedPhotos = catalog.filter(s=>s.active!==false && publicServiceIds.includes(s.id))
+    .map(s=>publicServicePresentation[s.id]?.photoId).filter(id=>typeof id==='string' && /^[a-f0-9-]{36}$/.test(id));
+  if(photoId && !selectedPhotos.includes(photoId)) return unavailable();
+  const photos = selectedPhotos.length && repos.store.type==='postgres'
+    ? (await repos.store.query(photoId
+      ? 'SELECT id,content FROM construction_photos WHERE tenant_id=$1 AND id::text=$2'
+      : 'SELECT id FROM construction_photos WHERE tenant_id=$1 AND id::text=ANY($2::text[])',
+      [tenant,photoId || selectedPhotos])).rows : [];
+  if(photoId) {
+    if(!photos.length) return unavailable();
+    res.setHeader('Content-Type','image/webp');
+    res.setHeader('Cache-Control','private, no-store');
+    return res.end(photos[0].content);
+  }
+  const services = catalog
     .filter(s => s.active !== false && publicServiceIds.includes(s.id))
     .map(s => {
       const display = publicServicePresentation[s.id] || {};
@@ -31,6 +55,9 @@ async function marketplace(req, res, slug) {
       }
       if (typeof display.imageUrl === 'string' && /^\/storefront\/[a-z0-9_./-]+$/i.test(display.imageUrl) && !display.imageUrl.includes('..')) {
         fields.imageUrl = display.imageUrl;
+      }
+      if (photos.some(p=>p.id===display.photoId)) {
+        fields.imageUrl = '/api/public/construction/'+encodeURIComponent(slug)+'/photos/'+display.photoId;
       }
       return { ...fields, id: s.id, trade: /^CONSTRUCTION-[1-8]$/.test(s.code) ? Number(s.code.split('-')[1]) : null, name: display.title || s.name, description: display.description || '' };
     });
@@ -58,4 +85,4 @@ async function marketplace(req, res, slug) {
   return sendJson(res, 201, { data: { requestId: job.id } });
 }
 
-module.exports = { marketplace };
+module.exports = { marketplace, library };

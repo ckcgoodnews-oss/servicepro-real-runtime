@@ -54,7 +54,7 @@ export default function Market({section}:{section:string}){
    const i=service.trade ? service.trade-1 : catalog.findIndex(s=>s.name===service.name);
    const template=catalog[i];
    const benefits=service.benefits?.split('\n').map(line=>line.trim()).filter(Boolean);
-   return {...service,...(template || {slug:'construction',group:'Project',guide:'Share the location, dimensions and preferred timeline.',scope:['Project scope','Timing','Materials']}),headline:service.pageHeadline || 'What to include in your request',
+   return {...service,imageUrl:service.imageUrl?.startsWith('/api/public/construction/') ? apiUrl(service.imageUrl) : service.imageUrl,...(template || {slug:'construction',group:'Project',guide:'Share the location, dimensions and preferred timeline.',scope:['Project scope','Timing','Materials']}),headline:service.pageHeadline || 'What to include in your request',
      details:service.pageBody || template?.guide || 'Share the location, dimensions and preferred timeline.',
      points:benefits?.length ? benefits : template?.scope || [],
      index:i<0?7:i,id:service.id,name:service.name,summary:service.description || template?.summary || 'Contact us to discuss this project.'};
@@ -85,10 +85,10 @@ export default function Market({section}:{section:string}){
   </section>:<section>
     <div className="lgHero"><div><small>{site?.area || 'Residential + Commercial'}</small>
      <h1>{gallery?'Project gallery':company}</h1>
-     <p>{gallery?'Concept illustrations by trade. These are not photographs of completed work.':'Explore our trades, plan the scope and ask for a project quote.'}</p>
+     <p>{gallery?(trades.some(s=>s.imageUrl)?'Explore project images by trade. Select a service to plan your project.':'Concept illustrations by trade. These are not photographs of completed work.'):'Explore our trades, plan the scope and ask for a project quote.'}</p>
      {!gallery&&<input type="search" aria-label="Search services" value={search} placeholder="Search decks, kitchens, epoxy…" onChange={e=>setSearch(e.target.value)}/>}
     </div><Drawing index={gallery?2:7}/></div>
-    <h2 aria-live="polite">{filtered.length} {gallery?'concepts':'services'}</h2>
+    <h2 aria-live="polite">{filtered.length} {gallery?'projects':'services'}</h2>
     {!filtered.length && !search && <p>No services published yet.</p>}{!filtered.length&&search&&<button onClick={()=>setSearch('')}>Clear search</button>}
     <div className="lgGrid">{filtered.map(s=><a key={s.id} href={base+s.slug+'/'+itemLink(s.id)}>
      {s.imageUrl ? <img className="lgDrawing" style={{height:175,objectFit:'cover'}} src={s.imageUrl} alt=""/> : <Drawing index={s.index}/>}<div><small>{s.group}</small><h3>{s.name} ↗</h3>

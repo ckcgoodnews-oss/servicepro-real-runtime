@@ -40,6 +40,21 @@ test('published service edits expose only public fields and local imagery',async
   const remote=await request(undefined,'sample',true,'sample',{imageUrl:'https://example.org/example.jpg'});
   assert.equal(remote.result.data.services[0].imageUrl,undefined);
 });
+test('company photo library is bound to the signed-in workspace',async()=>{
+  const {library}=require('../apps/api/src/routes/lgMarketplace');
+  const store={type:'postgres',query:async(sql,params)=>{
+    assert.match(sql,/WHERE tenant_id=\$1/);
+    assert.deepEqual(params,['second']);
+    return {rows:[]};
+  }};
+  const res={setHeader(){},end(raw){this.body=JSON.parse(raw);}};
+  await library({body:{tenantId:'first'},context:{tenantId:'second',repositories:{store}}},res);
+  assert.deepEqual(res.body.data,[]);
+});
+test('unassigned photos are unavailable even for a published company',async()=>{
+  const result=await request(undefined,'sample',true,'sample',{photoId:'unknown'});
+  assert.equal(result.result.data.services[0].imageUrl,undefined);
+});
 test('invalid and unpublished requests cannot create jobs',async()=>{
   for(const change of [{serviceId:'hidden'},{serviceId:'old'},{zip:'xx'},{phone:'x'},{message:' '}]){
     const response=await request({...body,...change});

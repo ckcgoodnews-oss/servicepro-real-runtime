@@ -183,6 +183,8 @@ async function router(req, res) {
   }
   if (req.url === '/portal/login' && req.method === 'POST') return portal.login(req, res);
   if (req.url === '/tenant-profile' && req.method === 'GET') return tenantAdmin.getPublicProfile(req, res);
+  const projectPhoto = req.url.match(/^\/api\/public\/construction\/([a-z0-9_-]{1,100})\/photos\/([a-f0-9-]{36})$/i);
+  if (projectPhoto && req.method === 'GET') return require('./routes/lgMarketplace').marketplace(req,res,projectPhoto[1],projectPhoto[2]);
   const construction = req.url.match(/^\/api\/public\/construction\/([a-z0-9_-]{1,100})$/i);
   if (construction) return require('./routes/lgMarketplace').marketplace(req, res, construction[1]);
   const publicStorefrontMatch=req.url.match(/^\/api\/public\/storefront\/([^/?]+)$/);
@@ -446,6 +448,10 @@ async function router(req, res) {
     return workflows.transitionJob(req, res, jobTransitionMatch[1]);
   }
 
+  if (req.url === '/api/v1/tenant/construction-photos' && req.method === 'GET') {
+    if (!requirePermission(PERMISSIONS.TENANT_SETTINGS_READ)(req, res)) return;
+    return require('./routes/lgMarketplace').library(req,res);
+  }
   if (req.url === '/api/v1/tenant/settings' && req.method === 'GET') {
     if (!requirePermission(PERMISSIONS.TENANT_SETTINGS_READ)(req, res)) return;
     return tenantAdmin.getSettings(req, res);

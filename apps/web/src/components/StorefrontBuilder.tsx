@@ -17,6 +17,7 @@ type Service = {
 };
 
 type ServicePresentation = {
+  photoId?: string;
   title?: string;
   description?: string;
   imageUrl?: string;
@@ -306,6 +307,7 @@ const SERVICE_IMAGE_GROUPS = SERVICE_IMAGE_OPTIONS.map((group) => {
 
 export function StorefrontBuilder() {
   const [settings, setSettings] = useState<any>(null);
+  const [photos,setPhotos]=useState<Array<{id:string;label:string;src:string}>>([]);
   const [services, setServices] = useState<Service[]>([]);
   const [themes, setThemes] = useState<any[]>([]);
   const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([]);
@@ -328,6 +330,10 @@ export function StorefrontBuilder() {
       authFetch('/api/v1/storefront/starter-services').then((response) => response.json()),
     ]).then(([settingsResponse, servicesResponse, themesResponse, starterResponse]) => {
       setSettings(settingsResponse.data);
+      if(settingsResponse.data?.branding?.constructionHomepage) {
+        authFetch('/api/v1/tenant/construction-photos')
+          .then(r=>r.ok?r.json():null).then(body=>setPhotos(body?.data || [])).catch(()=>setPhotos([]));
+      }
       setServices(servicesResponse.data || []);
       setThemes(themesResponse.data || []);
       setSelectedServiceIds(settingsResponse.data?.branding?.publicServiceIds || []);
@@ -398,7 +404,8 @@ export function StorefrontBuilder() {
     setDirty(true);
     setServicePresentation((current) => ({
       ...current,
-      [serviceId]: { ...(current[serviceId] || {}), [field]: value },
+      [serviceId]: { ...(current[serviceId] || {}),
+        ...(field==='imageUrl'?{photoId:''}:field==='photoId'?{imageUrl:''}:{}),[field]: value },
     }));
   }
 
@@ -687,6 +694,15 @@ export function StorefrontBuilder() {
                 {selectedServiceIds.includes(service.id) && (
                   <div className="storefront-service-design">
                     {branding.publicSlug && published && <a className="storefront-service-preview" target="_blank" href={`/p/?business=${encodeURIComponent(branding.publicSlug)}&service=${encodeURIComponent(service.id)}`}>Preview this service page</a>}
+                    {photos.length>0 && <label>Company project photo
+                      <select value={servicePresentation[service.id]?.photoId || ''}
+                        onChange={event=>updatePresentation(service.id,'photoId',event.target.value)}>
+                        <option value="">Use service image or illustration</option>
+                        {photos.map(photo=><option key={photo.id} value={photo.id}>{photo.label}</option>)}
+                      </select>
+                      {photos.filter(p=>p.id===servicePresentation[service.id]?.photoId).map(p=>
+                        <img key={p.id} src={p.src} alt={p.label}/>)}
+                    </label>}
                     {servicePresentation[service.id]?.imageUrl && (
                       <img src={servicePresentation[service.id].imageUrl} alt="" />
                     )}
