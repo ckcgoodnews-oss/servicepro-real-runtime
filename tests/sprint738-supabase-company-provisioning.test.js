@@ -6,7 +6,8 @@ const { readCompanyConfig, removeDemoSeed } = require('../scripts/provision-comp
 const files = migrationFiles();
 assert.ok(files.length >= 679, 'The migration bundle must not lose previously certified migrations');
 assert.strictEqual(files[0], '040_auth_rbac_sessions.sql');
-assert.strictEqual(files.at(-1), '790_construction_estimates.sql');
+assert.ok(files.includes('790_construction_estimates.sql'));
+assert.strictEqual(files.at(-1), '791_workspace_token_plans.sql');
 assert.strictEqual(new Set(files).size, files.length, 'Migration filenames must be unique');
 const migrationNumbers = files.map(file => file.slice(0, 3));
 assert.strictEqual(new Set(migrationNumbers).size, files.length, 'Migration identifiers must be unique');

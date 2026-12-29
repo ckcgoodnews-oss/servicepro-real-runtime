@@ -63,7 +63,7 @@ ALTER TABLE public.runtime_owner_access_entitlements
  ADD COLUMN IF NOT EXISTS plan_code text CHECK(plan_code IN ('starter','professional','enterprise')),
  ADD COLUMN IF NOT EXISTS extra_seats integer NOT NULL DEFAULT 0 CHECK (extra_seats BETWEEN 0 AND 10000),
  ADD COLUMN IF NOT EXISTS ai_enabled boolean NOT NULL DEFAULT false;
-CREATE TABLE IF NOT EXISTS public.workspace_tools (
+CREATE TABLE IF NOT EXISTS workspace_tools (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), tenant_id text NOT NULL REFERENCES public.tenants(tenant_key),
  kind text NOT NULL, payload jsonb NOT NULL, actor text NOT NULL,
  created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
