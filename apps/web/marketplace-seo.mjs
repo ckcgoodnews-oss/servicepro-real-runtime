@@ -24,7 +24,7 @@ export function metadata(url, data) {
   const area = clean(data.area || data.serviceArea);
   const company = clean(data.companyName);
   const place = data.design==='greenwood' && area.startsWith('Greenwood,') ? 'Greenwood, IN' : area.split(/,| & /)[0];
-  const label = clean(service?.seoTitle) || clean(service?.name) || (section==='gallery' ? 'Project Gallery' : section==='process' ? 'Construction Process' :
+  const label = clean(service?.seoTitle) || clean(service?.searchLabel) || clean(service?.name) || (section==='gallery' ? 'Project Gallery' : section==='process' ? 'Construction Process' :
     market ? 'Construction & Remodeling' : clean(data.tagline) || data.services.slice(0,2).map(s=>s.name).join(' & '));
   const local = place && !label.toLowerCase().includes(place.toLowerCase()) ? ' in '+place : '';
   const title = label ? label+local+' | '+company : company+local;
@@ -55,20 +55,25 @@ export default {
     if (!['GET','HEAD'].includes(request.method) || page.status!==200 || !page.headers.get('content-type')?.includes('text/html') ||
         !(url.pathname==='/p/' || /^\/marketplace\/construction\/(?:[a-z-]+\/)?$/.test(url.pathname))) return page;
     const slug = url.searchParams.get('business');
-    let seo;
+    let seo, unavailable=false;
     if (/^[a-z0-9_-]{1,100}$/.test(slug || '') && !url.pathname.endsWith('/quote/')) {
+      const controller = new AbortController();
+      const timer = setTimeout(()=>controller.abort(),6000);
       try {
-        const response = await fetch(api+'/api/public/'+(url.pathname==='/p/'?'storefront/':'construction/')+slug,
-          {signal:AbortSignal.timeout(4500),redirect:'error'});
+        const resource = url.pathname==='/p/'?'storefront/':'construction/';
+        const response = await globalThis.fetch('https://servicepro-om6i.onrender.com/api/public/'+resource+slug,
+          {signal:controller.signal,redirect:'error',headers:{Accept:'application/json'}});
         if (response.ok) seo=metadata(url,(await response.json()).data);
-      } catch { /* The storefront can still load its data in the browser. */ }
+        else unavailable=response.status!==404 && response.status!==410;
+      } catch { unavailable=true; }
+      finally {clearTimeout(timer);}
     }
     const result = new Response(page.body,page);
     result.headers.set('Cache-Control','private, no-store');
     result.headers.delete('etag');
     result.headers.delete('last-modified');
     if (!seo) {
-      result.headers.set('X-Robots-Tag','noindex, follow');
+      if (!unavailable) result.headers.set('X-Robots-Tag','noindex, follow');
       return result;
     }
     const {title,description,canonical,schema}=seo;

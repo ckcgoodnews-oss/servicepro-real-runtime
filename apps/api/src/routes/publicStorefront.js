@@ -92,6 +92,17 @@ async function profile(req, res, slug) {
     const pack = (await market.listCatalog()).find(item=>item.code==='pack-construction' && item.status==='published');
     construction = Boolean(pack && (await market.listInstallations(settings.tenantId)).some(row=>row.itemId===pack.id && row.status==='active'));
   }
+  const labels = new Map();
+  try {
+    const market = req.context.repositories.serviceMarketplace;
+    const installed = await market.listInstallations(settings.tenantId);
+    const active = new Set(installed.filter(i=>i.status==='active').map(i=>i.itemId));
+    for(const pack of await market.listCatalog()){
+      if(!active.has(pack.id) || pack.itemType!=='service_pack')continue;
+      const industry=pack.name.replace(/ (Operations )?Pack$/, '');
+      for(const feature of pack.features || [])labels.set(feature,industry);
+    }
+  } catch { /* A custom storefront can operate without a marketplace pack. */ }
   let defaultHero = '/storefront/field-service-hero.png';
   try {
     const installations = await req.context.repositories.serviceMarketplace.listInstallations(operationalTenant);
@@ -119,6 +130,8 @@ async function profile(req, res, slug) {
         .map(item => ({
           id: item.id,
           seoTitle: presentation[item.id]?.seoTitle || '',
+          searchLabel: labels.has(presentation[item.id]?.title || item.name)
+            ? (presentation[item.id]?.title || item.name)+' | '+labels.get(presentation[item.id]?.title || item.name) : '',
           name: presentation[item.id]?.title || item.name,
           description: presentation[item.id]?.description || item.description,
           imageUrl: presentation[item.id]?.imageUrl || '',
