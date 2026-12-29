@@ -52,6 +52,10 @@ export function PublicStorefront() {
       .then(async (response) => {
         const body = await response.json();
         if (!response.ok) throw Error(body.error?.message || 'Storefront unavailable');
+        if(body.data?.construction){
+          window.location.replace('/marketplace/construction/?business='+encodeURIComponent(value));
+          return;
+        }
         setData(body.data);
         fetch(apiUrl(`/api/public/blog/${encodeURIComponent(value)}`))
           .then(r => r.ok ? r.json() : { data: [] })

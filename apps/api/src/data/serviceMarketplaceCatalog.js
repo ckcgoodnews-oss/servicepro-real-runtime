@@ -1,4 +1,5 @@
 const servicePacks = [
+  ['construction','Construction Marketplace','Install a customizable construction website with eight trades, project gallery, planning steps and quote requests.',["Interior & Exterior Carpentry","Professional Painting","Complete Remodeling","Flooring & Epoxy","Roofing & Siding","Insulation","Gutter Installation","New Construction"],'#984619'],
   ['plumbing', 'Plumbing Operations Pack', 'Pricebook categories, equipment types, checklists, and job templates for residential and commercial plumbing.', ['Drain and sewer', 'Water heaters', 'Fixture service'], '#247d70'],
   ['hvac', 'HVAC Service Pack', 'Maintenance plans, diagnostic checklists, equipment lifecycle fields, and seasonal service templates.', ['Heating and cooling', 'Maintenance agreements', 'Equipment commissioning'], '#3c7ec4'],
   ['carpet_cleaning', 'Carpet & Upholstery Pack', 'Room measurements, treatment notes, material tracking, and repeat-cleaning workflows.', ['Room-based estimates', 'Treatment tracking', 'Recurring service'], '#9b6f4f'],

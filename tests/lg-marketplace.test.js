@@ -1,0 +1,48 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { marketplace } = require('../apps/api/src/routes/lgMarketplace');
+const body = {name:'Sample Customer',phone:'3175550100',zip:'46142',message:'Repair deck',serviceId:'deck'};
+async function request(input, tenantId='sample', published=true,slug='sample') {
+  const writes=[];
+  const repositories={
+    store:{type:'json'},
+    tenantSettings:{findPublicBySlug:()=>({tenantId,branding:{publicPublished:published,publicServiceIds:['deck','old']}})},
+    serviceMarketplace:{
+      listCatalog:()=>[{code:'pack-construction',status:'published',id:'pack'}],
+      listInstallations:id=>id==='sample'?[{itemId:'pack',status:'active'}]:[]
+    },
+    trials:{findByTenantId:()=>null},
+    services:{list:id=>{
+      assert.equal(id,'sample');
+      return [{id:'deck',name:'Carpentry',cost:900},{id:'hidden'},{id:'old',active:false}];
+    }},
+    customers:{create:(id,data)=>{writes.push([id,data]);return {id:'c'};}},
+    jobs:{create:(id,data)=>{writes.push([id,data]);return {id:'j'};}}
+  };
+  const res={setHeader(){},end(raw){this.result=JSON.parse(raw);}};
+  await marketplace({method:input?'POST':'GET',body:input,context:{repositories}},res,slug);
+  return {status:res.statusCode,result:res.result,writes};
+}
+test('unconfigured preview blocks writes',async()=>{
+  assert.equal((await request(body,'sample',true,'')).status,404);
+});
+test('published tenant only',async()=>{
+  // An installation on another company cannot activate this site.
+  assert.equal((await request(body,'other')).status,404);
+  assert.equal((await request(body,'sample',false)).status,404);
+  assert.deepEqual((await request()).result.data.services,[{id:'deck',name:'Carpentry',trade:null,description:''}]);
+});
+test('invalid and unpublished requests cannot create jobs',async()=>{
+  for(const change of [{serviceId:'hidden'},{serviceId:'old'},{zip:'xx'},{phone:'x'},{message:' '}]){
+    const response=await request({...body,...change});
+    assert.equal(response.status,400);
+    assert.deepEqual(response.writes,[]);
+  }
+});
+test('a supplied tenant cannot override the configured company',async()=>{
+  const {status,result,writes}=await request({...body,tenantId:'other'});
+  assert.equal(status,201);
+  assert.equal(result.data.requestId,'j');
+  assert.deepEqual(writes.map(w=>w[0]),['sample','sample']);
+  assert.equal(writes[1][1].customerId,'c');
+});

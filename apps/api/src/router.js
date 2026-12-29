@@ -183,6 +183,8 @@ async function router(req, res) {
   }
   if (req.url === '/portal/login' && req.method === 'POST') return portal.login(req, res);
   if (req.url === '/tenant-profile' && req.method === 'GET') return tenantAdmin.getPublicProfile(req, res);
+  const construction = req.url.match(/^\/api\/public\/construction\/([a-z0-9_-]{1,100})$/i);
+  if (construction) return require('./routes/lgMarketplace').marketplace(req, res, construction[1]);
   const publicStorefrontMatch=req.url.match(/^\/api\/public\/storefront\/([^/?]+)$/);
   if(publicStorefrontMatch&&req.method==='GET')return publicStorefront.profile(req,res,decodeURIComponent(publicStorefrontMatch[1]));
   if(publicStorefrontMatch&&req.method==='POST')return publicStorefront.requestService(req,res,decodeURIComponent(publicStorefrontMatch[1]));

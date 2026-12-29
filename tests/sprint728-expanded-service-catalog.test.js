@@ -11,11 +11,11 @@ const { createJsonStore } = require('../apps/api/src/store/jsonStoreAdapter');
 
 const catalog = defaultMarketplaceItems('2026-07-15T00:00:00.000Z');
 const packs = catalog.filter(item => item.itemType === 'service_pack');
-assert.strictEqual(packs.length, 49);
+assert.strictEqual(packs.length, 50);
 assert.strictEqual(new Set(catalog.map(item => item.code)).size, catalog.length);
 
 for (const trade of [
-  'Electrical Contractor Pack', 'Residential Cleaning Pack', 'Commercial Janitorial Pack',
+  'Construction Marketplace', 'Electrical Contractor Pack', 'Residential Cleaning Pack', 'Commercial Janitorial Pack',
   'Pest Control Pack', 'Roofing Contractor Pack', 'Garage Door Service Pack',
   'Appliance Repair Pack', 'Painting Contractor Pack', 'Pool & Spa Service Pack',
   'Tree Care & Arborist Pack', 'Septic & Wastewater Pack', 'Solar Service Pack',

@@ -86,6 +86,12 @@ async function profile(req, res, slug) {
   if (!services.length && String(settings.tenantId) !== String(operationalTenant)) {
     services = await req.context.repositories.services.list(settings.tenantId);
   }
+  let construction = false;
+  if (settings.branding?.constructionHomepage === true) {
+    const market = req.context.repositories.serviceMarketplace;
+    const pack = (await market.listCatalog()).find(item=>item.code==='pack-construction' && item.status==='published');
+    construction = Boolean(pack && (await market.listInstallations(settings.tenantId)).some(row=>row.itemId===pack.id && row.status==='active'));
+  }
   let defaultHero = '/storefront/field-service-hero.png';
   try {
     const installations = await req.context.repositories.serviceMarketplace.listInstallations(operationalTenant);
@@ -94,6 +100,7 @@ async function profile(req, res, slug) {
   } catch {}
   return sendJson(res, 200, {
     data: {
+      construction,
       slug: branding.publicSlug || slug,
       companyName: settings.companyName,
       contactEmail: settings.supportEmail,
@@ -157,7 +164,8 @@ async function starterServices(req, res) {
   const catalog = await req.context.repositories.serviceMarketplace.listCatalog();
   const installations = await req.context.repositories.serviceMarketplace.listInstallations(req.context.tenantId);
   const activeIds = new Set(installations.filter(row => row.status === 'active').map(row => row.itemId));
-  const pack = catalog.find(item => item.itemType === 'service_pack' && activeIds.has(item.id));
+  const pack = catalog.find(item => item.code === 'pack-construction' && activeIds.has(item.id))
+    || catalog.find(item => item.itemType === 'service_pack' && activeIds.has(item.id));
   const names = pack?.features?.length ? pack.features : ['Consultation', 'Repair service', 'Preventive maintenance'];
   const packCode = pack?.code || 'service';
   return sendJson(res, 200, {
@@ -169,7 +177,7 @@ async function starterServices(req, res) {
           code: `${String(packCode).replace(/^pack-/, '').toUpperCase()}-${index + 1}`,
           name,
           description: `Professional ${name.toLowerCase()} from experienced local service specialists.`,
-          imageUrl: `/storefront/services/${packCode}/${slug}.jpg`
+          imageUrl: packCode==='pack-construction' ? '' : `/storefront/services/${packCode}/${slug}.jpg`
         };
       })
     }
