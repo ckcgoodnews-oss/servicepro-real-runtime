@@ -17,7 +17,7 @@ The .ae scope defines ink #151632, iris #5044DF, muted text #505670, soft backgr
 
 ## 4. Copy and actions
 
-“Build a CRM for your trade” leads to Start building or Browse marketplace. “From template to first job” walks through choosing an industry, customization and launch. “Start with familiar work” links to specific previews. “Field operations, finally in sync” explains company boundaries and workflows. “Choose a plan for your team” compares current USD plans. Annual totals multiply the monthly rate by twelve. “Ready to build your CRM?” opens trial registration.
+“Build a CRM for your trade” leads to Start building or Browse marketplace. “From template to first job” walks through choosing an industry, customization and launch. “Start with familiar work” links to specific previews. “Field operations, finally in sync” explains company boundaries and workflows. “Choose a plan for your team” compares current USD plans. New workspaces receive 15% off twelve monthly payments when billed annually, including extra seats. Existing workspaces retain their previous terms. Enterprise prices are minimum quotes. “Ready to build your CRM?” opens trial registration.
 
 “Find your industry CRM” supports task and industry searches. Live preview opens the drawer. Use template preselects an industry for new trials. Authorized administrators deploy to the named workspace. A blank workspace is offered for searches without results.
 

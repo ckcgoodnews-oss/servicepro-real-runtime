@@ -1,3 +1,4 @@
+const {rates,quote}=require('../services/serviceProPricing');
 const crypto = require('crypto');
 const { sendJson } = require('../utils/http');
 const trialService = require('../services/trialService');
@@ -66,7 +67,9 @@ async function register(req,res){
     const trial=await r.trials.create({id:crypto.randomUUID(),tenantId,email:normalized,name,companyName,
       phone,industry,teamSize,source,campaign,plan:trialService.TRIAL_PLAN,status:'pending_verification',
       verificationTokenHash:trialService.hashToken(token),startedAt:now,expiresAt:trialService.trialExpiresAt(now),
-      metadata:{verificationSent:now}});
+      metadata:{verificationSent:now,
+        preferredPlan:['starter','professional'].includes(req.body.plan)?req.body.plan:'',
+        billingInterval:req.body.billingInterval==='annual'?'annual':'monthly'}});
     if(!trial)throw Error('Trial creation failed');
     const user=await r.users.create({tenantId,email:normalized,name,password,roles:['owner','admin']});
     if(!user)throw Error('Account creation failed');
@@ -132,12 +135,13 @@ async function resendVerification(req,res){
  * Current trial status. Requires auth.
  */
 async function status(req, res) {
+  const pricing={...await rates(req.context.repositories.store,req.context.tenantId),workspace:req.context.tenantId};
   const tenantId = req.context.tenantId;
   const trial = await req.context.repositories.trials.findByTenantId(tenantId);
 
   if (!trial) {
     // Not a trial tenant — return active/paid status
-    return sendJson(res, 200, { data: { isTrial: false, status: 'active', plan: 'paid' } });
+    return sendJson(res, 200, { data: { pricing, isTrial: false, status: 'active', plan: 'paid' } });
   }
 
   const currentStatus = require('../services/trialMarketplaceService').trialStatusFromRecord(trial);
@@ -145,6 +149,7 @@ async function status(req, res) {
   const entitlements = trialService.trialEntitlements();
 
   return sendJson(res, 200, { data: {
+    pricing, preferredPlan:trial.metadata?.preferredPlan, billingInterval:trial.metadata?.billingInterval,
     isTrial: true,
     status: currentStatus,
     plan: trial.plan || entitlements.plan,
@@ -329,7 +334,13 @@ async function completeOnboardingStep(req, res, stepKey) {
  */
 async function upgradeRequest(req, res) {
   const tenantId = req.context.tenantId;
-  const { plan, message } = req.body || {};
+  const {message}=req.body||{};
+  const pricing=await rates(req.context.repositories.store,tenantId);
+  let estimate;
+  try { estimate=quote(pricing,req.body||{}); }
+  catch(err){return invalid(res,err.message);}
+  if((req.body?.version && req.body.version!==pricing.version) || (req.body?.workspace && req.body.workspace!==tenantId))
+    return invalid(res,'Workspace changed. Reload pricing before requesting an upgrade.',409);
 
   const trial = await req.context.repositories.trials.findByTenantId(tenantId);
 
@@ -338,23 +349,19 @@ async function upgradeRequest(req, res) {
     tenantId,
     userId: req.context.userId,
     email: req.context.email,
-    requestedPlan: plan || 'professional',
+    requestedPlan: estimate.plan, estimate,
     message: message || '',
     trialId: trial?.id || null,
     requestedAt: new Date().toISOString()
   };
 
-  // Store as audit event if available
   try {
-    if (req.context.repositories.audit?.create) {
-      await req.context.repositories.audit.create({
-        tenantId,
-        userId: req.context.userId,
-        action: 'trial.upgrade_requested',
-        metadata: request
-      });
-    }
-  } catch { /* graceful */ }
+    await req.context.repositories.audit.create(tenantId,{
+      actorId:req.context.userId,actorType:'user',action:'trial.upgrade_requested',metadata:request
+    });
+  } catch {
+    return invalid(res,'Could not save the upgrade request. Please retry.',503);
+  }
 
   return sendJson(res, 200, { data: {
     accepted: true,

@@ -41,7 +41,7 @@ function createWorkspaceRepository(store) {
         let tenantKey = base.startsWith('tenant_') ? base : `tenant_${base}`;
         let suffix = 2;
         while (data.tenants.some(row => row.tenantKey === tenantKey)) tenantKey = `${base}_${suffix++}`;
-        const row = { id: makeId('tenant'), tenantKey, name: String(input.name || tenantKey).trim(), createdAt: now() };
+        const row = { id: makeId('tenant'), rateCard:'v2', tenantKey, name: String(input.name || tenantKey).trim(), createdAt: now() };
         data.tenants.push(row);
         store.write(data);
         return { id: row.id, tenantId: row.tenantKey, name: row.name };

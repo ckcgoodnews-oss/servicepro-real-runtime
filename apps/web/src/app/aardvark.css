@@ -95,7 +95,7 @@
 .aeCaps p{color:#cfcee1}
 .aePlans article{display:block;cursor:default}
 .aePlans article:nth-child(2){border:2px solid var(--iris);box-shadow:var(--lift)}
-.aePlans strong{display:inline-block;font-size:38px;letter-spacing:-.05em;margin:17px 0}
+.aePlans strong{display:inline-block;font-size:clamp(27px,2.6vw,36px);letter-spacing:-.05em;margin:17px 0}
 .aePlans b{display:block}.aePlans p{min-height:105px}
 .aeSwitch{display:flex;gap:5px}
 .ae #faq{padding-top:0}

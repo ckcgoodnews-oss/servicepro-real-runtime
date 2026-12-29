@@ -46,6 +46,7 @@ export function TrialRegisterForm() {
       teamSize: data.get('teamSize') || '',
       source,
       campaign,
+      billingInterval:searchParams.get('billing')==='annual'?'annual':'monthly',
       plan
     };
 
@@ -81,6 +82,7 @@ export function TrialRegisterForm() {
 
   return (
     <form onSubmit={submit} className="trial-form">
+      {['starter','professional'].includes(plan) && <p>Selected for after your trial: <strong>{plan==='starter'?'Starter':'Professional'} ({searchParams.get('billing')==='annual'?'annual':'monthly'})</strong>. No automatic charge.</p>}
       {preselectedIndustry && <p>Starting with <strong>{items.find(i=>i.code==='pack-'+preselectedIndustry)?.name || 'a custom workspace'}</strong></p>}
       <div className="trial-step" style={{display:step==='info'?'grid':'none'}}>
           <label>

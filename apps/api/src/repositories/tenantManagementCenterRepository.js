@@ -371,7 +371,7 @@ function createJsonImpl(store) {
       d.tenants ||= [];
       const tenantKey = input.tenantId || `tenant_${makeId('t')}`;
       if (d.tenants.some(t => t.tenantKey === tenantKey)) return null;
-      const tenant = { id: makeId('tenant'), tenantKey, name: input.name || tenantKey, createdAt: now() };
+      const tenant = { id: makeId('tenant'), rateCard:'v2', tenantKey, name: input.name || tenantKey, createdAt: now() };
       d.tenants.push(tenant);
 
       // Create admin record
