@@ -193,6 +193,7 @@ async function router(req, res) {
   if (projectPhoto && req.method === 'GET') return require('./routes/lgMarketplace').marketplace(req,res,projectPhoto[1],projectPhoto[2]);
   const construction = req.url.match(/^\/api\/public\/construction\/([a-z0-9_-]{1,100})$/i);
   if (construction) return require('./routes/lgMarketplace').marketplace(req, res, construction[1]);
+  if(req.url==='/api/public/construction-reviews/lgc'&&['GET','POST'].includes(req.method))return require('./routes/constructionReviews').reviews(req,res);
   const toolsMatch=req.url.match(/^\/api\/public\/workspace-tools\/([a-z0-9_-]{1,100})$/i);
   if(toolsMatch&&['GET','POST'].includes(req.method))return require('./routes/workspaceTools').publicTools(req,res,toolsMatch[1]);
   const publicStorefrontMatch=req.url.match(/^\/api\/public\/storefront\/([^/?]+)$/);
@@ -345,6 +346,10 @@ async function router(req, res) {
     if (!(await moduleAccessGuard(req,res))) return;
     await attachOperationalTenant(req);
     if (await trialAccessGuard(req, res)) return;
+    if(req.url==='/api/v1/tenant/construction-reviews'&&['GET','POST'].includes(req.method)){
+      if(!requirePermission(PERMISSIONS.TENANT_SETTINGS_WRITE)(req,res))return;
+      return require('./routes/constructionReviews').reviews(req,res,true);
+    }
     if(req.url==='/api/v1/workspace-tools'&&['GET','POST'].includes(req.method))return require('./routes/workspaceTools').workspace(req,res);
     if(req.url==='/api/v1/platform/tool-requests'&&['GET','POST'].includes(req.method))return require('./routes/workspaceTools').queue(req,res);
   }

@@ -3,6 +3,7 @@
 import { ServiceSearch } from './ServiceSearch';
 import { FormEvent, useEffect, useState } from 'react';
 import { catalog as construction } from '@/app/marketplace/construction/catalog';
+import {SiteReviews} from '@/app/marketplace/construction/Reviews';
 import { authFetch } from '@/auth/session';
 import {
   SERVICE_IMAGE_OPTIONS as SERVICE_IMAGE_LIBRARY,
@@ -564,6 +565,7 @@ export function StorefrontBuilder() {
         <button type="button" className="button button-small" onClick={() => { (document.getElementById('storefront-form') as HTMLFormElement)?.requestSubmit(); }}>{published ? 'Save & publish' : 'Save draft'}</button>
       </section>
 
+      {branding.publicSlug==='lgc' && branding.constructionHomepage && <SiteReviews admin/>}
       <form className="storefront-service-add" id="add-service-page" onSubmit={addService}>
         <div>
           <span className="storefront-add-kicker">Additional public page</span>

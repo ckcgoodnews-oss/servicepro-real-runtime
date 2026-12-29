@@ -2,7 +2,7 @@ import Market from '../Market';
 import { catalog } from '../catalog';
 export const dynamicParams = false;
 export function generateStaticParams(){
-  return ['gallery','process','quote', ...catalog.map(s=>s.slug)].map(section=>({section}));
+  return ['gallery','process','quote','services','service-area','reviews','write-review', ...catalog.map(s=>s.slug)].map(section=>({section}));
 }
 type Props = {params:Promise<{section:string}>};
 export async function generateMetadata({params}:Props){

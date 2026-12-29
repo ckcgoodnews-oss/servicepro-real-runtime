@@ -9,7 +9,14 @@ export function metadata(url, data) {
   if (!data?.companyName || !Array.isArray(data.services) || !business || data.construction) return null;
   const market = url.pathname.startsWith('/marketplace/construction/');
   const section = market ? url.pathname.split('/')[3] : '';
-  if (section && !routes.includes(section) && !['gallery','process'].includes(section)) return null;
+  const extra = business==='lgc' && data.design==='greenwood' ? {
+    services:['Construction Services','Explore the construction and remodeling services available from L & G Construction.'],
+    'service-area':['Service Area','Check coverage in Johnson County and Greater Indianapolis for your project.'],
+    reviews:['Customer Reviews','Read selected Google reviews and customer feedback about L & G Construction.'],
+    'write-review':['Write a Review','Share feedback on your project with L & G Construction.']
+  } : {};
+  const pageInfo=Object.hasOwn(extra,section) ? extra[section] : null;
+  if (section && !pageInfo && !routes.includes(section) && !['gallery','process'].includes(section)) return null;
   const key = market ? 'item' : 'service';
   const id = url.searchParams.get(key);
   const route = s => routes[s.trade-1] || 'construction';
@@ -24,14 +31,14 @@ export function metadata(url, data) {
   const area = clean(data.area || data.serviceArea);
   const company = clean(data.companyName);
   const place = data.design==='greenwood' && area.startsWith('Greenwood,') ? 'Greenwood, IN' : area.split(/,| & /)[0];
-  const label = clean(service?.seoTitle) || clean(service?.searchLabel) || clean(service?.name) || (section==='gallery' ? 'Project Gallery' : section==='process' ? 'Construction Process' :
+  const label = pageInfo?.[0] || clean(service?.seoTitle) || clean(service?.searchLabel) || clean(service?.name) || (section==='gallery' ? 'Project Gallery' : section==='process' ? 'Construction Process' :
     market ? 'Construction & Remodeling' : clean(data.tagline) || data.services.slice(0,2).map(s=>s.name).join(' & '));
   const local = place && !label.toLowerCase().includes(place.toLowerCase()) ? ' in '+place : '';
   const title = label ? label+local+' | '+company : company+local;
-  const desc = service ? clean(service.description) || clean(service.pageBody) :
+  const desc = pageInfo?.[1] || (service ? clean(service.description) || clean(service.pageBody) :
     section==='gallery' ? 'Browse project photos from '+company+' by service.' :
     section==='process' ? 'See how '+company+' plans construction projects from the first consultation to the final walkthrough.' :
-    clean(data.description) || data.services.slice(0,4).map(s=>s.name).join(', ');
+    clean(data.description) || data.services.slice(0,4).map(s=>s.name).join(', '));
   const text = desc || title;
   const description = text.length>165 ? text.slice(0,162).replace(/\s+\S*$/,'')+'…' : text;
   const provider = {'@type':'Organization',name:company,url:origin+'/?business='+encodeURIComponent(business)};

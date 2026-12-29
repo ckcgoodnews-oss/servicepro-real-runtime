@@ -68,7 +68,7 @@ export default function Market({section}:{section:string}){
  });
  const current=trades.find(s=>(s.slug===section || (!section && query?.has('item'))) && (!query?.has('item') || query.get('item')===s.id));
  const itemLink=(id:string)=>suffix+(suffix?'&':'?')+'item='+encodeURIComponent(id);
- if(!current && ((!section && query?.has('item')) || !['','gallery','process','quote'].includes(section))) return <main className="lgMarket"><section><h1>Service unavailable</h1><a href={home}>All services</a></section></main>;
+ if(!current && ((!section && query?.has('item')) || !['','gallery','process','quote'].includes(section) && !(business==='lgc' && site?.design==='greenwood' && ['services','service-area','reviews','write-review'].includes(section)))) return <main className="lgMarket"><section><h1>Service unavailable</h1><a href={home}>All services</a></section></main>;
  const gallery=section==='gallery';
  const filtered=trades.filter(s=>[s.name,s.group,s.summary,...s.scope].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
  if(site?.design==='greenwood' && business) return <Greenwood site={site} company={company} business={business} home={home}
