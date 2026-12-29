@@ -1,0 +1,903 @@
+[
+  {
+    "code": "pack-plumbing",
+    "name": "Plumbing Operations Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Pricebook categories, equipment types, checklists, and job templates for residential and commercial plumbing.",
+    "provider": "ServicePro",
+    "industries": [
+      "plumbing"
+    ],
+    "features": [
+      "Drain and sewer",
+      "Water heaters",
+      "Fixture service"
+    ],
+    "accentColor": "#247d70"
+  },
+  {
+    "code": "pack-hvac",
+    "name": "HVAC Service Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Maintenance plans, diagnostic checklists, equipment lifecycle fields, and seasonal service templates.",
+    "provider": "ServicePro",
+    "industries": [
+      "hvac"
+    ],
+    "features": [
+      "Heating and cooling",
+      "Maintenance agreements",
+      "Equipment commissioning"
+    ],
+    "accentColor": "#3c7ec4"
+  },
+  {
+    "code": "pack-carpet",
+    "name": "Carpet & Upholstery Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Room measurements, treatment notes, material tracking, and repeat-cleaning workflows.",
+    "provider": "ServicePro",
+    "industries": [
+      "carpet_cleaning"
+    ],
+    "features": [
+      "Room-based estimates",
+      "Treatment tracking",
+      "Recurring service"
+    ],
+    "accentColor": "#9b6f4f"
+  },
+  {
+    "code": "pack-landscape",
+    "name": "Landscaping Operations Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Property zones, crew visits, seasonal services, and material usage for lawn and landscape teams.",
+    "provider": "ServicePro",
+    "industries": [
+      "landscaping"
+    ],
+    "features": [
+      "Property zones",
+      "Crew routing",
+      "Seasonal work"
+    ],
+    "accentColor": "#56843f"
+  },
+  {
+    "code": "pack-electrical",
+    "name": "Electrical Contractor Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Circuit, panel, fixture, permit, and electrical safety workflows for residential and commercial electricians.",
+    "provider": "ServicePro",
+    "industries": [
+      "electrical"
+    ],
+    "features": [
+      "Panel schedules",
+      "Electrical inspections",
+      "Permit tracking"
+    ],
+    "accentColor": "#d49328"
+  },
+  {
+    "code": "pack-residential-cleaning",
+    "name": "Residential Cleaning Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Room-by-room scopes, recurring visits, crew checklists, and customer preference tracking for home cleaning teams.",
+    "provider": "ServicePro",
+    "industries": [
+      "residential_cleaning"
+    ],
+    "features": [
+      "Room checklists",
+      "Recurring plans",
+      "Customer preferences"
+    ],
+    "accentColor": "#5c91a8"
+  },
+  {
+    "code": "pack-commercial-cleaning",
+    "name": "Commercial Janitorial Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Facility zones, nightly routes, supply usage, inspections, and service-level tracking for janitorial operations.",
+    "provider": "ServicePro",
+    "industries": [
+      "commercial_cleaning"
+    ],
+    "features": [
+      "Facility zones",
+      "Quality inspections",
+      "Supply controls"
+    ],
+    "accentColor": "#397b89"
+  },
+  {
+    "code": "pack-pest-control",
+    "name": "Pest Control Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Treatment plans, chemical application logs, device monitoring, and recurring inspection workflows.",
+    "provider": "ServicePro",
+    "industries": [
+      "pest_control"
+    ],
+    "features": [
+      "Treatment records",
+      "Device monitoring",
+      "Compliance logs"
+    ],
+    "accentColor": "#75613b"
+  },
+  {
+    "code": "pack-roofing",
+    "name": "Roofing Contractor Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Roof measurements, inspection findings, material takeoffs, storm claims, and installation milestones.",
+    "provider": "ServicePro",
+    "industries": [
+      "roofing"
+    ],
+    "features": [
+      "Roof diagrams",
+      "Material takeoffs",
+      "Claims documentation"
+    ],
+    "accentColor": "#8a4f42"
+  },
+  {
+    "code": "pack-garage-door",
+    "name": "Garage Door Service Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Door and opener asset records, safety inspections, spring-cycle tracking, and installation templates.",
+    "provider": "ServicePro",
+    "industries": [
+      "garage_door"
+    ],
+    "features": [
+      "Door assets",
+      "Safety checks",
+      "Spring lifecycle"
+    ],
+    "accentColor": "#596879"
+  },
+  {
+    "code": "pack-appliance-repair",
+    "name": "Appliance Repair Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Model and serial lookup, diagnostic codes, warranty status, parts ordering, and repair histories.",
+    "provider": "ServicePro",
+    "industries": [
+      "appliance_repair"
+    ],
+    "features": [
+      "Model diagnostics",
+      "Parts tracking",
+      "Warranty service"
+    ],
+    "accentColor": "#536fa3"
+  },
+  {
+    "code": "pack-handyman",
+    "name": "Handyman Services Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Flexible task lists, multi-skill estimates, small-project scheduling, and customer punch lists.",
+    "provider": "ServicePro",
+    "industries": [
+      "handyman"
+    ],
+    "features": [
+      "Multi-task jobs",
+      "Project punch lists",
+      "Flexible estimates"
+    ],
+    "accentColor": "#9a7041"
+  },
+  {
+    "code": "pack-painting",
+    "name": "Painting Contractor Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Surface measurements, color and finish schedules, prep checklists, crew production, and material estimates.",
+    "provider": "ServicePro",
+    "industries": [
+      "painting"
+    ],
+    "features": [
+      "Color schedules",
+      "Surface measurements",
+      "Paint usage"
+    ],
+    "accentColor": "#9168a7"
+  },
+  {
+    "code": "pack-pressure-washing",
+    "name": "Pressure Washing Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Surface-area pricing, chemical mixes, before-and-after documentation, and property protection checklists.",
+    "provider": "ServicePro",
+    "industries": [
+      "pressure_washing"
+    ],
+    "features": [
+      "Area-based pricing",
+      "Chemical tracking",
+      "Photo documentation"
+    ],
+    "accentColor": "#287fa1"
+  },
+  {
+    "code": "pack-pool-spa",
+    "name": "Pool & Spa Service Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Water chemistry readings, equipment assets, recurring routes, repair history, and seasonal opening or closing.",
+    "provider": "ServicePro",
+    "industries": [
+      "pool_spa"
+    ],
+    "features": [
+      "Chemistry logs",
+      "Route service",
+      "Seasonal care"
+    ],
+    "accentColor": "#238aa2"
+  },
+  {
+    "code": "pack-locksmith-security",
+    "name": "Locksmith & Security Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Lock, key, access-control, and security hardware records with restricted service documentation.",
+    "provider": "ServicePro",
+    "industries": [
+      "locksmith_security"
+    ],
+    "features": [
+      "Key records",
+      "Access control",
+      "Security hardware"
+    ],
+    "accentColor": "#47566a"
+  },
+  {
+    "code": "pack-tree-care",
+    "name": "Tree Care & Arborist Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Tree inventory, risk assessments, treatment plans, crew equipment, and site safety workflows.",
+    "provider": "ServicePro",
+    "industries": [
+      "tree_care"
+    ],
+    "features": [
+      "Tree inventory",
+      "Risk assessments",
+      "Treatment plans"
+    ],
+    "accentColor": "#3f7749"
+  },
+  {
+    "code": "pack-snow-removal",
+    "name": "Snow & Ice Management Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Weather-triggered dispatch, site maps, material application, equipment logs, and proof-of-service records.",
+    "provider": "ServicePro",
+    "industries": [
+      "snow_removal"
+    ],
+    "features": [
+      "Storm dispatch",
+      "Salt usage",
+      "Proof of service"
+    ],
+    "accentColor": "#6688a6"
+  },
+  {
+    "code": "pack-irrigation",
+    "name": "Irrigation Service Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Zone maps, controller settings, seasonal startups, winterization, leak repairs, and water-use notes.",
+    "provider": "ServicePro",
+    "industries": [
+      "irrigation"
+    ],
+    "features": [
+      "Zone maps",
+      "Controller records",
+      "Winterization"
+    ],
+    "accentColor": "#3d8d73"
+  },
+  {
+    "code": "pack-septic",
+    "name": "Septic & Wastewater Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Tank and system records, pumping schedules, inspections, disposal manifests, and regulatory documentation.",
+    "provider": "ServicePro",
+    "industries": [
+      "septic"
+    ],
+    "features": [
+      "System assets",
+      "Pumping history",
+      "Disposal records"
+    ],
+    "accentColor": "#75684c"
+  },
+  {
+    "code": "pack-chimney-fireplace",
+    "name": "Chimney & Fireplace Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Inspection levels, appliance records, sweeping checklists, repair findings, and safety documentation.",
+    "provider": "ServicePro",
+    "industries": [
+      "chimney_fireplace"
+    ],
+    "features": [
+      "Inspection levels",
+      "Sweeping records",
+      "Safety findings"
+    ],
+    "accentColor": "#9b513d"
+  },
+  {
+    "code": "pack-solar",
+    "name": "Solar Service Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Array, inverter, battery, commissioning, production, inspection, and maintenance workflows.",
+    "provider": "ServicePro",
+    "industries": [
+      "solar"
+    ],
+    "features": [
+      "System commissioning",
+      "Production checks",
+      "Battery service"
+    ],
+    "accentColor": "#c48728"
+  },
+  {
+    "code": "pack-home-inspection",
+    "name": "Home Inspection Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Property systems, structured findings, severity ratings, photo evidence, and client-ready inspection summaries.",
+    "provider": "ServicePro",
+    "industries": [
+      "home_inspection"
+    ],
+    "features": [
+      "Structured findings",
+      "Photo evidence",
+      "Client reports"
+    ],
+    "accentColor": "#637389"
+  },
+  {
+    "code": "pack-restoration",
+    "name": "Restoration & Remediation Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Water, fire, mold, and disaster-loss documentation with moisture readings and equipment placement.",
+    "provider": "ServicePro",
+    "industries": [
+      "restoration"
+    ],
+    "features": [
+      "Moisture mapping",
+      "Equipment logs",
+      "Loss documentation"
+    ],
+    "accentColor": "#7d5b8f"
+  },
+  {
+    "code": "pack-moving",
+    "name": "Moving Services Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Inventory surveys, crew and truck assignments, valuation options, signatures, and delivery confirmation.",
+    "provider": "ServicePro",
+    "industries": [
+      "moving"
+    ],
+    "features": [
+      "Inventory surveys",
+      "Truck planning",
+      "Delivery proof"
+    ],
+    "accentColor": "#4f72a3"
+  },
+  {
+    "code": "pack-junk-removal",
+    "name": "Junk Removal Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Volume-based estimates, disposal categories, donation tracking, truck capacity, and load documentation.",
+    "provider": "ServicePro",
+    "industries": [
+      "junk_removal"
+    ],
+    "features": [
+      "Volume pricing",
+      "Load capacity",
+      "Disposal tracking"
+    ],
+    "accentColor": "#77704b"
+  },
+  {
+    "code": "pack-window-gutter",
+    "name": "Window & Gutter Cleaning Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Story, pane, linear-foot, and access-based estimating with safety and recurring-service checklists.",
+    "provider": "ServicePro",
+    "industries": [
+      "window_gutter"
+    ],
+    "features": [
+      "Measurement pricing",
+      "Access notes",
+      "Recurring routes"
+    ],
+    "accentColor": "#38859a"
+  },
+  {
+    "code": "pack-flooring",
+    "name": "Flooring Installation Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Room measurements, material and waste calculations, subfloor findings, installation stages, and care guidance.",
+    "provider": "ServicePro",
+    "industries": [
+      "flooring"
+    ],
+    "features": [
+      "Room takeoffs",
+      "Waste factors",
+      "Install milestones"
+    ],
+    "accentColor": "#8a6949"
+  },
+  {
+    "code": "pack-property-maintenance",
+    "name": "Property Maintenance Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Multi-site preventive maintenance, inspections, vendor coordination, and owner reporting for managed properties.",
+    "provider": "ServicePro",
+    "industries": [
+      "property_maintenance"
+    ],
+    "features": [
+      "Multi-site assets",
+      "Preventive plans",
+      "Owner reporting"
+    ],
+    "accentColor": "#56705f"
+  },
+  {
+    "code": "pack-fencing",
+    "name": "Fence & Gate Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Linear-foot estimates, material layouts, post spacing, gate hardware, permits, and installation milestones.",
+    "provider": "ServicePro",
+    "industries": [
+      "fencing"
+    ],
+    "features": [
+      "Linear estimates",
+      "Material layouts",
+      "Gate hardware"
+    ],
+    "accentColor": "#7f674c"
+  },
+  {
+    "code": "pack-concrete-masonry",
+    "name": "Concrete & Masonry Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Flatwork and structural estimates, pour schedules, mix specifications, cure tracking, and finish documentation.",
+    "provider": "ServicePro",
+    "industries": [
+      "concrete_masonry"
+    ],
+    "features": [
+      "Pour scheduling",
+      "Mix specifications",
+      "Cure tracking"
+    ],
+    "accentColor": "#7a7a7a"
+  },
+  {
+    "code": "pack-insulation",
+    "name": "Insulation & Weatherization Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "R-value calculations, material coverage, blower-door test results, energy audit findings, and rebate documentation.",
+    "provider": "ServicePro",
+    "industries": [
+      "insulation"
+    ],
+    "features": [
+      "Energy audits",
+      "R-value tracking",
+      "Rebate documentation"
+    ],
+    "accentColor": "#a89040"
+  },
+  {
+    "code": "pack-glass-mirror",
+    "name": "Glass & Mirror Service Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Opening measurements, glass types, hardware specifications, safety glazing compliance, and installation staging.",
+    "provider": "ServicePro",
+    "industries": [
+      "glass_mirror"
+    ],
+    "features": [
+      "Custom measurements",
+      "Glass specifications",
+      "Safety compliance"
+    ],
+    "accentColor": "#5a9ebc"
+  },
+  {
+    "code": "pack-elevator",
+    "name": "Elevator & Escalator Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Unit asset records, inspection cycles, load testing logs, code compliance, and modernization project tracking.",
+    "provider": "ServicePro",
+    "industries": [
+      "elevator"
+    ],
+    "features": [
+      "Inspection cycles",
+      "Load testing",
+      "Code compliance"
+    ],
+    "accentColor": "#4a5d7a"
+  },
+  {
+    "code": "pack-fire-protection",
+    "name": "Fire Protection Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Sprinkler system inspections, extinguisher service tags, alarm panel testing, deficiency tracking, and compliance reports.",
+    "provider": "ServicePro",
+    "industries": [
+      "fire_protection"
+    ],
+    "features": [
+      "Sprinkler inspections",
+      "Extinguisher service",
+      "Compliance reporting"
+    ],
+    "accentColor": "#c94433"
+  },
+  {
+    "code": "pack-generator",
+    "name": "Generator & Backup Power Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Generator asset records, load bank testing, fuel system maintenance, transfer switch checks, and runtime logs.",
+    "provider": "ServicePro",
+    "industries": [
+      "generator"
+    ],
+    "features": [
+      "Load testing",
+      "Fuel tracking",
+      "Transfer switch checks"
+    ],
+    "accentColor": "#5b8a3e"
+  },
+  {
+    "code": "pack-well-water",
+    "name": "Well & Water Treatment Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Well records, pump specifications, water quality testing, filtration maintenance, and treatment system monitoring.",
+    "provider": "ServicePro",
+    "industries": [
+      "well_water"
+    ],
+    "features": [
+      "Water quality tests",
+      "Pump records",
+      "Filter maintenance"
+    ],
+    "accentColor": "#3a7d9e"
+  },
+  {
+    "code": "pack-paving",
+    "name": "Paving & Sealcoating Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Area measurements, material tonnage, base preparation, overlay specifications, and cure or dry-time tracking.",
+    "provider": "ServicePro",
+    "industries": [
+      "paving"
+    ],
+    "features": [
+      "Area takeoffs",
+      "Material tonnage",
+      "Cure scheduling"
+    ],
+    "accentColor": "#5c5c5c"
+  },
+  {
+    "code": "pack-demolition",
+    "name": "Demolition & Hauling Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Scope of tear-down, hazardous material identification, debris volume, disposal manifests, and safety documentation.",
+    "provider": "ServicePro",
+    "industries": [
+      "demolition"
+    ],
+    "features": [
+      "Hazmat identification",
+      "Debris volumes",
+      "Disposal manifests"
+    ],
+    "accentColor": "#8c5a3a"
+  },
+  {
+    "code": "pack-auto-repair",
+    "name": "Auto Repair Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Vehicle intake, diagnostic codes, repair orders, parts sourcing, labor tracking, and customer communication for general auto repair shops.",
+    "provider": "ServicePro",
+    "industries": [
+      "auto_repair"
+    ],
+    "features": [
+      "Repair orders",
+      "Diagnostic codes",
+      "Parts sourcing"
+    ],
+    "accentColor": "#3d5c8a"
+  },
+  {
+    "code": "pack-oil-lube",
+    "name": "Oil Change & Lube Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Quick-service scheduling, fluid tracking, mileage-based reminders, multi-bay management, and upsell checklists.",
+    "provider": "ServicePro",
+    "industries": [
+      "oil_lube"
+    ],
+    "features": [
+      "Service intervals",
+      "Fluid tracking",
+      "Bay management"
+    ],
+    "accentColor": "#6b6b2e"
+  },
+  {
+    "code": "pack-tire-service",
+    "name": "Tire & Alignment Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Tire inventory, fitment lookup, tread measurements, alignment records, seasonal rotation reminders, and fleet tire tracking.",
+    "provider": "ServicePro",
+    "industries": [
+      "tire_service"
+    ],
+    "features": [
+      "Tire inventory",
+      "Alignment records",
+      "Rotation reminders"
+    ],
+    "accentColor": "#4a4a4a"
+  },
+  {
+    "code": "pack-transmission",
+    "name": "Transmission & Drivetrain Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Rebuild documentation, fluid analysis, torque specifications, parts lifecycle, and warranty tracking for drivetrain specialists.",
+    "provider": "ServicePro",
+    "industries": [
+      "transmission"
+    ],
+    "features": [
+      "Rebuild tracking",
+      "Fluid analysis",
+      "Warranty records"
+    ],
+    "accentColor": "#7a4a3a"
+  },
+  {
+    "code": "pack-auto-body",
+    "name": "Auto Body & Collision Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Damage assessment, insurance estimate coordination, paint matching, repair stages, and photo documentation for body shops.",
+    "provider": "ServicePro",
+    "industries": [
+      "auto_body"
+    ],
+    "features": [
+      "Damage assessment",
+      "Insurance coordination",
+      "Paint matching"
+    ],
+    "accentColor": "#5a3a6a"
+  },
+  {
+    "code": "pack-auto-electrical",
+    "name": "Auto Electrical & Diagnostics Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Wiring diagrams, sensor testing, ECU programming, battery health tracking, and electrical fault documentation.",
+    "provider": "ServicePro",
+    "industries": [
+      "auto_electrical"
+    ],
+    "features": [
+      "Sensor testing",
+      "ECU records",
+      "Battery tracking"
+    ],
+    "accentColor": "#3a6a5a"
+  },
+  {
+    "code": "pack-brake-suspension",
+    "name": "Brake & Suspension Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Pad measurements, rotor thickness, suspension geometry, component wear tracking, and road-test documentation.",
+    "provider": "ServicePro",
+    "industries": [
+      "brake_suspension"
+    ],
+    "features": [
+      "Pad measurements",
+      "Geometry records",
+      "Wear tracking"
+    ],
+    "accentColor": "#8a3a3a"
+  },
+  {
+    "code": "pack-exhaust-emissions",
+    "name": "Exhaust & Emissions Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Emissions test results, catalytic converter records, leak diagnosis, state inspection compliance, and muffler service documentation.",
+    "provider": "ServicePro",
+    "industries": [
+      "exhaust_emissions"
+    ],
+    "features": [
+      "Emissions testing",
+      "Converter records",
+      "State compliance"
+    ],
+    "accentColor": "#5c7a4a"
+  },
+  {
+    "code": "pack-auto-detailing",
+    "name": "Auto Detailing Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "Detail packages, interior and exterior checklists, paint correction stages, ceramic coating records, and customer vehicle profiles.",
+    "provider": "ServicePro",
+    "industries": [
+      "auto_detailing"
+    ],
+    "features": [
+      "Detail packages",
+      "Paint correction",
+      "Coating records"
+    ],
+    "accentColor": "#2a5a7a"
+  },
+  {
+    "code": "pack-mobile-mechanic",
+    "name": "Mobile Mechanic Pack",
+    "itemType": "service_pack",
+    "category": "industry",
+    "description": "On-site service routing, tool inventory, customer location management, roadside diagnostics, and mobile payment processing.",
+    "provider": "ServicePro",
+    "industries": [
+      "mobile_mechanic"
+    ],
+    "features": [
+      "Mobile routing",
+      "On-site service",
+      "Roadside diagnostics"
+    ],
+    "accentColor": "#6a5a2a"
+  },
+  {
+    "code": "connector-accounting",
+    "name": "Accounting Connector",
+    "itemType": "connector",
+    "category": "finance",
+    "description": "Synchronize customers, invoices, payments, and tax-ready summaries with your accounting platform.",
+    "provider": "ServicePro",
+    "industries": [
+      "all"
+    ],
+    "features": [
+      "Invoice sync",
+      "Payment matching",
+      "Customer sync"
+    ],
+    "accentColor": "#7256a1"
+  },
+  {
+    "code": "connector-payments",
+    "name": "Payments Connector",
+    "itemType": "connector",
+    "category": "payments",
+    "description": "Accept cards and bank payments while keeping ServicePro invoice balances current.",
+    "provider": "ServicePro",
+    "industries": [
+      "all"
+    ],
+    "features": [
+      "Card payments",
+      "Bank payments",
+      "Automatic reconciliation"
+    ],
+    "accentColor": "#315ea8"
+  },
+  {
+    "code": "theme-evergreen",
+    "name": "Evergreen Workspace Theme",
+    "itemType": "theme",
+    "category": "appearance",
+    "description": "A calm, high-contrast workspace theme designed for field-service offices and mobile crews.",
+    "provider": "ServicePro",
+    "industries": [
+      "all"
+    ],
+    "features": [
+      "Accessible contrast",
+      "Office and field views",
+      "Light and dark modes"
+    ],
+    "accentColor": "#1c7c68"
+  },
+  {
+    "code": "extension-communications",
+    "name": "Customer Communications",
+    "itemType": "extension",
+    "category": "customer_experience",
+    "description": "Reusable appointment, arrival, estimate, invoice, and follow-up messages for any service business.",
+    "provider": "ServicePro",
+    "industries": [
+      "all"
+    ],
+    "features": [
+      "Appointment reminders",
+      "On-my-way alerts",
+      "Review requests"
+    ],
+    "accentColor": "#c77a2e"
+  }
+]
