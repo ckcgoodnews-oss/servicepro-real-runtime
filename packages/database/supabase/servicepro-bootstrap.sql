@@ -19804,3 +19804,12 @@ FOR EACH ROW EXECUTE FUNCTION public.protect_site_admin_email();
 INSERT INTO postgres_runtime_migrations (version) VALUES ('783_site_admin_email_reservations.sql') ON CONFLICT (version) DO NOTHING;
 COMMIT;
 -- END SERVICEPRO MIGRATION 783_site_admin_email_reservations.sql
+
+-- BEGIN SERVICEPRO MIGRATION 787_construction_marketplace.sql
+BEGIN;
+INSERT INTO service_marketplace_items(code,name,item_type,category,description,industries,features,accent_color)
+VALUES ('pack-construction','Construction Marketplace','service_pack','industry','Install a customizable construction website with eight trades, project gallery, planning steps and quote requests.','["construction"]','["Interior & Exterior Carpentry","Professional Painting","Complete Remodeling","Flooring & Epoxy","Roofing & Siding","Insulation","Gutter Installation","New Construction"]','#984619')
+ON CONFLICT (code) DO NOTHING;
+INSERT INTO postgres_runtime_migrations (version) VALUES ('787_construction_marketplace.sql') ON CONFLICT (version) DO NOTHING;
+COMMIT;
+-- END SERVICEPRO MIGRATION 787_construction_marketplace.sql
