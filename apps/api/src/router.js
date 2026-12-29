@@ -21,6 +21,7 @@ const siteAdmins = require('./routes/siteAdmins');
 const platformTenantDashboard = require('./routes/platformTenantDashboard');
 const moduleAccess = require('./routes/moduleAccess');
 const publicStorefront = require('./routes/publicStorefront');
+const publicMarketplaceDirectory = require('./routes/publicMarketplaceDirectory');
 const { moduleAccessGuard } = require('./middleware/moduleAccessGuard');
 const workspaces = require('./routes/workspaces');
 const tenantManagement = require('./routes/tenantManagement');
@@ -186,6 +187,7 @@ async function router(req, res) {
   const publicStorefrontMatch=req.url.match(/^\/api\/public\/storefront\/([^/?]+)$/);
   if(publicStorefrontMatch&&req.method==='GET')return publicStorefront.profile(req,res,decodeURIComponent(publicStorefrontMatch[1]));
   if(publicStorefrontMatch&&req.method==='POST')return publicStorefront.requestService(req,res,decodeURIComponent(publicStorefrontMatch[1]));
+  if(req.url==='/api/public/marketplace/providers'&&req.method==='GET')return publicMarketplaceDirectory.directory(req,res);
   const publicBlogMatch = req.url.match(/^\/api\/public\/blog\/([^/?]+)$/);
   if (publicBlogMatch && req.method === 'GET') return blog.publicList(req, res, decodeURIComponent(publicBlogMatch[1]));
   const publicFinancingMatch = req.url.match(/^\/api\/public\/financing\/([^/?]+)$/);
