@@ -40,7 +40,7 @@ export function Art({item,priority=false}:{item:Item;priority?:boolean}){
  const image=key==='construction'?'construction':item.industries[0]?.replaceAll('_','-');
  const [failed,fail]=useState(false);
  return <div className={'aeArt '+(!isPack(item)?'addon':'')}>
- {isPack(item)&&!failed?<img width="1200" height="600" loading={priority?'eager':'lazy'} decoding="async" alt="" src={'/blueprints/'+image+'.webp'} onError={()=>fail(true)}/>:<strong>{title(item)}</strong>}
+ {isPack(item)&&!failed?<img style={{maxWidth:"100%"}} width="1200" height="600" loading={priority?'eager':'lazy'} decoding="async" alt="" src={'/blueprints/'+image+'.webp'} onError={()=>fail(true)}/>:<strong>{title(item)}</strong>}
  <small>{isPack(item)?'Industry CRM':item.itemType}</small></div>
 }
 const jobs:Record<string,string[]>={hvac:['AC tune-up','Airflow check','Heat pump service'],construction:['Kitchen remodel','Deck framing','Roof estimate'],plumbing:['Leak detection','Water heater','Drain cleaning'],electrical:['Panel upgrade','Lighting install','Outlet repair'],landscape:['Spring cleanup','Garden design','Lawn service']};

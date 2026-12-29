@@ -15,7 +15,7 @@
 .ae :focus-visible{outline:3px solid #867afc;outline-offset:3px}
 .ae :is(section,footer)[id]{scroll-margin-top:74px}
 .aeWrap{width:min(1210px,91%);margin:auto}
-.aeHeader{position:sticky;inset:0 0 auto;z-index:40;background:#fffffff7;border-bottom:1px solid var(--line);font-size:14px}
+.aeHeader{isolation:isolate;position:sticky;inset:0 0 auto;z-index:40;background:#fffffff7;border-bottom:1px solid var(--line);font-size:14px}
 .aeHeader>.aeWrap{min-height:76px}
 .aeHeader nav{display:flex;gap:clamp(18px,2.5vw,36px)}
 .aeHeader a:not(.aeBtn),.ae a.aeLogo{color:var(--ink)}
@@ -82,7 +82,7 @@
 .aeCard,.aePlans article{display:flex;flex-direction:column;background:white;border-radius:17px;overflow:hidden;border:1px solid var(--line);box-shadow:0 4px 10px #15163705;transition:box-shadow .2s,transform .2s;cursor:pointer}
 .ae .aeCard:hover{transform:translateY(-4px);box-shadow:var(--lift);text-decoration:none}
 .aeArt{aspect-ratio:2/1;position:relative;background:linear-gradient(120deg,#24215f,#6a62e1);overflow:hidden}
-.aeArt img{display:block;width:100%;height:100%;object-fit:cover}
+.aeArt img{display:block;max-width:100%;width:100%;height:100%;object-fit:cover}
 .aeArt small{position:absolute;top:14px;left:14px;background:#fffffff5;padding:5px 10px;border-radius:7px;color:#292450;font-size:12px;text-transform:capitalize;font-weight:700}
 .aeArt strong{display:block;padding:20% 8% 0;color:white;font-size:22px}
 .aeCard>div:last-child,.aePlans article{padding:24px;flex:1}
