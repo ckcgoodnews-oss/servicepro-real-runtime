@@ -1,0 +1,11 @@
+.planTools{display:grid;gap:20px;max-width:900px;margin:auto;padding:20px;overflow-wrap:anywhere}
+.planTools .panel,.planTools form,.planTools label,.planQueue{display:grid;gap:12px;min-width:0}
+.planTools article,.planQueue article{border-top:1px solid #cddad8;padding:14px 0}
+.planTools button,.planQueue button,.spAsk button{background:#157663;color:white;padding:10px 16px;border:none;border-radius:8px;font:inherit;width:fit-content;cursor:pointer}
+.planTools :is(input,textarea,select),.planQueue input,.spAsk input{max-width:100%;min-width:0;box-sizing:border-box;border:1px solid #8baba6;padding:10px;border-radius:7px;font:inherit}
+.planTools [role=status]:not(:empty){position:sticky;top:80px;background:#e5f4ef;color:#144038;z-index:4;padding:15px}
+.planTools :is(h1,h2,h3,p){margin:5px 0}
+.spAsk{width:min(90%,1020px);margin:36px auto;overflow-wrap:anywhere}
+.spAsk figure{margin:0}.spAsk img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.spAsk>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.spAsk form{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:20px 0}.spAsk label{display:grid;gap:6px;max-width:100%}

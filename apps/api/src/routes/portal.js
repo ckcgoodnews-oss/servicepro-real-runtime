@@ -81,7 +81,10 @@ function listInvoices(req, res) {
 
 function listEstimates(req, res) {
   Promise.resolve(req.context.repositories.estimates.list(req.context.tenantId))
-    .then(estimates => sendJson(res, 200, { data: estimates.filter(e => e.customerId === req.context.portalCustomerId) }));
+    .then(estimates => sendJson(res, 200, { data: estimates.filter(e => e.customerId === req.context.portalCustomerId && (req.context.planAccess?.legacy!==false||['sent','approved'].includes(e.status))).map(e=>req.context.planAccess?.legacy!==false?e:{
+        id:e.id,status:e.status,total:e.total,updatedAt:e.updatedAt,
+        lines:(e.lines||[]).map(({name,description,quantity,unitPrice})=>({name,description,quantity,unitPrice}))
+      }) }));
 }
 
 // --- Portal Ticket Integration (Wave 10) ---

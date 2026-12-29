@@ -139,10 +139,11 @@ async function status(req, res) {
   const pricing={...await rates(req.context.repositories.store,req.context.tenantId),workspace:req.context.tenantId};
   const tenantId = req.context.tenantId;
   const trial = await req.context.repositories.trials.findByTenantId(tenantId);
+  if(req.context.planAccess?.tier===0)return sendJson(res,200,{data:{pricing,isTrial:false,status:'activation_required',plan:'locked'}});
 
-  if (!trial) {
+  if (!trial || (req.context.planAccess?.plan && !req.context.planAccess.trial && req.context.planAccess.tier)) {
     // Not a trial tenant — return active/paid status
-    return sendJson(res, 200, { data: { pricing, isTrial: false, status: 'active', plan: 'paid' } });
+    return sendJson(res, 200, { data: { pricing, isTrial: false, status: 'active', plan:req.context.planAccess?.plan||'paid' } });
   }
 
   const currentStatus = require('../services/trialMarketplaceService').trialStatusFromRecord(trial);

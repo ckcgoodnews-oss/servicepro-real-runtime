@@ -1,6 +1,6 @@
 # ServicePro plan comparison
 
-The public checklist applies to new customers. It does not grant permissions or reprice accounts. The pricing API selects the active workspace's protected or current rate card. The calculator uses the current offer. Prices include billable users beyond 3 or 12 and discount the entire annual subtotal by 15%. Enterprise quotes start at the listed base. The comparison suggests the least expensive possible match, preferring confirmed inclusion over an unconfirmed option for priority support.
+The public checklist applies to new customers. The server checks the activated key independently. The pricing API selects the active workspace's protected or current rate card. The calculator uses the current offer. Prices include billable users beyond 3 or 12 and discount the entire annual subtotal by 15%. Enterprise quotes start at the listed base. The comparison suggests the least expensive possible match. Access for v2 workspaces requires an activated plan key or a verified limited trial. See owner-token-plans.md.
 
 ## Evidence and limits
 

@@ -17,4 +17,4 @@ export const stages = [
 ];
 export const base = '/marketplace/construction/';
 export type Offering = {id:string;projects?:string[];name:string;trade:number|null;description:string;pageHeadline?:string;pageBody?:string;benefits?:string;imageUrl?:string;startingPrice?:string};
-export type Site = {design?:'greenwood';headline?:string;description?:string;primary?:string;accent?:string;companyName:string;area?:string;services:Offering[]};
+export type Site = {workspaceTools?:boolean;whiteLabel?:boolean;design?:'greenwood';headline?:string;description?:string;primary?:string;accent?:string;companyName:string;area?:string;services:Offering[]};

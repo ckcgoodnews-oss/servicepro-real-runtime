@@ -181,7 +181,10 @@ async function router(req, res) {
     if (!(await authGuard(req, res))) return;
     return auth.logout(req, res);
   }
-  if (req.url === '/portal/login' && req.method === 'POST') return portal.login(req, res);
+  if (req.url === '/portal/login' && req.method === 'POST') {
+    if(!await require('./middleware/planGuard').guard(req,res))return;
+    return portal.login(req,res);
+  }
   if (req.url === '/tenant-profile' && req.method === 'GET') return tenantAdmin.getPublicProfile(req, res);
   if (req.url === '/api/public/blueprints' && req.method === 'GET') return require('./routes/blueprints').blueprints(req,res);
   const galleryImage = req.url.match(/^\/api\/public\/construction\/([a-z0-9_-]{1,100})\/gallery\/([a-f0-9-]{36})\/(thumb|full)$/i);
@@ -190,6 +193,8 @@ async function router(req, res) {
   if (projectPhoto && req.method === 'GET') return require('./routes/lgMarketplace').marketplace(req,res,projectPhoto[1],projectPhoto[2]);
   const construction = req.url.match(/^\/api\/public\/construction\/([a-z0-9_-]{1,100})$/i);
   if (construction) return require('./routes/lgMarketplace').marketplace(req, res, construction[1]);
+  const toolsMatch=req.url.match(/^\/api\/public\/workspace-tools\/([a-z0-9_-]{1,100})$/i);
+  if(toolsMatch&&['GET','POST'].includes(req.method))return require('./routes/workspaceTools').publicTools(req,res,toolsMatch[1]);
   const publicStorefrontMatch=req.url.match(/^\/api\/public\/storefront\/([^/?]+)$/);
   if(publicStorefrontMatch&&req.method==='GET')return publicStorefront.profile(req,res,decodeURIComponent(publicStorefrontMatch[1]));
   if(publicStorefrontMatch&&req.method==='POST')return publicStorefront.requestService(req,res,decodeURIComponent(publicStorefrontMatch[1]));
@@ -205,6 +210,9 @@ async function router(req, res) {
 
   if (req.url.startsWith('/portal/api/')) {
     if (!portalAuthGuard(req, res)) return;
+    if(!await require('./middleware/planGuard').guard(req,res))return;
+    const approval=req.url.match(/^\/portal\/api\/estimates\/([0-9a-f-]{36})\/approve$/i);
+    if(approval&&req.method==='POST'&&!req.context.planAccess.legacy)return require('./routes/workspaceTools').approve(req,res,approval[1]);
     if (req.url === '/portal/api/me' && req.method === 'GET') return portal.me(req, res);
     if (req.url === '/portal/api/tenant-profile' && req.method === 'GET') return tenantAdmin.getPublicProfile(req, res);
     if (req.url === '/portal/api/bookings' && req.method === 'GET') return portal.listBookings(req, res);
@@ -327,6 +335,7 @@ async function router(req, res) {
     const authorized = await authGuard(req, res);
     if (!authorized) return;
     if (req.url === '/api/v1/access/redeem' && req.method === 'POST') return platformAccess.redeem(req, res);
+    if(!await require('./middleware/planGuard').guard(req,res))return;
     if (!(await ownerAccessGuard(req, res))) return;
     if (req.url === '/api/v1/access/modules' && req.method === 'GET') return moduleAccess.mine(req,res);
     if (req.url === '/api/v1/team' && req.method === 'GET') return moduleAccess.teamList(req,res);
@@ -336,6 +345,8 @@ async function router(req, res) {
     if (!(await moduleAccessGuard(req,res))) return;
     await attachOperationalTenant(req);
     if (await trialAccessGuard(req, res)) return;
+    if(req.url==='/api/v1/workspace-tools'&&['GET','POST'].includes(req.method))return require('./routes/workspaceTools').workspace(req,res);
+    if(req.url==='/api/v1/platform/tool-requests'&&['GET','POST'].includes(req.method))return require('./routes/workspaceTools').queue(req,res);
   }
 
   if (req.url === '/api/v1/platform/tenant-dashboard' && req.method === 'GET') return platformTenantDashboard.dashboard(req, res);

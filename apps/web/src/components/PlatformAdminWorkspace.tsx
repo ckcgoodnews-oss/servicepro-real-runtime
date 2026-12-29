@@ -4,11 +4,13 @@ import {FormEvent, useCallback, useEffect, useMemo, useState} from 'react';
 import {authFetch} from '@/auth/session';
 import {ModuleChecklist} from '@/components/ModuleChecklist';
 import {PasswordInput} from '@/components/PasswordInput';
+import {SupportQueue} from './PlanWidgets';
 import {SiteAdminManagement} from '@/components/SiteAdminManagement';
 
 const availableModules = ['operations', 'crm', 'assets', 'inventory', 'billing', 'analytics', 'knowledge', 'communications', 'marketplace', 'administration'];
 
 type Owner = {
+  rateCard?:string; plan?:string; extra?:number;
   id: string;
   tenantId: string;
   email: string;
@@ -102,9 +104,11 @@ export function PlatformAdminWorkspace() {
   async function issue(event: FormEvent<HTMLFormElement>, owner: Owner) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
+    if(owner.rateCard==='v2'&&owner.entitlementId&&!window.confirm('Replace the current workspace key? Paid access will pause until the owner redeems the new key.'))return;
+    setToken('');
     const response = await authFetch(`/api/v1/platform/owners/${owner.id}/token`, {
       method: 'POST',
-      body: JSON.stringify({tenantId: owner.tenantId, days: Number(form.get('days'))})
+      body: JSON.stringify({tenantId: owner.tenantId, days: Number(form.get('days')),plan:form.get('plan'),extra:Number(form.get('extra'))})
     });
     const body = await response.json();
     if (!response.ok) { setError(body.error?.message || 'Issue failed'); return; }
@@ -210,18 +214,24 @@ export function PlatformAdminWorkspace() {
           <label>Owner email<input name="email" type="email" required /></label>
           <label>Temporary password<PasswordInput name="password" minLength={12} required /><small>Use uppercase, lowercase, number, and symbol.</small></label>
           <label>Service-company site type<select name="siteTypeItemId" required defaultValue=""><option value="" disabled>Select a marketplace service pack</option>{siteTypes.map(item=><option value={item.id} key={item.id}>{item.name}</option>)}</select></label>
-          <fieldset className="platform-module-picker"><legend>Enabled business modules</legend><p>Only platform administrators can change this tenant-wide entitlement.</p><div>{availableModules.map(moduleName=><label key={moduleName}><input type="checkbox" name="modules" value={moduleName} defaultChecked={['operations','crm','assets','billing'].includes(moduleName)} />{moduleName}</label>)}</div></fieldset>
+          <fieldset className="platform-module-picker"><legend>Enabled business modules</legend><p>Only platform administrators can change this tenant-wide entitlement.</p><div>{availableModules.map(moduleName=><label key={moduleName}><input type="checkbox" name="modules" value={moduleName} defaultChecked={['operations','crm','assets','billing','knowledge','communications','administration'].includes(moduleName)} />{moduleName}</label>)}</div></fieldset>
           <button className="button button-small" disabled={creating}>{creating ? 'Creating owner…' : 'Create owner'}</button>
         </form>
       </section>
 
       <section className="panel">
+        <SupportQueue/>
         <div className="panel-heading"><div><h2>Owner access</h2><p>Issue one-time activation tokens and control application access.</p></div></div>
         {token&&<div className="token-reveal"><code>{token}</code><button onClick={()=>navigator.clipboard.writeText(token)}>Copy token</button><small>Shown once. Send it securely.</small></div>}
         <div className="organization-list">
           {owners.map(owner=><article key={owner.id}>
             <span><strong>{owner.name||owner.email}</strong><small>{owner.email} · {owner.tenantId} · {owner.status||'Unmanaged'}{owner.expiresAt?` · expires ${new Date(owner.expiresAt).toLocaleDateString()}`:''}</small></span>
-            <form onSubmit={event=>issue(event,owner)}><input name="days" type="number" min="1" max="3650" defaultValue="30" /><button className="button button-small">Issue token</button></form>
+            <form onSubmit={event=>issue(event,owner)}>
+              {owner.rateCard==='v2'&&<>
+                <label>Approved plan<select required name="plan" defaultValue={owner.plan||''}><option value="">Choose plan</option><option value="starter">Starter</option><option value="professional">Professional</option><option value="enterprise">Enterprise</option></select></label>
+                <label>Approved extra users (0 for Enterprise)<input name="extra" type="number" min="0" max="10000" defaultValue={owner.extra||0}/></label>
+                <small>Issuing a key replaces the current workspace key. Access starts after the owner redeems it.</small></>}
+              <input aria-label="Days of access" name="days" type="number" min="1" max="3650" defaultValue="30" /><button className="button button-small">Issue token</button></form>
             {owner.entitlementId&&<span><button onClick={()=>change(owner,'suspended')}>Suspend</button><button onClick={()=>change(owner,'revoked')}>Revoke</button><button onClick={()=>change(owner,'active',30)}>Extend 30 days</button></span>}
             <button className="button button-small" onClick={()=>resetOwnerPassword(owner)}>Reset password</button>
             <details><summary>Edit owner info</summary><form onSubmit={async (event)=>{event.preventDefault();const form=new FormData(event.currentTarget);const response=await authFetch(`/api/v1/platform/owners/${owner.id}/profile`,{method:'PATCH',body:JSON.stringify({name:form.get('ownerName'),email:form.get('ownerEmail'),tenantId:owner.tenantId})});if(response.ok){setError('');await load();}else{const body=await response.json().catch(()=>({}));setError(body.error?.message||'Update failed');}}}><div className="form-columns"><label>Name<input name="ownerName" defaultValue={owner.name||''} required /></label><label>Email<input name="ownerEmail" type="email" defaultValue={owner.email||''} required /></label></div><button className="button button-small" type="submit">Save changes</button></form></details>

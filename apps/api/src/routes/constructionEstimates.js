@@ -67,4 +67,4 @@ async function view(req,res,key,id){
   const result=await store.query(sql,[tenant,id],{tenantId:tenant});
   return sendJson(res,200,{data:result.rows[0]||null});
 }
-module.exports={validate,record,view};
+module.exports={validImage,validate,record,view};

@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
+import {PublicTools} from './PlanWidgets';
 import { apiUrl } from '@/auth/session';
 
 function useRevealOnScroll() {
@@ -310,10 +311,11 @@ export function PublicStorefront() {
           )}
         </section>
       )}
+      {data.workspaceTools&&<PublicTools slug={slug}/>}
       <footer>
         <strong>{data.companyName}</strong>
         <span>{data.contactEmail} · {data.contactPhone}</span>
-        <small>Powered by ServicePro</small>
+        {!data.whiteLabel&&<small>Powered by ServicePro</small>}
       </footer>
     </main>
   );

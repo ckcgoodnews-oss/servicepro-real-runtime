@@ -116,6 +116,7 @@ export function UpgradeWorkspace() {
     <div className="workspace upgrade-workspace">
       <div className="panel">
         <h1>Choose your plan</h1>
+        <p>Already have a one-time owner key? <a href="/activate-access/">Activate your workspace</a></p>
         <a href="/#compare">Compare new customer features and setup requirements</a>
         {trialStatus?.isTrial && (
           <p className="muted">

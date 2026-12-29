@@ -47,13 +47,18 @@ const themes = [
 async function context(req, slug) {
   const settings = await req.context.repositories.tenantSettings.findPublicBySlug(String(slug || '').trim());
   if (!settings) return null;
+  const a=await require('../middleware/planGuard').access(req.context.repositories,settings.tenantId);
+  if(!a.tier)return null;
+  if(!a.legacy){
+    settings.branding={...settings.branding,publicServiceIds:(settings.branding.publicServiceIds||[]).slice(0,a.limit)};
+  }
   let operationalTenant;
   try {
     operationalTenant = await resolveOperationalTenantId(req.context.repositories.store, settings.tenantId);
   } catch {
     operationalTenant = settings.tenantId;
   }
-  return { settings, operationalTenant };
+  return { settings, operationalTenant, access:a };
 }
 
 async function profile(req, res, slug) {
@@ -112,6 +117,7 @@ async function profile(req, res, slug) {
   return sendJson(res, 200, {
     data: {
       construction,
+      ...(!value.access.legacy&&!value.access.trial?{workspaceTools:true,customDomainEnabled:value.access.tier>=2,whiteLabel:value.access.tier===3&&branding.hideServicePro===true}:{}),
       slug: branding.publicSlug || slug,
       companyName: settings.companyName,
       contactEmail: settings.supportEmail,
@@ -150,6 +156,8 @@ async function requestService(req, res, slug) {
   const value = await context(req, slug);
   if (!value) return sendJson(res, 404, { error: { code: 'storefront_not_found', message: 'Storefront not found' } });
   const { name, email, phone, serviceId, message } = req.body || {};
+  if(!value.access.legacy&&serviceId&&!value.settings.branding.publicServiceIds.includes(serviceId))
+    return sendJson(res,404,{error:{message:'Service unavailable'}});
   if (!name || (!email && !phone) || !message) {
     return sendJson(res, 400, { error: { code: 'validation_failed', message: 'Name, email or phone, and request details are required' } });
   }

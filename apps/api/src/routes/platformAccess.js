@@ -13,7 +13,9 @@ async function eligibleOwners(req){
   const packs=new Set(catalog.filter(item=>item.itemType==='service_pack').map(item=>item.id));
   return Promise.all(owners.map(async owner=>{
     const installations=await req.context.repositories.serviceMarketplace.listInstallations(owner.tenantId);
-    return {...owner,siteTypeItemId:installations.find(row=>row.status==='active'&&packs.has(row.itemId))?.itemId||''};
+    const card=owner.rateCard?{version:owner.rateCard}:req.context.repositories.store?.type==='postgres'?{version:'legacy'}:await require('../services/serviceProPricing').rates(req.context.repositories.store,owner.tenantId);
+    const {passwordHash,entitlement,...safe}=owner;
+    return {...safe,rateCard:card.version,siteTypeItemId:installations.find(row=>row.status==='active'&&packs.has(row.itemId))?.itemId||''};
   }));
 }
 async function list(req,res){if(!isPlatformAdmin(req))return deny(res);return sendJson(res,200,{data:await eligibleOwners(req)});}
@@ -55,11 +57,25 @@ async function issue(req,res,userId){
   const owner=(await eligibleOwners(req)).find(candidate=>candidate.id===userId&&candidate.tenantId===req.body.tenantId);
   if(!owner)return sendJson(res,400,{error:{code:'invalid_owner',message:'Access tokens can only be issued to tenant owners, not platform administrators'}});
   const days=Math.max(1,Math.min(3650,Number(req.body.days||30)));
+  const plan=owner.rateCard==='v2'?req.body.plan:null;
+  const extra=plan?Number(req.body.extra||0):0;
+  if(!Number.isInteger(days)||!Number.isSafeInteger(extra)||extra<0||extra>10000||(plan==='enterprise'&&extra)||
+     (owner.rateCard==='v2'&&!['starter','professional','enterprise'].includes(plan)))
+    return sendJson(res,400,{error:{message:'Select the approved workspace plan, extra users and duration.'}});
+  if(plan){
+    const trial=await req.context.repositories.trials.findByTenantId(owner.tenantId);
+    if(trial&&(!(trial.provisioned_at||trial.provisionedAt)||['suspended','cancelled'].includes(trial.status)))
+      return sendJson(res,409,{error:{message:'Verify and provision the trial before issuing a plan key.'}});
+  }
   const raw=`sp_access_${issueOpaqueToken(24)}`;
-  const row=await req.context.repositories.accessEntitlements.issue({tenantId:owner.tenantId,userId,tokenHash:hashToken(raw),tokenLastFour:raw.slice(-4),expiresAt:new Date(Date.now()+days*86400000).toISOString(),createdBy:req.context.userId});
-  return sendJson(res,201,{data:{...row,token:raw}});
+  const row=await req.context.repositories.accessEntitlements.issue({plan,extra,ai:false,tenantId:owner.tenantId,userId,tokenHash:hashToken(raw),tokenLastFour:raw.slice(-4),expiresAt:new Date(Date.now()+days*86400000).toISOString(),createdBy:req.context.userId});
+  const {tokenHash,...safe}=row;
+  res.setHeader('Cache-Control','no-store');
+  return sendJson(res,201,{data:{...safe,token:raw}});
 }
-async function redeem(req,res){const row=await req.context.repositories.accessEntitlements.redeem(req.context.tenantId,req.context.userId,hashToken(req.body.token||''));return row?sendJson(res,200,{data:row}):sendJson(res,400,{error:{code:'invalid_access_token',message:'Access token is invalid or expired'}});}
+async function redeem(req,res){
+  if(req.context.apiTokenId||!req.context.roles?.includes('owner'))return deny(res);
+  const row=await req.context.repositories.accessEntitlements.redeem(req.context.tenantId,req.context.userId,hashToken(req.body.token||''));return row?sendJson(res,200,{data:{status:row.status,expiresAt:row.expiresAt}}):sendJson(res,400,{error:{code:'invalid_access_token',message:'Access token is invalid or expired'}});}
 async function update(req,res,id){if(!isPlatformAdmin(req))return deny(res);const patch={};if(req.body.status)patch.status=req.body.status;if(req.body.expiresAt)patch.expiresAt=new Date(req.body.expiresAt).toISOString();const row=await req.context.repositories.accessEntitlements.update(id,patch);return row?sendJson(res,200,{data:row}):sendJson(res,404,{error:{code:'not_found',message:'Access entitlement not found'}});}
 async function resetPassword(req,res,userId){
   if(!isPlatformAdmin(req))return deny(res);

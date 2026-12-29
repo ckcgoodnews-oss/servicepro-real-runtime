@@ -16,7 +16,7 @@ test('every comparison row has help and three offers, with a possible Enterprise
  }
  assert.deepEqual(row('Service pages'),['5','25','999']);
  assert.deepEqual(row('Included users'),['3','12','Unlimited']);
- assert.deepEqual(row('Priority support'),['–','Ask','Included']);
+ assert.deepEqual(row('Priority support'),['–','Setup','Included']);
  assert.deepEqual(row('Generative AI assistant'),['–','Ask','Ask']);
 });
 test('base and seven-user web examples agree with the server quotes',()=>{

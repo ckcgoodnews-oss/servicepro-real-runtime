@@ -116,6 +116,10 @@ async function suspendTrial(req, res, trialId) {
  * Convert a trial to paid. Platform admin only.
  */
 async function convertTrial(req, res, trialId) {
+  const record=(await req.context.repositories.trials.listAll({})).find(t=>t.id===trialId);
+  if(!record)return sendJson(res,404,{error:{message:'Trial not found'}});
+  if(!(await require('../middleware/planGuard').access(req.context.repositories,record.tenant_id||record.tenantId)).legacy)
+    return sendJson(res,403,{error:{message:'Issue an owner token to activate the paid plan.'}});
   const { plan } = req.body || {};
   await req.context.repositories.trials.update(trialId, {
     convertedAt: new Date().toISOString(),

@@ -38,7 +38,10 @@ async function marketplace(req, res, slug, photoId, galleryImage) {
   const trial = await repos.trials.findByTenantId(tenant);
   if (trial && !require('../services/trialMarketplaceService').isSiteServable(trial).servable) return unavailable();
 
-  const { publicServiceIds, publicServicePresentation = {} } = settings.branding;
+  const entitlement=await require('../middleware/planGuard').access(repos,tenant);
+  if(!entitlement.tier)return unavailable();
+  const {publicServicePresentation={}}=settings.branding;
+  const publicServiceIds=Array.isArray(settings.branding.publicServiceIds)?settings.branding.publicServiceIds.slice(0,entitlement.limit):null;
   if (!Array.isArray(publicServiceIds)) return unavailable();
   const catalog = await repos.services.list(tenant);
   const visible = catalog.filter(s=>s.active!==false && publicServiceIds.includes(s.id));
@@ -83,7 +86,7 @@ async function marketplace(req, res, slug, photoId, galleryImage) {
       return { ...fields, id: s.id, trade: /^CONSTRUCTION-[1-8]$/.test(s.code) ? Number(s.code.split('-')[1]) : null, name: display.title || s.name, description: display.description || '' };
     });
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method === 'GET') return sendJson(res, 200, { data: { companyName: settings.companyName, ...(tenant === 'lgc_tenant' ? { design: 'greenwood',
+  if (req.method === 'GET') return sendJson(res, 200, { data: { ...(!entitlement.legacy&&!entitlement.trial?{workspaceTools:true,whiteLabel:entitlement.tier===3&&settings.branding.hideServicePro===true}:{}),companyName: settings.companyName, ...(tenant === 'lgc_tenant' ? { design: 'greenwood',
     headline:settings.branding.publicTagline || '',description:settings.branding.publicDescription || '',
     primary:settings.branding.primaryColor,accent:settings.branding.secondaryColor } : {}), area: settings.branding.publicServiceArea, services } });
   const { name, phone, email = '', message='', serviceId, zip='' } = req.body || {};

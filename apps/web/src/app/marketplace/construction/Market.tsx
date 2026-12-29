@@ -2,6 +2,7 @@
 import { apiUrl } from '@/auth/session';
 import { useEffect, useState } from 'react';
 import { base, catalog, type Site, type Offering, stages } from './catalog';
+import {PublicTools} from '@/components/PlanWidgets';
 import Quote from './Quote';
 import Greenwood from './Greenwood';
 import './market.css';
@@ -102,6 +103,7 @@ export default function Market({section}:{section:string}){
      {s.imageUrl ? <img className="lgDrawing" style={{height:175,objectFit:'cover'}} src={s.imageUrl} alt=""/> : <Drawing index={s.index}/>}<div><small>{s.group}</small><h3>{s.name} ↗</h3>
      <p>{gallery?s.points.join(' · '):s.summary}</p></div></a>)}</div>
   </section>}
-  <footer>{company} {site?.area} <span>{live?'ServicePro':'Preview · Requests disabled'}</span></footer>
+  {site?.workspaceTools&&business&&<PublicTools slug={business}/>}
+  <footer>{company} {site?.area} <span>{live?(site?.whiteLabel?'':'ServicePro'):'Preview · Requests disabled'}</span></footer>
  </main>;
 }

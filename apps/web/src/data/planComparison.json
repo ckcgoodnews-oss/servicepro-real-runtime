@@ -55,11 +55,11 @@
       {
         "name": "Service history",
         "values": [
-          "Ask",
-          "Ask",
-          "Ask"
+          "Setup",
+          "Setup",
+          "Setup"
         ],
-        "help": "Check which past work orders appear on a customer record."
+        "help": "Search the latest 500 jobs by customer, title or status."
       },
       {
         "name": "Contact management",
@@ -80,13 +80,13 @@
         "help": "Customers can view invoices and estimates with a portal login."
       },
       {
-        "name": "Automated follow-ups",
+        "name": "Automatic follow-up tasks",
         "values": [
           "–",
-          "Ask",
-          "Ask"
+          "Setup",
+          "Setup"
         ],
-        "help": "Confirm triggers, message channels and any delivery fees."
+        "help": "A completed job creates an internal follow-up task for the owner. No automatic customer messages."
       }
     ]
   },
@@ -114,11 +114,11 @@
       {
         "name": "Mobile technician access",
         "values": [
-          "Ask",
-          "Ask",
-          "Ask"
+          "Setup",
+          "Setup",
+          "Setup"
         ],
-        "help": "Check mobile access and offline needs for field staff."
+        "help": "Signed-in technicians can start or complete assigned visits on the web. Match technician and account email."
       },
       {
         "name": "Dispatch management",
@@ -133,28 +133,28 @@
         "name": "Recurring service scheduling",
         "values": [
           "–",
-          "Ask",
-          "Ask"
+          "Setup",
+          "Setup"
         ],
-        "help": "Confirm how repeat visits and exceptions are scheduled."
+        "help": "Create up to 12 weekly, fortnightly or four-weekly visits at a fixed UTC time."
       },
       {
-        "name": "Route optimization",
+        "name": "Route planning",
         "values": [
           "–",
-          "Ask",
-          "Ask"
+          "Setup",
+          "Setup"
         ],
-        "help": "Ask about automatic stop ordering and travel time."
+        "help": "Order up to 60 coordinates by nearest stop. Travel times and traffic are excluded."
       },
       {
-        "name": "Advanced fleet management",
+        "name": "Fleet register",
         "values": [
           "–",
           "–",
-          "Ask"
+          "Setup"
         ],
-        "help": "Confirm vehicle tracking and maintenance requirements."
+        "help": "Record vehicle identifiers, mileage, drivers and maintenance notes. No live GPS tracking."
       }
     ]
   },
@@ -189,13 +189,13 @@
         "help": "Build estimates. Confirm custom proposal formats with sales."
       },
       {
-        "name": "Electronic approvals",
+        "name": "Electronic estimate approvals",
         "values": [
           "–",
-          "Ask",
-          "Ask"
+          "Setup",
+          "Setup"
         ],
-        "help": "Confirm online acceptance and signature options."
+        "help": "Customers with a portal login can approve a sent estimate at its displayed total."
       },
       {
         "name": "Inventory management",
@@ -210,19 +210,19 @@
         "name": "Job costing and profitability",
         "values": [
           "–",
-          "Ask",
-          "Ask"
+          "Setup",
+          "Setup"
         ],
-        "help": "Check which labor and material costs feed margin reports."
+        "help": "Compare recorded expenses with recent invoiced amounts. Estimates use up to 500 recent records."
       },
       {
-        "name": "Financial integrations",
+        "name": "Accounting export",
         "values": [
           "–",
           "–",
-          "Ask"
+          "Setup"
         ],
-        "help": "Confirm supported accounting software and sync options."
+        "help": "Download up to 500 recent invoices as a CSV file for your accountant."
       }
     ]
   },
@@ -287,28 +287,28 @@
         "name": "Project photo uploads",
         "values": [
           "–",
-          "Ask",
-          "Ask"
+          "Setup",
+          "Setup"
         ],
-        "help": "Construction supports estimate photos. Check your chosen template."
+        "help": "Owners can upload a project photo to a service gallery."
       },
       {
         "name": "Project galleries",
         "values": [
           "–",
-          "Ask",
-          "Ask"
+          "Setup",
+          "Setup"
         ],
-        "help": "Confirm gallery support and photo limits for your template."
+        "help": "Show up to 12 recent project photos on a published storefront."
       },
       {
-        "name": "Custom domain mapping",
+        "name": "Custom domain forwarding",
         "values": [
           "–",
           "Ask",
           "Ask"
         ],
-        "help": "Ask about hosting your storefront at your own domain."
+        "help": "Request a one-way redirect to a published ServicePro storefront. DNS and ownership verification are required."
       },
       {
         "name": "Marketplace extensions",
@@ -317,16 +317,16 @@
           "Ask",
           "Ask"
         ],
-        "help": "Availability and cost depend on the extension. Platform admins manage installation."
+        "help": "Request an extension. Platform administrators verify compatibility and install it."
       },
       {
-        "name": "White-label branding",
+        "name": "Storefront branding",
         "values": [
           "–",
           "–",
-          "Ask"
+          "Setup"
         ],
-        "help": "Confirm which ServicePro branding can be removed."
+        "help": "Hide the ServicePro footer on your business storefront."
       }
     ]
   },
@@ -336,11 +336,11 @@
       {
         "name": "Standard Q&A chatbot",
         "values": [
-          "Ask",
-          "Ask",
-          "Ask"
+          "Setup",
+          "Setup",
+          "Setup"
         ],
-        "help": "Ask about enabling answers from approved company questions."
+        "help": "Answer matching visitor questions using approved public answers only."
       },
       {
         "name": "Company knowledge base",
@@ -354,20 +354,20 @@
       {
         "name": "Unanswered-question review",
         "values": [
-          "Ask",
-          "Ask",
-          "Ask"
+          "Setup",
+          "Setup",
+          "Setup"
         ],
-        "help": "Confirm the review queue for chatbot questions."
+        "help": "Review unanswered visitor questions and publish approved replies."
       },
       {
-        "name": "Internal employee knowledge base",
+        "name": "Employee knowledge base",
         "values": [
           "–",
-          "Ask",
-          "Ask"
+          "Setup",
+          "Setup"
         ],
-        "help": "Confirm private article access and employee-only answers."
+        "help": "Signed-in staff with knowledge access can ask questions against private and public answers."
       },
       {
         "name": "Workflow automation",
@@ -385,16 +385,16 @@
           "Ask",
           "Ask"
         ],
-        "help": "Requires separate approval and usage limits. No AI charges are included in this estimate."
+        "help": "Disabled until a provider, usage limits and authorization are configured."
       },
       {
-        "name": "Custom AI integrations",
+        "name": "Custom AI integration request",
         "values": [
           "–",
           "–",
           "Ask"
         ],
-        "help": "Confirm provider, data handling and usage costs."
+        "help": "Send requirements to a platform administrator. Provider approval and setup are separate."
       }
     ]
   },
@@ -420,40 +420,40 @@
         "help": "View available business reports in the analytics module."
       },
       {
-        "name": "Employee performance reports",
+        "name": "Technician performance",
         "values": [
           "–",
-          "Ask",
-          "Ask"
+          "Setup",
+          "Setup"
         ],
-        "help": "Check which team metrics are available."
+        "help": "Review completed visits and total visits by technician."
       },
       {
-        "name": "Custom reporting",
+        "name": "Custom job reporting",
         "values": [
           "–",
           "–",
-          "Ask"
+          "Setup"
         ],
-        "help": "Confirm required fields, exports and reporting schedules."
+        "help": "Select columns, filter jobs and download a CSV report."
       },
       {
         "name": "Multiple business locations",
         "values": [
           "–",
           "–",
-          "Ask"
+          "Setup"
         ],
-        "help": "Discuss locations, separate teams and shared reporting."
+        "help": "Manage location records in Organization."
       },
       {
         "name": "API access",
         "values": [
           "–",
           "–",
-          "Ask"
+          "Setup"
         ],
-        "help": "Confirm integration permissions and supported endpoints."
+        "help": "Create and revoke personal API tokens in Profile. Existing role and module permissions apply."
       }
     ]
   },
@@ -500,28 +500,28 @@
         "name": "Priority support",
         "values": [
           "–",
-          "Ask",
+          "Setup",
           "Included"
         ],
-        "help": "Enterprise includes priority support. Confirm response times with sales."
+        "help": "Submit a priority request in Plan tools. Replies appear in your workspace."
       },
       {
-        "name": "Dedicated account manager",
+        "name": "Account manager request",
         "values": [
           "–",
           "–",
           "Ask"
         ],
-        "help": "Confirm a named point of contact in your agreement."
+        "help": "Request an assigned contact and view the administrator response. Assignment depends on staffing."
       },
       {
-        "name": "Personalized onboarding",
+        "name": "Personalized onboarding request",
         "values": [
           "–",
           "–",
           "Ask"
         ],
-        "help": "Discuss training, setup and data import needs."
+        "help": "Submit training needs and preferred times to the platform admin team. Scheduling requires confirmation."
       }
     ]
   }

@@ -48,6 +48,17 @@ export function metadata(url, data) {
 export default {
   async fetch(request,env) {
     const url = new URL(request.url);
+    let mapped;
+    if(env.SERVICEPRO_DOMAIN_MAP && url.origin!==origin){
+      try{mapped=JSON.parse(env.SERVICEPRO_DOMAIN_MAP)[url.hostname];}catch{mapped=null;}
+    }
+    if(typeof mapped==='string'&&/^[a-z0-9_-]{1,100}$/.test(mapped)&&url.pathname==='/'&&['GET','HEAD'].includes(request.method)){
+      const result=await fetch(api+'/api/public/storefront/'+mapped,{signal:AbortSignal.timeout(6500)});
+      if(!result.ok||!(await result.json()).data?.customDomainEnabled)return new Response('Site unavailable',{status:404});
+      const target=new URL('/',origin);
+      target.searchParams.set('business',mapped);
+      return Response.redirect(target.toString(),302);
+    }
     const slug = url.searchParams.get('business');
     const root = url.pathname==='/';
     if (!['GET','HEAD'].includes(request.method) || (root && !slug)) return env.ASSETS.fetch(request);

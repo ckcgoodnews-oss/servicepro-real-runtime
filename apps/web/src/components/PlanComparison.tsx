@@ -33,8 +33,7 @@ export function PlanComparison(){
  const valid=Number.isInteger(people)&&people>=1&&people<=10003;
  const estimates=plans.map(p=>bill(p,valid?people:1));
  const chosen=rows.filter(r=>needs.includes(r.name));
- const matches=plans.map((_,i)=>i>=Math.max(volume,services)&&chosen.every(r=>r.values[i]!==none &&
-   !(r.values[i]==='Ask'&&r.values.includes('Included'))));
+ const matches=plans.map((_,i)=>i>=Math.max(volume,services)&&chosen.every(r=>r.values[i]!==none));
  const best=plans.map((_,i)=>i).filter(i=>matches[i]).sort((a,b)=>estimates[a].month-estimates[b].month)[0];
  const pending=chosen.filter(r=>['Ask','Setup'].includes(r.values[best]));
  const period=annual?'annual':'monthly';
