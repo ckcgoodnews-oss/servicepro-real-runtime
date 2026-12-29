@@ -46,4 +46,30 @@ async function listTokens(req,res) { const rows=await req.context.repositories.u
 async function createToken(req,res) { const name=String(req.body.name || '').trim(); if(!name) return sendJson(res,400,{error:{code:'validation_failed',message:'Token name is required'}}); const raw=`sp_live_${issueOpaqueToken(24)}`; const row=await req.context.repositories.users.createApiToken({tenantId:req.context.tenantId,userId:req.context.userId,name,tokenHash:hashToken(raw),lastFour:raw.slice(-4),expiresAt:req.body.expiresAt || null}); const {tokenHash,...metadata}=row; return sendJson(res,201,{data:{...metadata,token:raw}}); }
 async function revokeToken(req,res,id) { const revoked=await req.context.repositories.users.revokeApiToken(req.context.tenantId,req.context.userId,id); return revoked?sendJson(res,204,{}):sendJson(res,404,{error:{code:'not_found',message:'API token not found'}}); }
 
-module.exports={get,update,changePassword,setMfa,listTokens,createToken,revokeToken,safe,profileInput};
+// The authenticated account stays in its home tenant while an administrator
+// works in another company. Scope both the query and database context to it.
+function accountRoute(handler) {
+  return function handleProfile(req, res, ...args) {
+    const { authTenantId, tenantId, repositories, platformAdmin } = req.context;
+    if (!authTenantId || authTenantId === tenantId) return handler(req, res, ...args);
+    if (!platformAdmin) {
+      return sendJson(res, 403, { error: { code: 'forbidden', message: 'Invalid workspace' } });
+    }
+    const home = repositories.store?.type === 'postgres'
+      ? require('../repositories/repositoryFactory').getRepositoriesForTenant(authTenantId)
+      : repositories;
+    const context = { ...req.context, tenantId: authTenantId, repositories: home, tenantStore: home.store };
+    return handler({ context, body: req.body }, res, ...args);
+  };
+}
+
+module.exports = {
+  get: accountRoute(get),
+  update: accountRoute(update),
+  changePassword: accountRoute(changePassword),
+  setMfa: accountRoute(setMfa),
+  listTokens: accountRoute(listTokens),
+  createToken: accountRoute(createToken),
+  revokeToken: accountRoute(revokeToken),
+  safe, profileInput
+};
