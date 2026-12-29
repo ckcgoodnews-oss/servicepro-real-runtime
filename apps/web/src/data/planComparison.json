@@ -1,0 +1,528 @@
+[
+  {
+    "title": "Team & capacity",
+    "rows": [
+      {
+        "name": "Included users",
+        "values": [
+          "3",
+          "12",
+          "Unlimited"
+        ],
+        "help": "Count everyone who needs a workspace login."
+      },
+      {
+        "name": "Extra users",
+        "values": [
+          "Seat",
+          "Seat",
+          "Included"
+        ],
+        "help": "The calculator includes users above your plan allowance."
+      },
+      {
+        "name": "Active jobs",
+        "values": [
+          "100",
+          "500",
+          "Unlimited"
+        ],
+        "help": "Published plan allowance for open work orders. Trial limits differ."
+      },
+      {
+        "name": "Free trial",
+        "values": [
+          "Trial",
+          "Trial",
+          "Trial"
+        ],
+        "help": "One 14-day trial with selected Professional tools. Enterprise services require a quote."
+      }
+    ]
+  },
+  {
+    "title": "Customer management",
+    "rows": [
+      {
+        "name": "Customer database",
+        "values": [
+          "Setup",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Store customer records. Starter requires confirmation of CRM access beyond basic contacts."
+      },
+      {
+        "name": "Service history",
+        "values": [
+          "Ask",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Check which past work orders appear on a customer record."
+      },
+      {
+        "name": "Contact management",
+        "values": [
+          "Setup",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Keep customer contact details in the CRM."
+      },
+      {
+        "name": "Customer portal",
+        "values": [
+          "–",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Customers can view invoices and estimates with a portal login."
+      },
+      {
+        "name": "Automated follow-ups",
+        "values": [
+          "–",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Confirm triggers, message channels and any delivery fees."
+      }
+    ]
+  },
+  {
+    "title": "Scheduling & field work",
+    "rows": [
+      {
+        "name": "Appointment scheduling",
+        "values": [
+          "Setup",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Book appointments on the team calendar."
+      },
+      {
+        "name": "Job and work order management",
+        "values": [
+          "Setup",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Create jobs and move work through its stages."
+      },
+      {
+        "name": "Mobile technician access",
+        "values": [
+          "Ask",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Check mobile access and offline needs for field staff."
+      },
+      {
+        "name": "Dispatch management",
+        "values": [
+          "–",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Assign jobs to technicians through dispatch."
+      },
+      {
+        "name": "Recurring service scheduling",
+        "values": [
+          "–",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Confirm how repeat visits and exceptions are scheduled."
+      },
+      {
+        "name": "Route optimization",
+        "values": [
+          "–",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Ask about automatic stop ordering and travel time."
+      },
+      {
+        "name": "Advanced fleet management",
+        "values": [
+          "–",
+          "–",
+          "Ask"
+        ],
+        "help": "Confirm vehicle tracking and maintenance requirements."
+      }
+    ]
+  },
+  {
+    "title": "Estimates & finances",
+    "rows": [
+      {
+        "name": "Invoicing",
+        "values": [
+          "Setup",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Create and manage invoices for completed jobs."
+      },
+      {
+        "name": "Payment tracking",
+        "values": [
+          "Setup",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Record payments. Card processing requires separate arrangements."
+      },
+      {
+        "name": "Estimates and proposals",
+        "values": [
+          "–",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Build estimates. Confirm custom proposal formats with sales."
+      },
+      {
+        "name": "Electronic approvals",
+        "values": [
+          "–",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Confirm online acceptance and signature options."
+      },
+      {
+        "name": "Inventory management",
+        "values": [
+          "–",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Track inventory items with the inventory module."
+      },
+      {
+        "name": "Job costing and profitability",
+        "values": [
+          "–",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Check which labor and material costs feed margin reports."
+      },
+      {
+        "name": "Financial integrations",
+        "values": [
+          "–",
+          "–",
+          "Ask"
+        ],
+        "help": "Confirm supported accounting software and sync options."
+      }
+    ]
+  },
+  {
+    "title": "Website & marketplace",
+    "rows": [
+      {
+        "name": "Hosted business website",
+        "values": [
+          "Setup",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Publish a ServicePro storefront after business setup."
+      },
+      {
+        "name": "Industry marketplace template",
+        "values": [
+          "Included",
+          "Included",
+          "Included"
+        ],
+        "help": "Business packs are supported. Platform admins manage installations."
+      },
+      {
+        "name": "Website builder",
+        "values": [
+          "Included",
+          "Included",
+          "Included"
+        ],
+        "help": "Customize storefront branding and service descriptions with administrator access."
+      },
+      {
+        "name": "Service pages",
+        "values": [
+          "5",
+          "25",
+          "999"
+        ],
+        "help": "Service limits in the current plan catalog. General website pages have separate limits."
+      },
+      {
+        "name": "Search optimization",
+        "values": [
+          "Setup",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Published pages use titles, canonical links and structured data. Search rankings vary."
+      },
+      {
+        "name": "Online estimate requests",
+        "values": [
+          "Setup",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Receive requests from a published storefront. The form varies by template."
+      },
+      {
+        "name": "Project photo uploads",
+        "values": [
+          "–",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Construction supports estimate photos. Check your chosen template."
+      },
+      {
+        "name": "Project galleries",
+        "values": [
+          "–",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Confirm gallery support and photo limits for your template."
+      },
+      {
+        "name": "Custom domain mapping",
+        "values": [
+          "–",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Ask about hosting your storefront at your own domain."
+      },
+      {
+        "name": "Marketplace extensions",
+        "values": [
+          "–",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Availability and cost depend on the extension. Platform admins manage installation."
+      },
+      {
+        "name": "White-label branding",
+        "values": [
+          "–",
+          "–",
+          "Ask"
+        ],
+        "help": "Confirm which ServicePro branding can be removed."
+      }
+    ]
+  },
+  {
+    "title": "AI & automation",
+    "rows": [
+      {
+        "name": "Standard Q&A chatbot",
+        "values": [
+          "Ask",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Ask about enabling answers from approved company questions."
+      },
+      {
+        "name": "Company knowledge base",
+        "values": [
+          "Setup",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Maintain company articles with the knowledge module."
+      },
+      {
+        "name": "Unanswered-question review",
+        "values": [
+          "Ask",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Confirm the review queue for chatbot questions."
+      },
+      {
+        "name": "Internal employee knowledge base",
+        "values": [
+          "–",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Confirm private article access and employee-only answers."
+      },
+      {
+        "name": "Workflow automation",
+        "values": [
+          "–",
+          "Setup",
+          "Setup"
+        ],
+        "help": "Configure available workflows. Confirm specific triggers before ordering."
+      },
+      {
+        "name": "Generative AI assistant",
+        "values": [
+          "–",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Requires separate approval and usage limits. No AI charges are included in this estimate."
+      },
+      {
+        "name": "Custom AI integrations",
+        "values": [
+          "–",
+          "–",
+          "Ask"
+        ],
+        "help": "Confirm provider, data handling and usage costs."
+      }
+    ]
+  },
+  {
+    "title": "Reporting & administration",
+    "rows": [
+      {
+        "name": "Basic dashboard",
+        "values": [
+          "Setup",
+          "Setup",
+          "Setup"
+        ],
+        "help": "View a summary of activity in your workspace."
+      },
+      {
+        "name": "Business performance reports",
+        "values": [
+          "–",
+          "Setup",
+          "Setup"
+        ],
+        "help": "View available business reports in the analytics module."
+      },
+      {
+        "name": "Employee performance reports",
+        "values": [
+          "–",
+          "Ask",
+          "Ask"
+        ],
+        "help": "Check which team metrics are available."
+      },
+      {
+        "name": "Custom reporting",
+        "values": [
+          "–",
+          "–",
+          "Ask"
+        ],
+        "help": "Confirm required fields, exports and reporting schedules."
+      },
+      {
+        "name": "Multiple business locations",
+        "values": [
+          "–",
+          "–",
+          "Ask"
+        ],
+        "help": "Discuss locations, separate teams and shared reporting."
+      },
+      {
+        "name": "API access",
+        "values": [
+          "–",
+          "–",
+          "Ask"
+        ],
+        "help": "Confirm integration permissions and supported endpoints."
+      }
+    ]
+  },
+  {
+    "title": "Security & support",
+    "rows": [
+      {
+        "name": "Isolated company records",
+        "values": [
+          "Included",
+          "Included",
+          "Included"
+        ],
+        "help": "Company records are scoped to the active workspace."
+      },
+      {
+        "name": "Role-based permissions",
+        "values": [
+          "Included",
+          "Included",
+          "Included"
+        ],
+        "help": "Administrators control access by role and enabled module."
+      },
+      {
+        "name": "Secure authentication",
+        "values": [
+          "Included",
+          "Included",
+          "Included"
+        ],
+        "help": "Account sign-in protects workspace access."
+      },
+      {
+        "name": "Email support",
+        "values": [
+          "Included",
+          "Included",
+          "Included"
+        ],
+        "help": "Contact ServicePro by email for assistance."
+      },
+      {
+        "name": "Priority support",
+        "values": [
+          "–",
+          "Ask",
+          "Included"
+        ],
+        "help": "Enterprise includes priority support. Confirm response times with sales."
+      },
+      {
+        "name": "Dedicated account manager",
+        "values": [
+          "–",
+          "–",
+          "Ask"
+        ],
+        "help": "Confirm a named point of contact in your agreement."
+      },
+      {
+        "name": "Personalized onboarding",
+        "values": [
+          "–",
+          "–",
+          "Ask"
+        ],
+        "help": "Discuss training, setup and data import needs."
+      }
+    ]
+  }
+]

@@ -1,6 +1,7 @@
 'use client';
 import {useState} from 'react';
-import {catalog,Demo,Header,Footer,Art,title,keyOf,trial,contact} from './Aardvark';
+import {catalog,Demo,Header,Footer,Art,title,keyOf,trial} from './Aardvark';
+import {PlanComparison} from './PlanComparison';
 import {faq} from './AardvarkFAQ';
 const picks=['hvac','construction','plumbing','electrical','landscape'].map(k=>catalog.find(i=>keyOf(i)===k)!);
 const steps=[
@@ -9,7 +10,7 @@ const steps=[
  ['Launch your workspace','Verify your account, invite staff and publish your customer site when it’s ready.','/start-free/','Create workspace']
 ];
 export function Landing(){
- const [industry,set]=useState(0),[step,select]=useState(0),[annual,toggle]=useState(false);
+ const [industry,set]=useState(0),[step,select]=useState(0);
  const item=picks[industry];
  return <div className="ae"><Header/><main id="main-content" tabIndex={-1}>
  <section className="aeHero"><div className="aeWrap aeHeroGrid">
@@ -34,11 +35,7 @@ export function Landing(){
  ['Roles & permissions','Control which staff can access operations, billing and customer information.'],
  ['Platform administration','Manage company workspaces and installations from one admin account.']
  ].map(([n,d],i)=><div key={n}><small>0{i+1} /</small><h3>{n}</h3><p>{d}</p></div>)}</div></div></section>
- <section className="aeWrap aeSection" id="pricing"><div className="aeKicker">Plans in USD</div>
- <div className="aeRow"><h2>Choose a plan for your team</h2><div className="aeSwitch">{['Monthly','Annual (save 15%)'].map((v,i)=><button key={v} aria-pressed={annual===!!i} onClick={()=>toggle(!!i)}>{v}</button>)}</div></div>
- <div className="aePlans">{[['Starter','3 users · 100 active jobs','Customers, scheduling and invoicing'],['Professional','12 users · 500 active jobs','Starter plus dispatch, estimates, customer portal and reporting'],['Enterprise','Unlimited users and jobs','Professional plus AI assistant, marketplace management, custom integrations and dedicated support']].map(([n,cap,features],i)=><article key={n}><h3>{n}</h3>{i===2&&<small>From </small>}<strong>{annual?['$499.80','$1,519.80','$3,049.80'][i]:['$49','$149','$299'][i]}</strong><small> / {annual?'year':'month'}</small><b>{cap}</b><p>{features}</p><a className={'aeBtn '+(i===1?'':'pale')} href={i===2?contact+'?subject=Enterprise%20CRM%20'+(annual?'annual':'monthly'):'/start-free/?source='+n+'&plan='+n.toLowerCase()+'&billing='+(annual?'annual':'monthly')}>{i===2?'Contact sales':'Start free trial'} →</a></article>)}</div>
- <p>Additional users on Starter and Professional cost {annual?'$153 per year':'$15 per month'} each. Annual billing saves 15% on plans and extra users.</p>
- <p>New customer rates. Existing workspaces keep their current pricing. Trials include Professional features. Paid access is arranged with ServicePro.</p></section>
+ <PlanComparison/>
  <section id="faq" className="aeWrap aeSection"><h2>Common questions</h2>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
  <section className="aeEnd"><div className="aeWrap aeRow"><h2>Ready to build your CRM?</h2><a className="aeBtn pale" href="/start-free/">Launch free workspace →</a></div></section>
  </main><Footer/></div>

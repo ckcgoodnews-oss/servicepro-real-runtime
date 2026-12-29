@@ -25,7 +25,7 @@ const PLANS: Plan[] = [
   {
     name: 'Enterprise',
     key: 'enterprise',
-    features: ['Unlimited users', 'Unlimited jobs', 'Everything in Professional', 'AI assistant', 'Marketplace', 'Custom integrations', 'Dedicated support']
+    features: ['Unlimited users', 'Unlimited jobs', 'Everything in Professional', 'Priority support', 'Discuss integrations and optional AI with sales']
   }
 ];
 
@@ -64,6 +64,7 @@ export function UpgradeWorkspace() {
         if(!data?.pricing) throw Error();
         setTrialStatus(data);
         setPricing(data.pricing);
+        if(data.pricing.version==='v2' && data.additionalUsers)setExtra(data.additionalUsers);
         setAnnual(data.billingInterval==='annual');
         if(PLANS.some(p=>p.key===data.preferredPlan))setSelectedPlan(data.preferredPlan);
       })
@@ -115,6 +116,7 @@ export function UpgradeWorkspace() {
     <div className="workspace upgrade-workspace">
       <div className="panel">
         <h1>Choose your plan</h1>
+        <a href="/#compare">Compare new customer features and setup requirements</a>
         {trialStatus?.isTrial && (
           <p className="muted">
             You have {trialStatus.daysRemaining} day{trialStatus.daysRemaining === 1 ? '' : 's'} remaining on your {trialStatus.plan} trial.

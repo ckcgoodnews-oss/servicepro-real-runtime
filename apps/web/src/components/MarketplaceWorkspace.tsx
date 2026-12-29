@@ -114,7 +114,7 @@ export function MarketplaceWorkspace(){
   {workspace&&<p>Managing <b>{workspace}</b> · <a href="/dashboard/">Switch workspace</a> · <a href="/storefront-builder/">Customize storefront</a></p>}
   <div className="aeFilters">
    {filter('industry','Industry',industries.map(k=>title(items.find(i=>keyOf(i)===k)!)),industries)}
-   {filter('module','Module',modules)}{filter('plan','Available on',plans)}
+   {filter('module','Module',modules)}{filter('plan','Plan guide',plans)}
    {filter('deploy','Deployment',typeLabels,['new','existing'])}
    {filter('kind','Item type',[...Object.values(types),...(workspace?['Installed']:[])],[...Object.keys(types),'installed'])}
    <button onClick={reset}>Clear filters</button>
@@ -132,7 +132,7 @@ export function MarketplaceWorkspace(){
   {selected&&<div className="aeDrawer" key={selected.code}><div className="aeRow"><span className="aeKicker">{types[selected.itemType]}</span><button type="button" autoFocus aria-label="Close preview" onClick={()=>change({preview:''})}>×</button></div>
   <h2 id="ae-detail">{selected.name}</h2><p>{selected.description}</p>
   <Demo item={selected}/>{!isPack(selected)&&<p>Every service industry</p>}<h3>Included capabilities</h3><ul>{selected.features.map(f=><li key={f}>{f}</li>)}</ul>
-  <h3>Modules & plans</h3>{included(selected).map(m=><div key={m} className="aeRow"><span>{m}</span><span>{plans[minPlan(selected,modules.indexOf(m))]}</span></div>)}
+  <h3>Modules &amp; plans</h3><p>Suggested plans for this preview. Confirm module access and optional AI services with sales. <a href="/#compare">Compare features</a></p>{included(selected).map(m=><div key={m} className="aeRow"><span>{m}</span><span>{plans[minPlan(selected,modules.indexOf(m))]}</span></div>)}
   <h3>Workflow & automation</h3><p>{isPack(selected)?'Schedule work from customer records. Add Customer Communications for appointment reminders and follow-ups. New workspaces start with a Professional trial.':'Install in an existing workspace through your platform administrator. Automation depends on your connected services.'}</p>
   {selected.code==='pack-construction'&&<a href="/marketplace/construction/">Preview construction website →</a>}
   <p role="status">{status}</p><div className="aeActions">{useItem(selected,true)}{workspace?<a href="/storefront-builder/">Customize site</a>:<a href="/login/">Existing workspace? Sign in</a>}</div>

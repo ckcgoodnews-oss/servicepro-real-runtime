@@ -1,6 +1,7 @@
 import {Landing} from '@/components/AardvarkLanding';
 import {faq} from '@/components/AardvarkFAQ';
 import './aardvark.css';
+import './comparison.css';
 const title='Industry CRM Builder | Aardvark Enterprises';
 const description='Build a ServicePro workspace for your trade with a customer pipeline, dispatch, invoicing and a branded website.';
 const url='https://www.aardvark-enterprises.net/';

@@ -68,6 +68,7 @@ async function register(req,res){
       phone,industry,teamSize,source,campaign,plan:trialService.TRIAL_PLAN,status:'pending_verification',
       verificationTokenHash:trialService.hashToken(token),startedAt:now,expiresAt:trialService.trialExpiresAt(now),
       metadata:{verificationSent:now,
+        additionalUsers:Number.isInteger(req.body.additionalUsers)&&req.body.additionalUsers>0&&req.body.additionalUsers<=10000?req.body.additionalUsers:0,
         preferredPlan:['starter','professional'].includes(req.body.plan)?req.body.plan:'',
         billingInterval:req.body.billingInterval==='annual'?'annual':'monthly'}});
     if(!trial)throw Error('Trial creation failed');
@@ -149,7 +150,7 @@ async function status(req, res) {
   const entitlements = trialService.trialEntitlements();
 
   return sendJson(res, 200, { data: {
-    pricing, preferredPlan:trial.metadata?.preferredPlan, billingInterval:trial.metadata?.billingInterval,
+    pricing, additionalUsers:trial.metadata?.additionalUsers, preferredPlan:trial.metadata?.preferredPlan, billingInterval:trial.metadata?.billingInterval,
     isTrial: true,
     status: currentStatus,
     plan: trial.plan || entitlements.plan,

@@ -1,0 +1,57 @@
+
+.pc .pcHidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.pc #compare{scroll-margin-top:94px;margin-top:50px}
+.pc .pcGuide,.pc .pcBottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px;background:var(--soft);padding:24px;border-radius:16px}
+.pc .pcInputs{display:flex;align-items:end;flex-wrap:wrap;gap:16px;font-size:14px}
+.pc .pcInputs label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--ink);margin:0}
+.pc .pcInputs input,.pc .pcInputs select{font-size:16px;background:white;max-width:100%;width:100%;min-width:0}
+.pc .pcInputs a{padding-bottom:10px}
+.pc .pcMatch{display:grid;gap:5px;flex:1 1 250px;font-size:14px;color:var(--text)}
+.pc .pcMatch b{color:var(--iris);font-size:18px}
+.pc .pcBadge,.pc .pcSavings{font-size:13px;font-weight:700}
+.pc .pcBadge{color:white;background:var(--iris);padding:4px 9px;border-radius:22px}
+.pc .pcSavings{color:#096553;margin-top:12px}
+.pc .aePlans article{display:flex;flex-direction:column;cursor:default}
+.pc .aePlans .aeBtn{margin-top:auto}
+.pc .aePlans p{min-height:0}
+.pc .pcYes{color:#08725b;font-weight:bold;font-size:19px}
+.pc .pcSetup{color:#4638c0}
+.pc .pcAsk{color:#914900}
+.pc .pcHead{display:grid;grid-template-columns:40% repeat(3,20%);text-align:center;background:var(--ink);color:white;position:sticky;top:76px;z-index:3;font-size:15px;font-weight:bold;align-items:center;padding:14px 0;border-radius:12px 12px 0 0}
+.pc .pcHead b{text-align:left;padding-left:17px}
+.pc .pcHead small{display:block;color:#dddfff;font-weight:400}
+.pc button.pcGroup{display:flex;align-items:center;justify-content:space-between;background:var(--soft);color:var(--ink);width:100%;text-align:left;font-weight:700;border-radius:0;padding:14px 17px;gap:8px}
+.pc .pcGroup small{white-space:nowrap}
+.pc table{display:table;width:100%;table-layout:fixed;border-collapse:collapse;margin:0;font-size:15px}
+.pc table :is(th,td){background:transparent;white-space:normal;letter-spacing:normal;text-transform:none;text-align:center;padding:10px 3px;width:20%;color:var(--ink);font-size:inherit;border-bottom:1px solid var(--line)}
+.pc table th:first-child{width:40%;text-align:left;padding-left:16px}
+.pc table thead th{padding:0!important;border:none}
+.pc table tbody th>div,.pc table label{display:flex;align-items:center;gap:9px;margin:0;font-weight:600;font-size:inherit;line-height:1.35;cursor:pointer;color:inherit}
+.pc table label{flex:1}
+.pc table input[type=checkbox]{appearance:auto;accent-color:var(--iris);width:18px;height:18px;flex:none;min-height:0;padding:0;margin:0}
+.pc button.pcInfo{font-size:13px;border-radius:50%;color:var(--iris);height:27px;min-height:0;width:27px;padding:0;flex:none}
+.pc th small{display:block;margin-top:8px;font-weight:400}
+.pc .pcSelected{background:#f3f2ff}
+.pc .pcBottom{margin-top:20px}
+.pc .pcBottom>div:first-child{flex:1 1 260px}
+.pc button:disabled{cursor:default}
+.pc :is(button,input,select,a){scroll-margin-top:180px}
+@media(max-width:760px){
+.pc .pcGuide,.pc .pcBottom{padding:15px}
+.pc .pcInputs{display:grid;width:100%;gap:10px}
+.pc .pcHead,.pc table{font-size:12px}
+.pc .pcHead{top:76px;grid-template-columns:34% 20% 25% 21%;padding:9px 0;overflow-wrap:anywhere}
+.pc .pcHead small{font-size:10px}
+.pc .pcHead b,.pc table th:first-child{padding-left:4px}
+.pc table th:first-child{width:34%}
+.pc table :is(th,td):nth-child(3){width:25%}
+.pc table :is(th,td):nth-child(4){width:21%}
+.pc table tbody th>div{flex-wrap:wrap;gap:4px}
+.pc table label{flex:1 1 100%;gap:5px;overflow-wrap:anywhere}
+.pc table td{overflow-wrap:anywhere}
+.pc .pcGroup small{white-space:normal}
+.pc button.pcGroup{font-size:14px;padding:12px 8px}
+.pc .aeActions button{font-size:13px;padding:7px}
+}
+
+@media(max-width:640px){.pc .pcHead{top:65px}}
