@@ -84,7 +84,7 @@ function createPostgresTrialRepository(store) {
       const { rows } = await store.query(
         `INSERT INTO trials (id, tenant_id, email, name, company_name, phone, country, timezone, industry, team_size, plan, status, verification_token_hash, email_verified_at, provisioned_at, started_at, expires_at, converted_at, cancelled_at, suspended_at, source, campaign, metadata, created_at, updated_at)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,NOW(),NOW())
-         ON CONFLICT (email) WHERE status NOT IN ('expired','cancelled') DO NOTHING
+         ON CONFLICT DO NOTHING
          RETURNING *`,
         [trial.id || crypto.randomUUID(), trial.tenantId, trial.email, trial.name, trial.companyName, trial.phone || '', trial.country || '', trial.timezone || '', trial.industry || '', trial.teamSize || '', trial.plan || 'professional', trial.status || 'pending_verification', trial.verificationTokenHash || '', trial.emailVerifiedAt || null, trial.provisionedAt || null, trial.startedAt || null, trial.expiresAt || null, trial.convertedAt || null, trial.cancelledAt || null, trial.suspendedAt || null, trial.source || '', trial.campaign || '', JSON.stringify(trial.metadata || {})]
       );

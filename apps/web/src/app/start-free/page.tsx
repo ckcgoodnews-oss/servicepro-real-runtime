@@ -11,18 +11,18 @@ export default function StartFreePage() {
       <section className="auth-card trial-card">
         <BrandMark />
         <h1>Start your free 14-day trial</h1>
-        <p className="muted">No credit card required. Full access to ServicePro Professional.</p>
+        <p className="muted">Explore Professional workflows for 14 days. No credit card required.</p>
         <Suspense fallback={null}>
           <TrialRegisterForm />
         </Suspense>
         <p className="auth-help">Already have an account? <Link href="/login">Sign in</Link></p>
         <ul className="trial-benefits">
-          <li>✓ Unlimited service management</li>
+          <li>✓ Customer and job management</li>
           <li>✓ Dispatch &amp; scheduling</li>
           <li>✓ Customer portal</li>
           <li>✓ Invoicing &amp; estimates</li>
           <li>✓ Storefront builder</li>
-          <li>✓ AI assistant</li>
+          <li>✓ Industry template setup</li>
         </ul>
       </section>
     </main>

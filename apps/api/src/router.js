@@ -183,6 +183,7 @@ async function router(req, res) {
   }
   if (req.url === '/portal/login' && req.method === 'POST') return portal.login(req, res);
   if (req.url === '/tenant-profile' && req.method === 'GET') return tenantAdmin.getPublicProfile(req, res);
+  if (req.url === '/api/public/blueprints' && req.method === 'GET') return require('./routes/blueprints').blueprints(req,res);
   const galleryImage = req.url.match(/^\/api\/public\/construction\/([a-z0-9_-]{1,100})\/gallery\/([a-f0-9-]{36})\/(thumb|full)$/i);
   if (galleryImage && req.method === 'GET') return require('./routes/lgMarketplace').marketplace(req,res,galleryImage[1],null,galleryImage);
   const projectPhoto = req.url.match(/^\/api\/public\/construction\/([a-z0-9_-]{1,100})\/photos\/([a-f0-9-]{36})$/i);

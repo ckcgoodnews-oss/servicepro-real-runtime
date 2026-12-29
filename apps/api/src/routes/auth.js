@@ -41,6 +41,10 @@ async function login(req, res) {
     await req.context.repositories.authEvents.log({ tenantId: req.context.tenantId, userId: null, eventType: 'auth.login_failed', email, status: 'failed' });
     return sendJson(res, 401, { error: { code: 'unauthorized', message: 'Invalid email or password' } });
   }
+  if(user.tenantId?.startsWith('tenant_trial_')||user.tenantId?.startsWith('trial_')){
+    const trial=await req.context.repositories.trials.findByTenantId(user.tenantId);
+    if(trial?.status==='pending_verification')return sendJson(res,403,{error:{code:'verification_required',message:'Verify your email before signing in.'}});
+  }
   // Switch request context to the user's actual tenant
   req.context.tenantId = user.tenantId;
   if (user.mfaEnabled) {

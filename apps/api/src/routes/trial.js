@@ -1,7 +1,5 @@
 const crypto = require('crypto');
 const { sendJson } = require('../utils/http');
-const { issueAccessToken } = require('../services/tokenService');
-const { permissionsForRoles } = require('../auth/permissions');
 const trialService = require('../services/trialService');
 
 /**
@@ -26,171 +24,107 @@ function checkRegistrationRateLimit(req) {
   return true;
 }
 
-async function register(req, res) {
-  // Rate limit registration attempts
-  if (!checkRegistrationRateLimit(req)) {
-    return sendJson(res, 429, { error: { code: 'rate_limited', message: 'Too many registration attempts. Please try again later.' } });
-  }
-
-  const { email, name, password, companyName, phone, country, timezone, industry, teamSize, source, campaign, plan } = req.body || {};
-
-  // Validate
-  const normalizedEmail = trialService.normalizeEmail(email);
-  const errors = trialService.validateRegistration({ email: normalizedEmail, name, password, companyName });
-  if (errors.length) {
-    return sendJson(res, 400, { error: { code: 'validation_failed', message: errors[0], details: errors } });
-  }
-
-  // Check duplicate
-  const existing = await req.context.repositories.trials.findByEmail(normalizedEmail);
-  if (existing && existing.status !== 'expired' && existing.status !== 'cancelled') {
-    return sendJson(res, 409, { error: { code: 'account_exists', message: 'That email is already connected to an account. Sign in or reset your password.' } });
-  }
-
-  // Generate tenant ID and verification token
-  const tenantId = trialService.generateTenantId(companyName);
-  const verificationToken = trialService.generateVerificationToken();
-  const verificationTokenHash = trialService.hashToken(verificationToken);
-  const now = new Date().toISOString();
-
-  // Create trial record
-  const trial = await req.context.repositories.trials.create({
-    id: crypto.randomUUID(),
-    tenantId,
-    email: normalizedEmail,
-    name,
-    companyName,
-    phone: phone || '',
-    country: country || '',
-    timezone: timezone || '',
-    industry: industry || '',
-    teamSize: teamSize || '',
-    plan: plan || trialService.TRIAL_PLAN,
-    status: 'pending_verification',
-    verificationTokenHash,
-    startedAt: now,
-    expiresAt: trialService.trialExpiresAt(now),
-    source: source || '',
-    campaign: campaign || '',
-    metadata: {}
-  });
-
-  // Create the user account (hashed password)
-  const user = await req.context.repositories.users.create({
-    tenantId,
-    email: normalizedEmail,
-    name,
-    password,
-    roles: ['owner', 'admin']
-  });
-
-  if (!user) {
-    return sendJson(res, 500, { error: { code: 'provisioning_failed', message: 'We could not create your trial. Your information was not lost. Try again.' } });
-  }
-
-  // In development, expose the verification token for testing
-  const responseData = {
-    trialId: trial.id,
-    tenantId,
-    status: 'pending_verification',
-    message: 'Check your email to verify your account.',
-    expiresAt: trial.expiresAt
-  };
-
-  if (process.env.NODE_ENV !== 'production' && process.env.EXPOSE_AUTH_TOKENS === 'true') {
-    responseData.developmentVerificationToken = verificationToken;
-  }
-
-  // Auto-verify in development if email not configured
-  if (process.env.NODE_ENV !== 'production' && process.env.AUTO_VERIFY_TRIAL === 'true') {
-    await req.context.repositories.trials.update(trial.id, {
-      emailVerifiedAt: now,
-      status: 'active',
-      provisionedAt: now
-    });
-    // Issue session immediately
-    const accessToken = issueAccessToken({
-      userId: user.id,
-      tenantId,
-      email: normalizedEmail,
-      roles: ['owner', 'admin'],
-      permissions: permissionsForRoles(['owner', 'admin'])
-    });
-    responseData.status = 'active';
-    responseData.accessToken = accessToken;
-    responseData.tokenType = 'Bearer';
-    responseData.user = { id: user.id, tenantId, email: normalizedEmail, name, roles: ['owner', 'admin'] };
-  }
-
-  return sendJson(res, 201, { data: responseData });
+async function scope(req,callback){
+  const repo=req.context.repositories;
+  if(repo.store.type!=='postgres')return callback(repo);
+  const factory=require('../repositories/repositoryFactory');
+  return factory.getBaseStore().transaction(tx=>callback(factory.createRepositories(tx)));
 }
 
-/**
- * POST /api/v1/trial/verify-email
- * Verify email with token. No auth required.
- */
-async function verifyEmail(req, res) {
-  const { token } = req.body || {};
-  if (!token) return sendJson(res, 400, { error: { code: 'validation_failed', message: 'Verification token is required' } });
-
-  const hash = trialService.hashToken(token);
-  const trial = await req.context.repositories.trials.findByVerificationHash(hash);
-  if (!trial) return sendJson(res, 400, { error: { code: 'invalid_token', message: 'Verification link is invalid or expired.' } });
-
-  const now = new Date().toISOString();
-  await req.context.repositories.trials.update(trial.id, {
-    emailVerifiedAt: now,
-    status: 'active',
-    provisionedAt: now
+async function deliver(email,token){
+  if(process.env.NODE_ENV!=='production' && process.env.EXPOSE_AUTH_TOKENS==='true')return;
+  if(!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM)throw Error('Email unavailable');
+  const url='https://www.aardvark-enterprises.net/verify-email/#'+token;
+  const response=await fetch('https://api.resend.com/emails',{
+    method:'POST',signal:AbortSignal.timeout(10000),
+    headers:{authorization:'Bearer '+process.env.RESEND_API_KEY,'content-type':'application/json'},
+    body:JSON.stringify({from:process.env.EMAIL_FROM,to:[email],subject:'Activate your ServicePro workspace',
+      text:'Confirm your email within 24 hours to open your ServicePro trial.\n\n'+url+'\n\nIf you did not request a workspace, ignore this email.'})
   });
-
-  // Issue session
-  const user = await req.context.repositories.users.findByEmail(trial.tenant_id || trial.tenantId, trial.email);
-  if (!user) return sendJson(res, 500, { error: { code: 'provisioning_failed', message: 'Account not found. Please try registering again.' } });
-
-  const accessToken = issueAccessToken({
-    userId: user.id,
-    tenantId: trial.tenant_id || trial.tenantId,
-    email: trial.email,
-    roles: user.roles || ['owner', 'admin'],
-    permissions: permissionsForRoles(user.roles || ['owner', 'admin'])
+  if(!response.ok)throw Error('Email unavailable');
+}
+function invalid(res,message,status=400){
+  return sendJson(res,status,{error:{code:'trial_error',message}});
+}
+const {platformAdminEmails}=require('../services/platformAdminService');
+async function register(req,res){
+  if(!checkRegistrationRateLimit(req))return invalid(res,'Too many requests. Please try again later.',429);
+  const {email,name,password,companyName,phone,industry,teamSize,source,campaign}=req.body || {};
+  const normalized=trialService.normalizeEmail(email);
+  const errors=trialService.validateRegistration({email:normalized,name,password,companyName});
+  if(errors.length)return invalid(res,errors[0]);
+  if([name,companyName,email,password].some(v=>typeof v!=='string'||!v.trim()||v.length>254))return invalid(res,'Check your registration details.');
+  const token=trialService.generateVerificationToken();
+  const now=new Date().toISOString();
+  const created=await scope(req,async r=>{
+    if(r.store.type==='postgres')await r.store.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['trial:'+normalized]);
+    const prior=await r.trials.findByEmail(normalized);
+    if(platformAdminEmails().includes(normalized) || (prior&&!['expired','cancelled'].includes(prior.status)) ||
+       await r.users.findByEmailAnyTenant?.(normalized))return null;
+    const workspace=await r.workspaces.create({tenantId:trialService.generateTenantId(companyName),name:companyName.trim()});
+    const tenantId=workspace.tenantId;
+    const trial=await r.trials.create({id:crypto.randomUUID(),tenantId,email:normalized,name,companyName,
+      phone,industry,teamSize,source,campaign,plan:trialService.TRIAL_PLAN,status:'pending_verification',
+      verificationTokenHash:trialService.hashToken(token),startedAt:now,expiresAt:trialService.trialExpiresAt(now),
+      metadata:{verificationSent:now}});
+    if(!trial)throw Error('Trial creation failed');
+    const user=await r.users.create({tenantId,email:normalized,name,password,roles:['owner','admin']});
+    if(!user)throw Error('Account creation failed');
+    await r.tenantSettings.upsert(tenantId,{companyName,branding:{publicPublished:false}});
+    return trial;
   });
-
-  return sendJson(res, 200, { data: {
-    verified: true,
-    accessToken,
-    tokenType: 'Bearer',
-    tenantId: trial.tenant_id || trial.tenantId,
-    user: { id: user.id, email: user.email, name: user.name, roles: user.roles }
-  }});
+  if(!created)return invalid(res,'This email already has an account. Sign in or request another verification link.',409);
+  if(process.env.NODE_ENV!=='production'&&process.env.AUTO_VERIFY_TRIAL==='true'){
+    req.body={token};
+    return verifyEmail(req,res);
+  }
+  try{await deliver(normalized,token)}catch{return invalid(res,'Your trial is pending. Request a new link on the verification page.',503)}
+  const data={status:'pending_verification'};
+  if(process.env.NODE_ENV!=='production'&&process.env.EXPOSE_AUTH_TOKENS==='true')data.developmentVerificationToken=token;
+  return sendJson(res,201,{data});
 }
 
-/**
- * POST /api/v1/trial/resend-verification
- * Resend verification email.
- */
-async function resendVerification(req, res) {
-  const { email } = req.body || {};
-  if (!email) return sendJson(res, 400, { error: { code: 'validation_failed', message: 'email is required' } });
-
-  const trial = await req.context.repositories.trials.findByEmail(trialService.normalizeEmail(email));
-  if (!trial || trial.emailVerifiedAt || trial.email_verified_at) {
-    // Don't reveal whether email exists
-    return sendJson(res, 202, { data: { accepted: true, message: 'If that email has a pending verification, a new link has been sent.' } });
-  }
-
-  // Generate new token
-  const newToken = trialService.generateVerificationToken();
-  await req.context.repositories.trials.update(trial.id, {
-    verificationTokenHash: trialService.hashToken(newToken)
+async function verifyEmail(req,res){
+  const {token}=req.body||{};
+  if(typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token))return invalid(res,'Invalid verification link.');
+  const hash=trialService.hashToken(token);
+  const result=await scope(req,async r=>{
+    const trial=await r.trials.findByVerificationHash(hash);
+    if(!trial||trial.status!=='pending_verification'||platformAdminEmails().includes(trial.email))return null;
+    const tenantId=trial.tenant_id||trial.tenantId;
+    const sent=Date.parse(trial.metadata?.verificationSent||trial.created_at||trial.createdAt);
+    if(!Number.isFinite(sent)||Date.now()-sent>86400000||Date.parse(trial.expires_at||trial.expiresAt)<=Date.now())return null;
+    if(r.store.type==='postgres'){
+      const locked=await r.store.query("SELECT id FROM trials WHERE id=$1 AND verification_token_hash=$2 AND status='pending_verification' FOR UPDATE",[trial.id,hash]);
+      if(!locked.rows.length)return null;
+    }
+    const user=await r.users.findByEmail(tenantId,trial.email);
+    if(!user||user.tenantId!==tenantId)return null;
+    const now=new Date().toISOString();
+    const pack=(await r.serviceMarketplace.listCatalog()).find(p=>p.itemType==='service_pack'&&p.status==='published'&&p.code==='pack-'+trial.industry);
+    if(pack)await r.serviceMarketplace.install(tenantId,{itemId:pack.id,installedBy:user.id});
+    await r.moduleAccess.setTenantModules(tenantId,['operations','crm','assets','inventory','billing','analytics','knowledge','communications'],user.id);
+    await r.trials.update(trial.id,{verificationTokenHash:'',emailVerifiedAt:now,status:'active',provisionedAt:now,startedAt:now,expiresAt:trialService.trialExpiresAt(now)});
+    return {verified:true,installed:pack?.name || ''};
   });
+  if(!result)return invalid(res,'This link has expired or already been used. Sign in or request a new link.');
+  return sendJson(res,200,{data:result});
+}
 
-  const responseData = { accepted: true, message: 'Verification email resent.' };
-  if (process.env.NODE_ENV !== 'production' && process.env.EXPOSE_AUTH_TOKENS === 'true') {
-    responseData.developmentVerificationToken = newToken;
-  }
-
-  return sendJson(res, 202, { data: responseData });
+async function resendVerification(req,res){
+  if(!checkRegistrationRateLimit(req))return invalid(res,'Too many requests. Please try again later.',429);
+  const email=trialService.normalizeEmail(req.body?.email);
+  if(!email)return invalid(res,'Email is required.');
+  const token=trialService.generateVerificationToken();
+  const accepted=await scope(req,async r=>{
+    const t=await r.trials.findByEmail(email);
+    if(!t||t.status!=='pending_verification'||Date.parse(t.expires_at||t.expiresAt)<=Date.now())return false;
+    if(Date.now()-Date.parse(t.metadata?.verificationSent)<60000)return false;
+    await r.trials.update(t.id,{verificationTokenHash:trialService.hashToken(token),metadata:{...t.metadata,verificationSent:new Date().toISOString()}});
+    return true;
+  });
+  if(accepted)try{await deliver(email,token)}catch{return invalid(res,'Email delivery is temporarily unavailable.',503)}
+  return sendJson(res,202,{data:{accepted:true}});
 }
 
 /**
@@ -206,7 +140,7 @@ async function status(req, res) {
     return sendJson(res, 200, { data: { isTrial: false, status: 'active', plan: 'paid' } });
   }
 
-  const currentStatus = trialService.trialStatus(trial);
+  const currentStatus = require('../services/trialMarketplaceService').trialStatusFromRecord(trial);
   const remaining = trialService.daysRemaining(trial.expires_at || trial.expiresAt);
   const entitlements = trialService.trialEntitlements();
 

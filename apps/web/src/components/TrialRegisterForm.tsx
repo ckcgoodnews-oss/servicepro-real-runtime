@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { apiUrl, saveSession, type AuthSession } from '@/auth/session';
+import items from '@/data/blueprints.json';
 import { PasswordInput } from '@/components/PasswordInput';
 
 const INDUSTRIES = [
@@ -30,6 +31,7 @@ export function TrialRegisterForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if(step==='info'){setStep('company');return;}
     setBusy(true);
     setError('');
     const data = new FormData(event.currentTarget);
@@ -68,7 +70,7 @@ export function TrialRegisterForm() {
         router.replace('/dashboard?welcome=trial');
       } else {
         // Redirect to verification pending page
-        router.replace('/verify-email?email=' + encodeURIComponent(String(payload.email)));
+        router.replace(body.data?.verified?'/login/':'/verify-email/');
       }
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : 'Registration failed');
@@ -79,8 +81,8 @@ export function TrialRegisterForm() {
 
   return (
     <form onSubmit={submit} className="trial-form">
-      {step === 'info' && (
-        <div className="trial-step">
+      {preselectedIndustry && <p>Starting with <strong>{items.find(i=>i.code==='pack-'+preselectedIndustry)?.name || 'a custom workspace'}</strong></p>}
+      <div className="trial-step" style={{display:step==='info'?'grid':'none'}}>
           <label>
             Full name
             <input name="name" autoComplete="name" required autoFocus />
@@ -94,12 +96,10 @@ export function TrialRegisterForm() {
             <PasswordInput name="password" autoComplete="new-password" minLength={12} required />
           </label>
           <p className="password-hint">12+ characters with uppercase, lowercase, number, and symbol.</p>
-          <button type="button" className="button button-wide" onClick={() => setStep('company')}>
+          <button type="submit" disabled={step!=='info'} className="button button-wide">
             Continue
           </button>
         </div>
-      )}
-
       {step === 'company' && (
         <div className="trial-step">
           <label>
@@ -114,7 +114,8 @@ export function TrialRegisterForm() {
             Industry
             <select name="industry" defaultValue={preselectedIndustry}>
               <option value="">Select your industry</option>
-              {INDUSTRIES.map(i => <option key={i} value={i.toLowerCase().replace(/\s+/g, '-')}>{i}</option>)}
+              {items.filter(i=>i.itemType==='service_pack').map(i=><option key={i.code} value={i.code.slice(5)}>{i.name.replace(/ Pack$/, '')}</option>)}
+              {INDUSTRIES.filter(i=>!items.some(x=>x.code==='pack-'+i.toLowerCase().replace(/\s+/g,'-'))).map(i=><option key={i} value={i.toLowerCase().replace(/\s+/g,'-')}>{i}</option>)}
             </select>
           </label>
           <label>
@@ -129,7 +130,7 @@ export function TrialRegisterForm() {
             </select>
           </label>
 
-          {error && <p className="form-error" role="alert">{error}</p>}
+          {error && <p className="form-error" role="alert">{error} <a href="/verify-email/">Request a new link</a></p>}
 
           <button className="button button-wide" disabled={busy} type="submit">
             {busy ? 'Creating your trial...' : 'Start free trial'}
@@ -140,13 +141,6 @@ export function TrialRegisterForm() {
         </div>
       )}
 
-      {/* Hidden fields for query params */}
-      {step === 'info' && (
-        <>
-          <input type="hidden" name="companyName" value="" />
-          <input type="hidden" name="industry" value={preselectedIndustry} />
-        </>
-      )}
     </form>
   );
 }

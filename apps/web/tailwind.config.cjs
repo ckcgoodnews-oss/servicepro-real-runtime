@@ -1,0 +1,1 @@
+module.exports={content:['./src/components/Aardvark*.tsx','./src/components/MarketplaceWorkspace.tsx','./src/app/page.tsx','./src/app/marketplace/page.tsx'],prefix:'ae-',corePlugins:{preflight:false},theme:{extend:{colors:{iris:'#5044df',ink:'#141434'}}}};

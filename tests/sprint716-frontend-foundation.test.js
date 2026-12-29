@@ -10,7 +10,8 @@ assert.ok(webPackage.scripts['build:pages'], 'Cloudflare Pages build is required
 const home = fs.readFileSync(path.join(root, 'apps/web/src/app/page.tsx'), 'utf8');
 const dashboard = fs.readFileSync(path.join(root, 'apps/web/src/app/(workspace)/dashboard/page.tsx'), 'utf8');
 const appShell = fs.readFileSync(path.join(root, 'apps/web/src/components/AppShell.tsx'), 'utf8');
-assert.match(home, /Field operations, finally in sync/);
+assert.match(home, /<Landing/);
+assert.match(fs.readFileSync(path.join(root,'apps/web/src/components/AardvarkLanding.tsx'),'utf8'), /Field operations, finally in sync/);
 assert.match(dashboard, /Operations overview/);
 assert.match(appShell, /ThemeToggle/);
 const config = fs.readFileSync(path.join(root, 'apps/web/next.config.mjs'), 'utf8');
