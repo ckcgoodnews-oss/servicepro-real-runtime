@@ -38,6 +38,7 @@ type Pricing = {
 };
 const money=(cents:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:cents%100?2:0}).format(cents/100);
 export function UpgradeWorkspace() {
+  const [signIn,setSignIn]=useState(false);
   const [annual,setAnnual]=useState(false);
   const [extra,setExtra]=useState(0);
   const [error,setError]=useState('');
@@ -56,8 +57,10 @@ export function UpgradeWorkspace() {
 
   useEffect(() => {
     authFetch('/api/v1/trial/status')
-      .then(r => r.json())
-       .then(({data})=>{
+      .then(async r=>{
+        if(r.status===401){setSignIn(true);return;}
+        if(!r.ok) throw Error();
+        const {data}=await r.json();
         if(!data?.pricing) throw Error();
         setTrialStatus(data);
         setPricing(data.pricing);
@@ -87,6 +90,14 @@ export function UpgradeWorkspace() {
       setBusy(false);
     }
   }
+
+  if(signIn) return <main className="workspace upgrade-workspace">
+    <section className="panel">
+      <h1>Sign in to see your workspace pricing</h1>
+      <p>Existing customers keep their current rates. Sign in to review your plan and request changes.</p>
+      <a className="button" href="/login/">Sign in</a> <a href="/#pricing">See new customer pricing</a>
+    </section>
+  </main>;
 
   if (submitted) {
     return (
