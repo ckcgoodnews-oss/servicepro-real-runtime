@@ -25,7 +25,14 @@ async function marketplace(req, res, slug) {
     .filter(s => s.active !== false && publicServiceIds.includes(s.id))
     .map(s => {
       const display = publicServicePresentation[s.id] || {};
-      return { id: s.id, trade: /^CONSTRUCTION-[1-8]$/.test(s.code) ? Number(s.code.split('-')[1]) : null, name: display.title || s.name, description: display.description || '' };
+      const fields = {};
+      for (const key of ['startingPrice','pageHeadline','pageBody','benefits']) {
+        if (typeof display[key] === 'string') fields[key] = display[key].trim();
+      }
+      if (typeof display.imageUrl === 'string' && /^\/storefront\/[a-z0-9_./-]+$/i.test(display.imageUrl) && !display.imageUrl.includes('..')) {
+        fields.imageUrl = display.imageUrl;
+      }
+      return { ...fields, id: s.id, trade: /^CONSTRUCTION-[1-8]$/.test(s.code) ? Number(s.code.split('-')[1]) : null, name: display.title || s.name, description: display.description || '' };
     });
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'GET') return sendJson(res, 200, { data: { companyName: settings.companyName, area: settings.branding.publicServiceArea, services } });

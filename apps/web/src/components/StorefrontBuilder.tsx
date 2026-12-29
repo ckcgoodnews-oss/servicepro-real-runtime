@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
+import { catalog as construction } from '@/app/marketplace/construction/catalog';
 import { authFetch } from '@/auth/session';
 import {
   SERVICE_IMAGE_OPTIONS as SERVICE_IMAGE_LIBRARY,
@@ -32,6 +33,12 @@ function normalizeStartingPrice(value: string) {
 
 function suggestedPresentation(service: Service): ServicePresentation {
   const name = service.name.trim();
+  const trade = /^CONSTRUCTION-[1-8]$/.test(service.code) ? construction[Number(service.code.split('-')[1])-1] : undefined;
+  if (trade) return {
+    title:name, description:service.description || trade.summary, imageUrl:'',
+    startingPrice:service.basePrice ? 'Starting at $'+service.basePrice : '',
+    pageHeadline:'What to include in your request', pageBody:trade.guide, benefits:trade.scope.join('\n')
+  };
   const image = suggestedServiceImage(name);
   return {
     title: name,
@@ -438,6 +445,11 @@ export function StorefrontBuilder() {
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
+    if (settings.branding?.constructionHomepage && Object.values(servicePresentation).some(item =>
+      item.imageUrl && !item.imageUrl.startsWith('/storefront/'))) {
+      setMessage('Choose an image from the ServicePro library or None for each construction service.');
+      return;
+    }
     const branding = {
       publicSlug: form.get('slug'),
       publicPublished: published,
@@ -460,7 +472,7 @@ export function StorefrontBuilder() {
     const responseBody = await response.json().catch(() => ({}));
     // Always update company name from form
     const newCompanyName = String(form.get('companyName') || '').trim();
-    if (newCompanyName) {
+    if (response.ok && newCompanyName && newCompanyName !== settings.companyName) {
       await authFetch('/api/v1/tenant/settings', {
         method: 'PATCH',
         body: JSON.stringify({ companyName: newCompanyName }),
@@ -720,7 +732,7 @@ export function StorefrontBuilder() {
                         <optgroup label="Industry Hero Images">
                           {INDUSTRY_IMAGE_OPTIONS.map(opt => <option key={opt.value} value={opt.value}>{opt.label} (Hero)</option>)}
                         </optgroup>
-                        <option value="custom">Custom URL...</option>
+                        {!branding.constructionHomepage && <option value="custom">Custom URL...</option>}
                       </select>
                       {(servicePresentation[service.id]?.imageUrl === 'custom' || (servicePresentation[service.id]?.imageUrl && !(servicePresentation[service.id]?.imageUrl ?? '').startsWith('/storefront/'))) && (
                         <input

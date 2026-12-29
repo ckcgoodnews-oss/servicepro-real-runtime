@@ -53,7 +53,10 @@ export function PublicStorefront() {
         const body = await response.json();
         if (!response.ok) throw Error(body.error?.message || 'Storefront unavailable');
         if(body.data?.construction){
-          window.location.replace('/marketplace/construction/?business='+encodeURIComponent(value));
+          const params = new URLSearchParams({business:value});
+          const service = searchParams.get('service');
+          if (service) params.set('item',service);
+          window.location.replace('/marketplace/construction/?'+params.toString());
           return;
         }
         setData(body.data);

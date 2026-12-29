@@ -1,7 +1,7 @@
 'use client';
 import { apiUrl } from '@/auth/session';
 import { useEffect, useState } from 'react';
-import { base, catalog, type Site, stages } from './catalog';
+import { base, catalog, type Site, type Offering, stages } from './catalog';
 import Quote from './Quote';
 import './market.css';
 
@@ -49,15 +49,19 @@ export default function Market({section}:{section:string}){
  const home=base+suffix;
  const quote=base+'quote/'+suffix;
  const company=site?.companyName || 'Construction Marketplace';
- const options=site?.services || catalog.map((s,i)=>({id:s.slug,name:s.name,trade:i+1,description:s.summary}));
+ const options:Offering[]=site?.services || catalog.map((s,i)=>({id:s.slug,name:s.name,trade:i+1,description:s.summary}));
  const trades=options.map(service=>{
    const i=service.trade ? service.trade-1 : catalog.findIndex(s=>s.name===service.name);
    const template=catalog[i];
-   return {...(template || {slug:'construction',group:'Project',guide:'Share the location, dimensions and preferred timeline.',scope:['Project scope','Timing','Materials']}),index:i<0?7:i,id:service.id,name:service.name,summary:service.description || template?.summary || 'Contact us to discuss this project.'};
+   const benefits=service.benefits?.split('\n').map(line=>line.trim()).filter(Boolean);
+   return {...service,...(template || {slug:'construction',group:'Project',guide:'Share the location, dimensions and preferred timeline.',scope:['Project scope','Timing','Materials']}),headline:service.pageHeadline || 'What to include in your request',
+     details:service.pageBody || template?.guide || 'Share the location, dimensions and preferred timeline.',
+     points:benefits?.length ? benefits : template?.scope || [],
+     index:i<0?7:i,id:service.id,name:service.name,summary:service.description || template?.summary || 'Contact us to discuss this project.'};
  });
- const current=trades.find(s=>s.slug===section && (!query?.has('item') || query.get('item')===s.id));
+ const current=trades.find(s=>(s.slug===section || (!section && query?.has('item'))) && (!query?.has('item') || query.get('item')===s.id));
  const itemLink=(id:string)=>suffix+(suffix?'&':'?')+'item='+encodeURIComponent(id);
- if(!current && !['','gallery','process','quote'].includes(section)) return <main className="lgMarket"><section><h1>Service unavailable</h1><a href={home}>All services</a></section></main>;
+ if(!current && ((!section && query?.has('item')) || !['','gallery','process','quote'].includes(section))) return <main className="lgMarket"><section><h1>Service unavailable</h1><a href={home}>All services</a></section></main>;
  const gallery=section==='gallery';
  const filtered=trades.filter(s=>[s.name,s.group,s.summary,...s.scope].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
  return <main className="lgMarket">
@@ -73,10 +77,11 @@ export default function Market({section}:{section:string}){
   </section>:current?<section>
    <a href={home}>← All services</a>
    <div className="lgHero"><div><small>{current.group}</small><h1>{current.name}</h1><p>{current.summary}</p>
+   {current.startingPrice && <p><strong>{current.startingPrice}</strong></p>}
    <a className="lgButton" href={base+'quote/'+itemLink(current.id)}>Request a quote ↗</a></div>
-   <Drawing index={current.index}/></div>
-   <h2>What to include in your request</h2><p>{current.guide}</p>
-   <ul>{current.scope.map(item=><li key={item}>{item}</li>)}</ul>
+   {current.imageUrl ? <img className="lgDrawing" src={current.imageUrl} alt={current.name}/> : <Drawing index={current.index}/>}</div>
+   <h2>{current.headline}</h2><p style={{whiteSpace:'pre-line'}}>{current.details}</p>
+   <ul>{current.points.map((item,i)=><li key={i}>{item}</li>)}</ul>
   </section>:<section>
     <div className="lgHero"><div><small>{site?.area || 'Residential + Commercial'}</small>
      <h1>{gallery?'Project gallery':company}</h1>
@@ -86,8 +91,8 @@ export default function Market({section}:{section:string}){
     <h2 aria-live="polite">{filtered.length} {gallery?'concepts':'services'}</h2>
     {!filtered.length && !search && <p>No services published yet.</p>}{!filtered.length&&search&&<button onClick={()=>setSearch('')}>Clear search</button>}
     <div className="lgGrid">{filtered.map(s=><a key={s.id} href={base+s.slug+'/'+itemLink(s.id)}>
-     <Drawing index={s.index}/><div><small>{s.group}</small><h3>{s.name} ↗</h3>
-     <p>{gallery?s.scope.join(' · '):s.summary}</p></div></a>)}</div>
+     {s.imageUrl ? <img className="lgDrawing" style={{height:175,objectFit:'cover'}} src={s.imageUrl} alt=""/> : <Drawing index={s.index}/>}<div><small>{s.group}</small><h3>{s.name} ↗</h3>
+     <p>{gallery?s.points.join(' · '):s.summary}</p></div></a>)}</div>
   </section>}
   <footer>{company} {site?.area} <span>{live?'ServicePro':'Preview · Requests disabled'}</span></footer>
  </main>;
