@@ -12,7 +12,17 @@ async function library(req,res) {
   return sendJson(res,200,{data:photos.map(p=>({id:p.id,label:p.label,src:'data:image/webp;base64,'+p.content.toString('base64')}))});
 }
 
-async function marketplace(req, res, slug, photoId) {
+async function galleryRows(store,tenant,ids,image) {
+  if (tenant !== 'lgc_tenant' || !ids.length || store.type!=='postgres') return [];
+  const params=[tenant,ids];
+  const fields=image ? (image[3]==='thumb' ? 'thumbnail AS content':'content') : 'id,service_id AS "serviceId"';
+  if (image) params.push(image[2]);
+  const result=await store.query('SELECT '+fields+' FROM construction_gallery WHERE tenant_id=$1 AND service_id=ANY($2::uuid[]) AND published=true '+
+    (image?'AND id::text=$3':'ORDER BY position'),params);
+  return result.rows;
+}
+
+async function marketplace(req, res, slug, photoId, galleryImage) {
   const reject = (status, message) => sendJson(res, status, { error: { message } });
   const unavailable = () => reject(404, 'Marketplace unavailable');
   if (!slug || !['GET','POST'].includes(req.method)) return unavailable();
@@ -27,11 +37,20 @@ async function marketplace(req, res, slug, photoId) {
   if (!pack || !(await repos.serviceMarketplace.listInstallations(tenant)).some(i=>i.itemId===pack.id && i.status==='active')) return unavailable();
   const trial = await repos.trials.findByTenantId(tenant);
   if (trial && !require('../services/trialMarketplaceService').isSiteServable(trial).servable) return unavailable();
-  const id = await resolveOperationalTenantId(repos.store, tenant);
+
   const { publicServiceIds, publicServicePresentation = {} } = settings.branding;
   if (!Array.isArray(publicServiceIds)) return unavailable();
   const catalog = await repos.services.list(tenant);
-  const selectedPhotos = catalog.filter(s=>s.active!==false && publicServiceIds.includes(s.id))
+  const visible = catalog.filter(s=>s.active!==false && publicServiceIds.includes(s.id));
+  const gallery = req.method==='GET' && !photoId
+    ? await galleryRows(repos.store,tenant,visible.map(s=>s.id),galleryImage) : [];
+  if (galleryImage) {
+    if (!gallery.length) return unavailable();
+    res.setHeader('Content-Type','image/webp');
+    res.setHeader('Cache-Control','private, max-age=120');
+    return res.end(gallery[0].content);
+  }
+  const selectedPhotos = visible
     .map(s=>publicServicePresentation[s.id]?.photoId).filter(id=>typeof id==='string' && /^[a-f0-9-]{36}$/.test(id));
   if(photoId && !selectedPhotos.includes(photoId)) return unavailable();
   const photos = selectedPhotos.length && repos.store.type==='postgres'
@@ -50,6 +69,8 @@ async function marketplace(req, res, slug, photoId) {
     .map(s => {
       const display = publicServicePresentation[s.id] || {};
       const fields = {};
+      const projects = gallery.filter(p=>p.serviceId===s.id).map(p=>p.id);
+      if (projects.length) fields.projects=projects;
       for (const key of ['startingPrice','pageHeadline','pageBody','benefits']) {
         if (typeof display[key] === 'string') fields[key] = display[key].trim();
       }
@@ -62,15 +83,29 @@ async function marketplace(req, res, slug, photoId) {
       return { ...fields, id: s.id, trade: /^CONSTRUCTION-[1-8]$/.test(s.code) ? Number(s.code.split('-')[1]) : null, name: display.title || s.name, description: display.description || '' };
     });
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method === 'GET') return sendJson(res, 200, { data: { companyName: settings.companyName, ...(tenant === 'lgc_tenant' ? { design: 'greenwood' } : {}), area: settings.branding.publicServiceArea, services } });
-  const { name, phone, email = '', message, serviceId, zip } = req.body || {};
+  if (req.method === 'GET') return sendJson(res, 200, { data: { companyName: settings.companyName, ...(tenant === 'lgc_tenant' ? { design: 'greenwood',
+    headline:settings.branding.publicTagline || '',description:settings.branding.publicDescription || '',
+    primary:settings.branding.primaryColor,accent:settings.branding.secondaryColor } : {}), area: settings.branding.publicServiceArea, services } });
+  const { name, phone, email = '', message='', serviceId, zip='' } = req.body || {};
   const service = services.find(s => s.id === serviceId);
   const valid = (v, max) => typeof v === 'string' && v.trim() && v.length <= max;
-  if (!service || !valid(name, 90) || !valid(message, 110) || typeof email !== 'string' ||
+  const lgc=tenant==='lgc_tenant';
+  if (!service || !valid(name, 90) || (lgc ? typeof message!=='string'||message.length>1200 : !valid(message,110)) || typeof email !== 'string' ||
       (email && (!valid(email, 200) || !/^[^@\s]+@[^@\s]+\.\S+$/.test(email))) ||
       !valid(phone, 25) || !/^[+() .0-9-]+$/.test(phone) || !/^1?\d{10}$/.test(phone.replace(/\D/g,'')) ||
-      typeof zip !== 'string' || !/^\d{5}$/.test(zip)) {
+      typeof zip !== 'string' || (!(lgc && !zip) && !/^\d{5}$/.test(zip))) {
     return reject(400, 'Check the service and contact details.');
+  }
+  const id = await resolveOperationalTenantId(repos.store, tenant);
+  if(lgc){
+    const estimates=require('./constructionEstimates');
+    const details=estimates.validate(req.body);
+    if(!details) return reject(400,'Please check your project details and attach up to three images.');
+    const store=require('../repositories/repositoryFactory').getBaseStore();
+    const job=await store.transaction(tx=>estimates.record(tx,id,
+      {name:name.trim(),phone:phone.trim(),email:email.trim()},service.name,
+      {...details,message:message.trim(),zip}),{tenantId:id});
+    return sendJson(res,201,{data:{requestId:job.id}});
   }
   const [firstName, ...rest] = name.trim().split(/\s+/);
   const title = 'Quote · ' + service.name + ' · ' + zip + ' · ' + message.trim();
@@ -85,4 +120,4 @@ async function marketplace(req, res, slug, photoId) {
   return sendJson(res, 201, { data: { requestId: job.id } });
 }
 
-module.exports = { marketplace, library };
+module.exports = { marketplace, library, galleryRows };

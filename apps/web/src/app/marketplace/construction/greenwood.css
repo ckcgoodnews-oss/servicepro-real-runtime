@@ -5,7 +5,7 @@
 .greenwood button,.greenwood input,.greenwood textarea,.greenwood select{font:inherit}
 .greenwood button{cursor:pointer}
 .greenwood :focus-visible{outline:3px solid #f59e0b;outline-offset:4px}
-.greenwood header,.greenwood footer{color:white;background:#0f172af7}
+.greenwood header,.greenwood footer{color:white;background:var(--navy)}
 .greenwood header{position:sticky;top:0;z-index:20;border-bottom:1px solid #334155;backdrop-filter:blur(12px)}
 .greenwood header .gwWrap,.greenwood nav,.greenwood .gwLine,.greenwood .gwActions,.greenwood .gwTrust,.greenwood .gwFilters,.greenwood dialog div{display:flex;align-items:center;gap:24px}
 .greenwood header .gwWrap,.greenwood .gwLine{justify-content:space-between;flex-wrap:wrap}
@@ -16,7 +16,7 @@
 .greenwood .gwBrand small{margin-top:4px;font-size:10px;color:var(--gold)}
 .greenwood nav{color:#e2e8f0}
 .greenwood nav a:hover,.greenwood footer a:hover{color:var(--gold)}
-.greenwood .gwCta,.greenwood #quote button,.greenwood #services button{background:#d97706;color:#fff;border:0;font-weight:800;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;line-height:1.4}
+.greenwood .gwCta,.greenwood #quote button,.greenwood #services button{background:var(--accent,#d97706);color:#fff;border:0;font-weight:800;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;line-height:1.4}
 .greenwood .gwCta:hover,.greenwood #quote button:hover,.greenwood #services button:hover{background:#b45309}
 .greenwood .gwMenu{display:none}
 .greenwood .gwHero{background:#0f172a;position:relative;isolation:isolate;color:white;padding:clamp(62px,7vw,110px) 0}
@@ -64,7 +64,7 @@
 .greenwood dialog{margin:auto;padding:12px;width:min(950px,94vw);border:0;border-radius:16px}
 .greenwood dialog::backdrop{background:#020617e6}
 .greenwood dialog img{width:100%;height:69vh;object-fit:contain}
-.greenwood dialog div{justify-content:space-between;gap:7px}
+.greenwood dialog div{justify-content:space-between;gap:7px;flex-wrap:wrap}
 .greenwood .gwSplit{grid-template-columns:1fr 1.2fr;gap:7%;align-items:start}
 .greenwood .gwSplit .gwCard ul{margin:24px}
 .greenwood #quote section{padding:clamp(20px,3vw,40px);background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px}
@@ -97,3 +97,15 @@
 .greenwood dialog button{padding:7px}
 .greenwood footer .gwWrap{display:grid}
 }
+
+.greenwood .gwEstimate fieldset{margin:0;border:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;font-size:14px;font-weight:700;min-width:0}
+.greenwood #quote .gwEstimate label{margin:0}
+.gwEstimate .wide{grid-column:1/-1}
+.gwEstimate .gwType>div{display:flex;gap:6px;margin-top:6px}
+.greenwood #quote .gwType button,.greenwood #quote .gwEstimate .drop,.greenwood #quote .gwEstimate .remove{color:#0f172a;background:white;border:1px solid #cbd5e1;flex:1;padding:12px 4px;font-size:13px}
+.greenwood #quote .gwType button[aria-pressed=true]{background:#0f172a;color:white}
+.greenwood #quote .gwEstimate .drop{border:2px dashed #cbd5e1;display:block;width:100%;margin:8px 0;padding:22px 6px}
+.greenwood #quote .gwEstimate .remove{flex-direction:column;margin:0 6px 5px 0}
+.gwEstimate img{width:74px;height:60px;object-fit:cover}
+.gwEstimate [role=alert]{color:#991b1b;border:1px solid #fecaca;background:#fff1f2;padding:12px;border-radius:10px;margin-bottom:16px}
+@media(max-width:560px){.greenwood .gwEstimate fieldset{grid-template-columns:1fr}}

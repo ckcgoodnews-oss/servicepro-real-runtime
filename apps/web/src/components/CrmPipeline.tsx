@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import EstimateDetails from './EstimateDetails';
 import { authFetch } from '@/auth/session';
 
 type LeadStage = 'new' | 'contacted' | 'qualified' | 'proposal' | 'won' | 'lost';
@@ -15,20 +16,11 @@ type Lead = {
   stage: LeadStage;
   value: number;
   service: string;
+  estimate?: boolean;
   notes: string;
   createdAt: string;
   lastContact: string;
 };
-
-const DEMO_LEADS: Lead[] = [
-  { id: 'l1', name: 'David Thompson', email: 'david@example.com', phone: '555-0101', source: 'website', stage: 'new', value: 850, service: 'AC Installation', notes: 'Interested in new central air', createdAt: '2026-07-20', lastContact: '' },
-  { id: 'l2', name: 'Maria Santos', email: 'maria@corp.com', phone: '555-0202', source: 'referral', stage: 'contacted', value: 2400, service: 'Commercial HVAC', notes: 'Referred by Wilson Corp', createdAt: '2026-07-18', lastContact: '2026-07-22' },
-  { id: 'l3', name: 'Robert Kim', email: 'rkim@home.net', phone: '555-0303', source: 'storefront', stage: 'qualified', value: 450, service: 'Plumbing Repair', notes: 'Bathroom remodel estimate', createdAt: '2026-07-15', lastContact: '2026-07-24' },
-  { id: 'l4', name: 'Jennifer Walsh', email: 'jw@office.co', phone: '555-0404', source: 'phone', stage: 'proposal', value: 5200, service: 'Full System Replacement', notes: 'Sent proposal 7/23, follow up Friday', createdAt: '2026-07-10', lastContact: '2026-07-23' },
-  { id: 'l5', name: 'Tech Solutions Inc', email: 'facility@techsol.com', phone: '555-0505', source: 'marketing', stage: 'qualified', value: 12000, service: 'Maintenance Contract', notes: 'Annual maintenance for 3 buildings', createdAt: '2026-07-12', lastContact: '2026-07-21' },
-  { id: 'l6', name: 'Sunrise Cafe', email: 'owner@sunrise.cafe', phone: '555-0606', source: 'walk_in', stage: 'new', value: 300, service: 'Drain Cleaning', notes: 'Kitchen drain backup', createdAt: '2026-07-24', lastContact: '' },
-  { id: 'l7', name: 'Patricia Moore', email: 'pat@email.com', phone: '555-0707', source: 'referral', stage: 'won', value: 1800, service: 'Water Heater Install', notes: 'Converted! Install scheduled 7/28', createdAt: '2026-07-05', lastContact: '2026-07-24' },
-];
 
 const stages: { key: LeadStage; label: string; color: string }[] = [
   { key: 'new', label: 'New Leads', color: '#9e9e9e' },
@@ -44,7 +36,8 @@ const sourceIcons: Record<LeadSource, string> = {
 };
 
 export function CrmPipeline() {
-  const [leads, setLeads] = useState<Lead[]>(DEMO_LEADS);
+  const [leads, setLeads] = useState<Lead[]>([]);
+  const [error,setError]=useState('');
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState<'pipeline' | 'list'>('pipeline');
   const [draggedLead, setDraggedLead] = useState<string | null>(null);
@@ -61,24 +54,34 @@ export function CrmPipeline() {
           stage: l.stage || 'new',
           source: l.source || 'website',
           value: l.value || l.estimatedValue || 0,
+          service: l.service || '',
+          estimate: l.tags?.includes('construction-estimate'),
           notes: l.notes || '',
           createdAt: l.createdAt || new Date().toISOString(),
           lastContact: l.lastContact || l.updatedAt || ''
         })));
-      }).catch(() => {}).finally(() => setLoading(false));
+        if (!body?.data) setError('Unable to load CRM leads.');
+      }).catch(() => setError('Unable to load CRM leads.')).finally(() => setLoading(false));
   }, []);
 
   const activeStages = stages.filter(s => s.key !== 'won' && s.key !== 'lost');
   const totalValue = leads.filter(l => l.stage !== 'lost').reduce((s, l) => s + l.value, 0);
   const wonValue = leads.filter(l => l.stage === 'won').reduce((s, l) => s + l.value, 0);
 
-  function moveLead(leadId: string, newStage: LeadStage) {
+  async function moveLead(leadId: string, newStage: LeadStage) {
+    setError('');
+    try {
+      const response=await authFetch('/api/v1/crm/leads/'+leadId,{method:'PATCH',body:JSON.stringify({stage:newStage})});
+      if(!response.ok)throw Error();
+    }catch{setDraggedLead(null);setError('Could not update this lead.');return;}
     setLeads(prev => prev.map(l => l.id === leadId ? { ...l, stage: newStage } : l));
     setDraggedLead(null);
   }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+      {error&&<p role="alert">{error}</p>}
+      {!loading&&!error&&!leads.length&&<p>No leads yet.</p>}
       {/* KPIs */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.75rem' }}>
         <KpiCard label="Total Pipeline" value={`$${totalValue.toLocaleString()}`} />
@@ -139,6 +142,7 @@ function LeadCard({ lead, onDragStart }: { lead: Lead; onDragStart: () => void }
         <span style={{ fontSize: '0.7rem' }}>{sourceIcons[lead.source]}</span>
       </div>
       <p style={{ fontSize: '0.75rem', color: '#5f6368', marginTop: '0.2rem' }}>{lead.service}</p>
+      {lead.estimate&&<><p>{lead.phone} {lead.email}</p><EstimateDetails type="crm/leads" id={lead.id}/></>}
       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '0.4rem', fontSize: '0.7rem' }}>
         <span style={{ color: '#34a853', fontWeight: 600 }}>${lead.value.toLocaleString()}</span>
         <span style={{ color: '#9e9e9e' }}>{lead.createdAt}</span>
@@ -168,7 +172,7 @@ function LeadListView({ leads }: { leads: Lead[] }) {
                 <div><strong>{lead.name}</strong></div>
                 <div style={{ fontSize: '0.75rem', color: '#5f6368' }}>{lead.email}</div>
               </td>
-              <td style={{ padding: '0.5rem 0.6rem' }}>{lead.service}</td>
+              <td style={{ padding: '0.5rem 0.6rem' }}>{lead.service}{lead.estimate&&<EstimateDetails type="crm/leads" id={lead.id}/>}</td>
               <td style={{ padding: '0.5rem 0.6rem' }}>{sourceIcons[lead.source]} {lead.source}</td>
               <td style={{ padding: '0.5rem 0.6rem', color: '#34a853', fontWeight: 500 }}>${lead.value.toLocaleString()}</td>
               <td style={{ padding: '0.5rem 0.6rem' }}>

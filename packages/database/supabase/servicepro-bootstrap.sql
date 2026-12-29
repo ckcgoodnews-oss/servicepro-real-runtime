@@ -19841,3 +19841,67 @@ END $$;
 INSERT INTO postgres_runtime_migrations (version) VALUES ('788_construction_photos.sql') ON CONFLICT (version) DO NOTHING;
 COMMIT;
 -- END SERVICEPRO MIGRATION 788_construction_photos.sql
+
+-- BEGIN SERVICEPRO MIGRATION 789_construction_gallery.sql
+BEGIN;
+CREATE TABLE IF NOT EXISTS construction_gallery (
+ id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+ tenant_id text NOT NULL REFERENCES tenants(tenant_key),
+ service_id uuid NOT NULL REFERENCES service_catalog(id),
+ position integer NOT NULL CHECK(position >= 0),
+ content bytea NOT NULL CHECK(octet_length(content) BETWEEN 1 AND 512000),
+ thumbnail bytea NOT NULL CHECK(octet_length(thumbnail) BETWEEN 1 AND 160000),
+ published boolean NOT NULL DEFAULT false,
+ UNIQUE(tenant_id,service_id,position)
+);
+ALTER TABLE construction_gallery ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON construction_gallery FROM PUBLIC;
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='anon') THEN
+    REVOKE ALL ON construction_gallery FROM anon;
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='authenticated') THEN
+    REVOKE ALL ON construction_gallery FROM authenticated;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE tablename='construction_gallery' AND policyname='company_gallery_read') THEN
+    CREATE POLICY company_gallery_read ON construction_gallery FOR SELECT
+      USING (tenant_id = current_setting('app.current_tenant', true));
+  END IF;
+END $$;
+INSERT INTO postgres_runtime_migrations (version) VALUES ('789_construction_gallery.sql') ON CONFLICT (version) DO NOTHING;
+COMMIT;
+-- END SERVICEPRO MIGRATION 789_construction_gallery.sql
+
+-- BEGIN SERVICEPRO MIGRATION 790_construction_estimates.sql
+BEGIN;
+CREATE TABLE IF NOT EXISTS construction_estimates (
+ job_id uuid PRIMARY KEY REFERENCES jobs(id) ON DELETE CASCADE,
+ tenant_id uuid NOT NULL REFERENCES tenants(id),
+ property_type text NOT NULL,
+ timeline text NOT NULL,
+ description text NOT NULL,
+ photos jsonb NOT NULL CHECK(jsonb_typeof(photos)='array' AND jsonb_array_length(photos)<=3 AND octet_length(photos::text)<950000)
+);
+ALTER TABLE construction_estimates ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON construction_estimates FROM PUBLIC;
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='anon') THEN
+    REVOKE ALL ON construction_estimates FROM anon;
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname='authenticated') THEN
+    REVOKE ALL ON construction_estimates FROM authenticated;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE tablename='construction_estimates' AND policyname='company_estimates') THEN
+    CREATE POLICY company_estimates ON construction_estimates FOR ALL
+      USING (tenant_id::text = current_setting('app.current_tenant', true));
+  END IF;
+END $$;
+ALTER TABLE construction_estimates ADD COLUMN IF NOT EXISTS lead_id text;
+ALTER TABLE construction_estimates ADD COLUMN IF NOT EXISTS submission_id uuid;
+CREATE UNIQUE INDEX IF NOT EXISTS construction_request_once ON construction_estimates(tenant_id,submission_id);
+CREATE UNIQUE INDEX IF NOT EXISTS construction_lead_once ON construction_estimates(tenant_id,lead_id);
+INSERT INTO postgres_runtime_migrations (version) VALUES ('790_construction_estimates.sql') ON CONFLICT (version) DO NOTHING;
+COMMIT;
+-- END SERVICEPRO MIGRATION 790_construction_estimates.sql

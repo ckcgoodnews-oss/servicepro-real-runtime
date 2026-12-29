@@ -1,28 +1,26 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {base,type Offering} from './catalog';
-import Quote from './Quote';
+import {base,type Offering,type Site} from './catalog';
+import Estimate from './Estimate';
+import {apiUrl} from '@/auth/session';
 import './greenwood.css';
 
 type Trade=Offering & {slug:string;summary:string;headline:string;details:string;points:string[];group:string};
-type Props={company:string;business:string;home:string;section:string;trades:Trade[];current?:Trade;initial:string};
+type Props={site:Site;company:string;business:string;home:string;section:string;trades:Trade[];current?:Trade;initial:string};
 const steps=[
  ['Initial consultation','Walk through the site with us and tell us what you want to change.'],
  ['Written estimate','Review materials, pricing and the project schedule before work begins.'],
  ['Construction','We coordinate the trades and keep you updated as the work progresses.'],
  ['Final walkthrough','Inspect the finished work together and go over care and maintenance.']
 ];
-const groups=['All','Remodeling','Carpentry','Flooring & Epoxy','Exterior','Other'];
-function group(t:Trade){
- if(t.group==='Exterior')return 'Exterior';
- return ({remodeling:'Remodeling',carpentry:'Carpentry',flooring:'Flooring & Epoxy'} as Record<string,string>)[t.slug] || 'Other';
-}
+type Project={trade:Trade;full:string;thumb:string;number:number};
 function Phone(){return <a className="gwPhone" href="tel:+13174315301"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-3 2C9 21 3 15 2 6q0-3 2-3Z"/></svg>(317) 431-5301</a>}
-export default function Greenwood({company,business,home,section,trades,current,initial}:Props){
+export default function Greenwood({site,company,business,home,section,trades,current,initial}:Props){
  const [open,setOpen]=useState(false);
  const [search,setSearch]=useState('');
  const [filter,setFilter]=useState('All');
- const [photo,setPhoto]=useState<Trade>();
+ const [photo,setPhoto]=useState<Project>();
+ const [limit,setLimit]=useState(12);
  const dialog=useRef<HTMLDialogElement>(null);
  const landing=!section&&!current;
  const ordered=[...trades].sort((a,b)=>(a.trade||99)-(b.trade||99));
@@ -33,13 +31,24 @@ export default function Greenwood({company,business,home,section,trades,current,
  const anchor=(id:string)=>(landing?'':home)+'#'+id;
  const quoteLink=current?estimate+'&item='+encodeURIComponent(current.id):landing?'#quote':section==='quote'?'#quote':estimate;
  const visible=ordered.filter(s=>[s.name,s.summary,...s.points].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
- const projects=photos.filter(s=>filter==='All'||group(s)===filter);
- const move=(delta:number)=>setPhoto(projects[(projects.findIndex(s=>s.id===photo?.id)+delta+projects.length)%projects.length]);
+ const albums=ordered.map(trade=>{
+   const images:Project[]=trade.imageUrl ? [{trade,full:trade.imageUrl,thumb:trade.imageUrl,number:1}] : [];
+   for(const id of trade.projects || []){
+     const url=apiUrl('/api/public/construction/'+encodeURIComponent(business)+'/gallery/'+id+'/');
+     images.push({trade,full:url+'full',thumb:url+'thumb',number:images.length+1});
+   }
+   return {trade,images};
+ }).filter(a=>a.images.length && (!current || a.trade.id===current.id));
+ const all=albums.flatMap(a=>a.images).sort((a,b)=>a.number-b.number);
+ const projects=filter==='All'?all:all.filter(p=>p.trade.id===filter);
+ const position=projects.findIndex(p=>p.full===photo?.full);
+ const move=(delta:number)=>setPhoto(projects[(position+delta+projects.length)%projects.length]);
  useEffect(()=>{document.title=(current?.name || (section==='quote'?'Free Estimate':section==='gallery'?'Project Gallery':section==='process'?'Our Process':'Construction & Remodeling in Greenwood, IN'))+' | '+company;
    if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
  },[current?.name,company,section]);
  const logo=<a className="gwBrand" href={home}><svg aria-hidden="true" viewBox="0 0 44 44" width="42" height="42"><path fill="none" stroke="#fbbf24" strokeWidth="4" d="M3 21L22 5l19 16M8 17v21h10V25h8v13h10V17"/></svg><span>{company}<small>Greenwood, IN</small></span></a>;
- return <main className="greenwood">
+ const color=(v:string|undefined,fallback:string)=>v&&/^#[a-f0-9]{6}$/i.test(v)?v:fallback;
+ return <main className="greenwood" style={{'--navy':color(site.primary,'#0f172a'),'--accent':color(site.accent,'#d97706')} as React.CSSProperties}>
   <header><div className="gwWrap">{logo}
     <nav className={open?'gwOpen':''} onClick={()=>setOpen(false)} id="gwNav">
       <a href={anchor('services')}>Services</a><a href={anchor('process')}>Process</a>
@@ -51,8 +60,8 @@ export default function Greenwood({company,business,home,section,trades,current,
    {(current?current.imageUrl:hero?.imageUrl)&&<img src={current?current.imageUrl:hero?.imageUrl} alt={current?.name || 'L & G Construction residential project'} fetchPriority="high"/>}
    <div className="gwWrap">
      {current?<a href={anchor('services')}>← All services</a>:<span className="gwPill">Greenwood, IN &nbsp; • &nbsp; Residential &amp; Commercial Contractor</span>}
-     <h1>{current?.name || 'Residential & Commercial Construction & Remodeling in Greenwood, IN'}</h1>
-     <p>{current?.summary || 'From finish carpentry and epoxy flooring to whole-home remodeling and new construction, our Greenwood crew works with homeowners and businesses across Johnson County.'}</p>
+     <h1>{current?.name || site.headline || 'Residential & Commercial Construction & Remodeling in Greenwood, IN'}</h1>
+     <p>{current?.summary || site.description || 'From finish carpentry and epoxy flooring to whole-home remodeling and new construction, our Greenwood crew works with homeowners and businesses across Johnson County.'}</p>
      {current?.startingPrice&&<p>{current.startingPrice}</p>}
      <div className="gwActions"><a className="gwCta" href={quoteLink}>Get a Free Estimate →</a><Phone/></div>
      {landing&&<div className="gwTrust"><span>Free on-site estimates</span><span>Residential &amp; commercial</span><span>Local Greenwood crew</span></div>}
@@ -72,21 +81,28 @@ export default function Greenwood({company,business,home,section,trades,current,
     <small>How we work</small><h2>A Straightforward 4-Step Process</h2>
     <div className="gwGrid">{steps.map(([title,text],i)=><article key={title}><b>0{i+1}</b><h3>{title}</h3><p>{text}</p></article>)}</div>
   </div></section>}
-  {(landing||section==='gallery')&&<section className="gwBlock" id="gallery"><div className="gwWrap">
-    <small>Portfolio</small><h2>Recent Projects Across Johnson County</h2>
-    <div className="gwFilters">{groups.filter(g=>g==='All'||photos.some(s=>group(s)===g)).map(g=><button key={g} aria-pressed={filter===g} onClick={()=>setFilter(g)}>{g}</button>)}</div>
-    <div className="gwPhotos">{projects.map(s=><button key={s.id} onClick={()=>{setPhoto(s);dialog.current?.showModal()}}>
-      <img src={s.imageUrl} alt="" loading="lazy"/><span>{s.name} ↗</span></button>)}</div>
-    <dialog ref={dialog} aria-label="Project photo" onKeyDown={e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}}>
-      {photo&&<><img src={photo.imageUrl} alt={photo.name}/><div><button aria-label="Previous photo" onClick={()=>move(-1)}>←</button>
-       <a href={serviceLink(photo)}>{photo.name} ↗</a><button aria-label="Next photo" onClick={()=>move(1)}>→</button>
+  {(landing||current||section==='gallery')&&all.length>0&&<section className="gwBlock" id="gallery"><div className="gwWrap">
+    <small>Portfolio</small><h2>{current?current.name+' projects':'Recent Projects Across Johnson County'}</h2>
+    {!current&&<div className="gwFilters" aria-label="Filter projects by service">
+      {[{id:'All',name:'All',count:all.length},...albums.map(a=>({id:a.trade.id,name:a.trade.name,count:a.images.length}))].map(g=>
+        <button type="button" key={g.id} aria-pressed={filter===g.id} onClick={()=>{setFilter(g.id);setLimit(12);setPhoto(undefined)}}>{g.name} ({g.count})</button>)}
+    </div>}
+    <div className="gwPhotos">{projects.slice(0,limit).map(p=><button key={p.full} onClick={()=>{setPhoto(p);dialog.current?.showModal()}}>
+      <img src={p.thumb} alt="" loading="lazy"/><span>{p.trade.name} · {p.number} ↗</span></button>)}</div>
+    <div className="gwFilters"><span aria-live="polite">Showing {Math.min(limit,projects.length)} of {projects.length} photos</span>
+      {projects.length>limit&&<button onClick={()=>setLimit(n=>n+12)}>Show more photos</button>}
+      {landing&&<a href={base+'gallery/?business='+encodeURIComponent(business)}>Full gallery →</a>}
+    </div>
+    <dialog ref={dialog} onClose={()=>setPhoto(undefined)} aria-label="Project photo" onKeyDown={e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}}>
+      {photo&&<><img key={photo.full} src={photo.full} alt={photo.trade.name+" project "+photo.number}/><div><button aria-label="Previous photo" onClick={()=>move(-1)}>←</button>
+       <a href={serviceLink(photo.trade)}>{photo.trade.name} ↗</a><span aria-live="polite">{position+1} / {projects.length}</span><button aria-label="Next photo" onClick={()=>move(1)}>→</button>
        <button onClick={()=>dialog.current?.close()}>Close</button></div></>}
     </dialog>
   </div></section>}
-  {landing&&<section id="service-area" className="gwBlock"><div className="gwWrap gwLine"><div><small>Service area</small><h2>Greenwood, Johnson County &amp; Greater Indianapolis</h2><p>Tell us your ZIP code so we can confirm service at your property.</p></div><Phone/></div></section>}
+  {landing&&<section id="service-area" className="gwBlock"><div className="gwWrap gwLine"><div><small>Service area</small><h2>{site.area || 'Greenwood, Johnson County & Greater Indianapolis'}</h2><p>Tell us your ZIP code so we can confirm service at your property.</p></div><Phone/></div></section>}
   {(landing||section==='quote')&&<section id="quote" className="gwBlock"><div className="gwWrap gwSplit">
-   <div><small>Free estimate</small><h2>Request Your Free Project Estimate</h2><p>Choose a service and describe your project. You can review the details before sending your request to {company}.</p><Phone/></div>
-   <Quote embedded options={ordered} initial={ordered.some(s=>s.id===initial)?initial:''} endpoint={'/api/public/construction/'+business}/>
+   <div><small>Free estimate</small><h2>Request Your Free Project Estimate</h2><p>Choose a service and tell {company} about your project. You can include up to three photos to help us prepare your estimate.</p><Phone/></div>
+   <Estimate options={ordered} initial={ordered.some(s=>s.id===initial)?initial:''} endpoint={'/api/public/construction/'+business}/>
   </div></section>}
   <footer><div className="gwWrap gwLine">{logo}<a href={anchor('services')}>Services</a><a href={anchor('gallery')}>Recent Work</a><a href={quoteLink}>Free Estimate</a><Phone/></div></footer>
  </main>;

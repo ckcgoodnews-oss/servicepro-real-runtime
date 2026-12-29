@@ -183,6 +183,8 @@ async function router(req, res) {
   }
   if (req.url === '/portal/login' && req.method === 'POST') return portal.login(req, res);
   if (req.url === '/tenant-profile' && req.method === 'GET') return tenantAdmin.getPublicProfile(req, res);
+  const galleryImage = req.url.match(/^\/api\/public\/construction\/([a-z0-9_-]{1,100})\/gallery\/([a-f0-9-]{36})\/(thumb|full)$/i);
+  if (galleryImage && req.method === 'GET') return require('./routes/lgMarketplace').marketplace(req,res,galleryImage[1],null,galleryImage);
   const projectPhoto = req.url.match(/^\/api\/public\/construction\/([a-z0-9_-]{1,100})\/photos\/([a-f0-9-]{36})$/i);
   if (projectPhoto && req.method === 'GET') return require('./routes/lgMarketplace').marketplace(req,res,projectPhoto[1],projectPhoto[2]);
   const construction = req.url.match(/^\/api\/public\/construction\/([a-z0-9_-]{1,100})$/i);
@@ -441,6 +443,12 @@ async function router(req, res) {
   if (req.url === '/api/v1/workflow-events' && req.method === 'GET') {
     if (!requirePermission(PERMISSIONS.WORKFLOWS_READ)(req, res)) return;
     return workflows.listEvents(req, res);
+  }
+  const estimateMatch=req.url.match(/^\/api\/v1\/(jobs|crm\/leads)\/([a-f0-9-]{36})\/construction-estimate$/i);
+  if(estimateMatch && req.method==='GET'){
+    const permission=estimateMatch[1]==='jobs'?PERMISSIONS.JOBS_READ:PERMISSIONS.CRM_READ;
+    if(!requirePermission(permission)(req,res))return;
+    return require('./routes/constructionEstimates').view(req,res,estimateMatch[1],estimateMatch[2]);
   }
   const jobTransitionMatch = req.url.match(/^\/api\/v1\/jobs\/([^/]+)\/transition$/);
   if (jobTransitionMatch && req.method === 'POST') {
