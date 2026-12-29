@@ -75,7 +75,7 @@ export function WriteReview({back}:{back:string}){
  <label>Public display name<input name="name" required maxLength={60} placeholder="First name or initials"/></label>
  <label>Rating<select name="stars" required defaultValue=""><option value="" disabled>Choose a rating</option>{[5,4,3,2,1].map(n=><option key={n} value={n}>{'★'.repeat(n)} · {n} of 5</option>)}</select></label>
  <label>Your review<textarea name="text" required minLength={10} maxLength={1200} rows={5} placeholder="What did the crew work on?"/></label>
- <input hidden name="website" autoComplete="off"/>
+ <input type="hidden" name="website" value=""/>
  <label><input name="consent" type="checkbox" required/> L &amp; G may publish my display name, rating and review here.</label>
  {error&&<p role="alert">{error}</p>}<button type="submit" disabled={busy} className="gwCta">{busy?'Sending…':'Submit to L & G'}</button>
  </form>}
